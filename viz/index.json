@@ -1,7 +1,7 @@
 {
  "course": "cs274",
  "site": "https://billjr99.github.io/Ursinus-CS274",
- "built": "2026-11-15 00:53",
+ "built": "2026-12-11 22:19",
  "examples": [
   {
    "id": "cs274-activity-datastructures-1",
@@ -50,7 +50,7 @@
    "viz": "mips",
    "lang": "mips",
    "page": "_pages/Activities/activity-machinelanguage.md",
-   "line": 278,
+   "line": 277,
    "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/activity-machinelanguage",
    "error": null,
    "steps": 6,
