@@ -232,7 +232,7 @@ info:
       title: IEEE 754 Floating Point Standard
     - link: https://www.doc.ic.ac.uk/~eedwards/compsys/float/
       title: Floating Point Arithmetic Examples
-    - link: https://www.itu.dk/~sestoft/bachelor/IEEE754_article.pdf
+    - link: https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html
       title: "What Every Computer Scientist Should Know about Floating Point"
     - title: "Floating Point Standard Example"
       link: "../files/replit/FloatingPointStandard.zip" 

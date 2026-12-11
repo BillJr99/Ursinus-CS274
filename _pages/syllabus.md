@@ -457,7 +457,7 @@ schedule:
       - rtitle: "COD Chapter 3.5"
         rlink: false
       - rtitle: "What Every Computer Scientist Should Know about Floating Point Arithmetic by David Goldberg"
-        rlink: "https://www.itu.dk/~sestoft/bachelor/IEEE754_article.pdf"
+        rlink: "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html"
       - rtitle: "RAM and Bus Timing by Ben Eater"
         rlink: "https://www.youtube.com/watch?v=i_wrxBdXTgM&list=PLowKtXNTBypFbtuVMUVXNR0z1mu7dp7eH&index=6"
   - week: "10"
