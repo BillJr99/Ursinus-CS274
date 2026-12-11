@@ -122,10 +122,11 @@ info:
         - "How can you tell if an instruction is R type or not?  If it is not R type, how can you tell if it is J type or I type?"
         - "Why do you think the designers stopped at only 3 instruction formats?"
         - "Translate the instruction <code>addi $t1, $t2, $t3</code> to a MIPS 32 bit machine instruction."
-        - "Translate the 32 bit instruction 0x00571020 from hexidecimal to binary, and then to a MIPS assembly instruction.  How can you tell just by looking at the hexidecimal that it's an R-type instruction?"
+        - "Translate the 32 bit instruction 0x00571020 from hexadecimal to binary, and then to a MIPS assembly instruction.  How can you tell just by looking at the hexadecimal that it's an R-type instruction?"
         - "What instructions might implement the pseudoinstruction li $t0, 0xabcd5678?  Why can't this instruction be represented with a single operation?"
 
     - model: |
+        <div style="text-align: left;">
         <style type="text/css">
         .tg  {border-collapse:collapse;border-spacing:0;}
         .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
@@ -172,8 +173,7 @@ info:
           </tr>
         </tbody>
         </table>
-        <br>
-        <p><strong>Worked Example 1 (encode an R type): <code>sub $s0, $s1, $s2</code></strong></p>
+        <h4>Worked Example 1 (encode an R type): <code>sub $s0, $s1, $s2</code></h4>
         <ol>
           <li>Format: <code>sub</code> is R type (opcode 0, funct 0x22).</li>
           <li>Register numbers: <code>$s0</code> = 16, <code>$s1</code> = 17, <code>$s2</code> = 18.</li>
@@ -183,7 +183,7 @@ info:
           <li>Regroup into fours: <code>0000 0010 0011 0010 1000 0000 0010 0010</code>.</li>
           <li>Hex digit by hex digit: <code>0x02328022</code>.</li>
         </ol>
-        <p><strong>Worked Example 2 (encode an I type): <code>addi $t1, $sp, 16</code></strong></p>
+        <h4>Worked Example 2 (encode an I type): <code>addi $t1, $sp, 16</code></h4>
         <ol>
           <li>Format: <code>addi</code> is I type with opcode 0x8.</li>
           <li>Register numbers: <code>$t1</code> = 9, <code>$sp</code> = 29.</li>
@@ -193,14 +193,15 @@ info:
           <li>Regroup: <code>0010 0011 1010 1001 0000 0000 0001 0000</code>.</li>
           <li>Hex: <code>0x23A90010</code>.</li>
         </ol>
-        <p><strong>Worked Example 3 (decode): what is <code>0xAE1100F0</code>?</strong></p>
+        <h4>Worked Example 3 (decode): what is <code>0xAE1100F0</code>?</h4>
         <ol>
           <li>Hex to binary: <code>1010 1110 0001 0001 0000 0000 1111 0000</code>.</li>
           <li>opcode = top 6 bits = <code>101011</code> = 0x2B.  Not zero, so it isn't R type; look up 0x2B: it is <code>sw</code>, an I type.</li>
           <li>Slice I type fields: rs = <code>10000</code> = 16 = <code>$s0</code>, rt = <code>10001</code> = 17 = <code>$s1</code>, immediate = <code>0000000011110000</code> = 0xF0 = 240.</li>
           <li>For a store, rt is the register being <em>stored</em> and rs is the base address: <code>sw $s1, 240($s0)</code>.</li>
         </ol>
-        <p><strong>Now you try!</strong>  Ordered from easier to harder; solve on paper first, then check.</p>
+        <h4>Now you try!</h4>
+        <p>The problems go from easier to harder.  Solve each one on paper first, then open its solution to check.</p>
         <p><strong>Problem 1 (easy):</strong> Encode <code>or $t0, $t1, $zero</code>.  (<code>or</code> has funct 0x25.)</p>
         <details><summary>Solution</summary>
         <ol>
@@ -233,7 +234,7 @@ info:
           <li>Binary: <code>0010 0001 0010 1001 0000 0000 0000 0001</code>.</li>
           <li>opcode = <code>001000</code> = 0x8 = <code>addi</code> (I type).</li>
           <li>rs = <code>01001</code> = 9 = <code>$t1</code>, rt = <code>01001</code> = 9 = <code>$t1</code>, immediate = 1.</li>
-          <li>Assembly: <code>addi $t1, $t1, 1</code> -- an increment!</li>
+          <li>Assembly: <code>addi $t1, $t1, 1</code>, an increment!</li>
         </ol>
         </details>
         <p><strong>Problem 5 (medium-hard):</strong> Decode <code>0x02114020</code>.</p>
@@ -254,21 +255,19 @@ info:
           <li>Concatenate: <code>101011 11110 01010 1111111111111000</code> = <code>1010 1111 1100 1010 1111 1111 1111 1000</code> = <code>0xAFCAFFF8</code>.</li>
         </ol>
         </details>
-        <br>
-        <div align="center">
-        <strong>Common Pitfalls</strong>
-        </div>
+        <h4>Common Pitfalls</h4>
         <ul>
-          <li><strong>rd vs. rt:</strong> the destination is the rd field for R types but the rt field for I types -- and in assembly it is always written first, so its machine-code position <em>moves</em> depending on the format.</li>
+          <li><strong>rd vs. rt:</strong> the destination is the rd field for R types but the rt field for I types, and in assembly it is always written first, so its machine-code position <em>moves</em> depending on the format.</li>
           <li><strong>Register names vs. numbers:</strong> <code>$s0</code> is register 16 and <code>$t0</code> is register 8; never encode the digit in the name.</li>
           <li><strong>Sign extension:</strong> immediates for <code>addi</code>, <code>lw</code>, <code>sw</code>, <code>beq</code>, and <code>bne</code> are sign-extended 16-bit two's complement values; <code>0xFFF8</code> means -8.  <code>andi</code>/<code>ori</code> zero-extend instead.</li>
           <li><strong>Width discipline:</strong> pad every field to its exact width (5 or 6 or 16 bits) before concatenating; the total must be exactly 32 bits.</li>
           <li><strong>Loads/stores read the offset in bytes:</strong> <code>lw $s0, 4($sp)</code> means 4 <em>bytes</em> past <code>$sp</code>, which is only one word away.</li>
         </ul>
+        </div>
       title: "Practice: Translating and Encoding Instructions"
       questions:
         - "Decode a classmate's favorite hex word.  What happens if the opcode isn't a legal MIPS opcode?"
-        - "Why can you decode any 32-bit word uniquely -- that is, why is it impossible for one word to be two different instructions?"
+        - "Why can you decode any 32-bit word uniquely; that is, why is it impossible for one word to be two different instructions?"
 
     - model: |
         <div align="center">
@@ -301,15 +300,17 @@ info:
         - "Suppose the first line of <code>main</code> is instruction address <code>0x00400024</code>.  What is the address of the first instruction at label <code>procedure</code>?  What is the binary translation of the <code>jal</code> instruction above?"
 
     - model: |
-        <p>When you write <code>beq $t0, $t1, mylabel</code>, the assembler does not store the address of <code>mylabel</code> in the instruction -- there isn't room!  Instead it stores a <em>word offset</em> relative to the instruction after the branch.  Here is the recipe:</p>
-        <p><strong>Branch offset recipe (PC-relative addressing):</strong></p>
+        <div style="text-align: left;">
+        <p>When you write <code>beq $t0, $t1, mylabel</code>, the assembler does not store the address of <code>mylabel</code> in the instruction, because there isn't room!  Instead it stores a <em>word offset</em> relative to the instruction after the branch.  Here is the recipe:</p>
+        <h4>Branch offset recipe (PC-relative addressing)</h4>
         <ol>
           <li>Compute the address of the instruction <em>after</em> the branch: <code>PC + 4</code>.  (By the time the branch executes, the PC has already moved on.)</li>
           <li>Subtract: <code>byte offset = target address - (PC + 4)</code>.  This can be negative for backward branches!</li>
-          <li>Divide by 4 to convert bytes to words: <code>word offset = byte offset / 4</code>.  (Instructions are word-aligned, so the bottom two bits are always 0 -- why waste them?)</li>
+          <li>Divide by 4 to convert bytes to words: <code>word offset = byte offset / 4</code>.  (Instructions are word-aligned, so the bottom two bits are always 0; why waste them?)</li>
           <li>Write the word offset as a 16-bit two's complement immediate.</li>
         </ol>
-        <p><strong>Worked example:</strong> a <code>beq</code> at address <code>0x00400018</code> branches back to a loop at <code>0x00400008</code>.</p>
+        <h4>Worked example: a backward branch</h4>
+        <p>A <code>beq</code> at address <code>0x00400018</code> branches back to a loop at <code>0x00400008</code>.</p>
         <ol>
           <li>PC + 4 = <code>0x00400018</code> + 4 = <code>0x0040001C</code>.</li>
           <li>byte offset = <code>0x00400008</code> - <code>0x0040001C</code> = <code>-0x14</code> = -20 bytes.</li>
@@ -321,13 +322,15 @@ info:
         target = { (PC+4)[31:28] , address field (26 bits) , 00 }
                     4 bits          26 bits                  2 bits  = 32 bits
         </pre>
-        <p><strong>Worked example:</strong> a <code>j</code> at address <code>0x00400030</code> targets <code>0x00400020</code>.</p>
+        <h4>Worked example: a jump</h4>
+        <p>A <code>j</code> at address <code>0x00400030</code> targets <code>0x00400020</code>.</p>
         <ol>
           <li>The target's bottom two bits are 00 (word aligned), so drop them: <code>0x00400020</code> / 4 = <code>0x00100008</code>.  This fits in 26 bits, so it becomes the address field.</li>
           <li>Check the top 4 bits: the target <code>0x00400020</code> and PC + 4 = <code>0x00400034</code> both start with <code>0000</code>, so the jump is legal (same 256 MB region).</li>
           <li>Assemble the word: opcode <code>000010</code> followed by the 26-bit field.  Numerically: (2 &lt;&lt; 26) + <code>0x00100008</code> = <code>0x08000000</code> + <code>0x00100008</code> = <code>0x08100008</code>.</li>
         </ol>
-        <p><strong>Now you try!</strong></p>
+        <h4>Now you try!</h4>
+        <p>Solve each one on paper first, then open its solution to check.</p>
         <p><strong>Problem 1 (forward branch):</strong> A <code>beq $t0, $t1, done</code> sits at address <code>0x00400020</code>, and <code>done</code> is at <code>0x00400034</code>.  What immediate is stored?</p>
         <details><summary>Solution</summary>
         <ol>
@@ -367,15 +370,17 @@ info:
           <li>Binary: <code>0000 1100 0001 0000 0000 0000 0010 0000</code>; opcode = <code>000011</code> = 3 = <code>jal</code>.</li>
           <li>address field = the low 26 bits = <code>0x0100020</code>.</li>
           <li>target = field &times; 4 = <code>0x0400080</code>; prepend PC's top 4 bits (0000): <code>0x00400080</code>.</li>
-          <li>So this is <code>jal 0x00400080</code>: it sets <code>$ra</code> to PC + 4 and jumps to <code>0x00400080</code> -- a procedure call.</li>
+          <li>So this is <code>jal 0x00400080</code>: it sets <code>$ra</code> to PC + 4 and jumps to <code>0x00400080</code>, a procedure call.</li>
         </ol>
         </details>
+        </div>
       title: "Practice: Branch and Jump Address Calculation"
       questions:
         - "A branch immediate is 16 bits of <em>words</em>.  How many bytes forward and backward can a branch reach?  What should the assembler do if the target is farther away?"
         - "Why does the branch recipe use PC + 4 rather than PC?"
 
     - model: |
+        <div style="text-align: left;">
         <style type="text/css">
         .tg  {border-collapse:collapse;border-spacing:0;}
         .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
@@ -386,14 +391,14 @@ info:
         .tg .tg-0lax{text-align:left;vertical-align:top}
         </style>
         <p>A one-page summary of machine language translation.  Keep it next to your green sheet!</p>
-        <p><strong>The three instruction formats:</strong></p>
+        <h4>The three instruction formats</h4>
         <pre>
         bit:  31    26 25  21 20  16 15  11 10   6 5     0
         R:   | opcode | rs   | rt   | rd   | shamt | funct |     opcode = 0; funct picks the operation
         I:   | opcode | rs   | rt   |      immediate       |     16-bit immediate, sign-extended
         J:   | opcode |             address                |     26-bit word address
         </pre>
-        <p><strong>Key formulas:</strong></p>
+        <h4>Key formulas</h4>
         <table class="tg">
         <thead>
           <tr>
@@ -428,8 +433,7 @@ info:
           </tr>
         </tbody>
         </table>
-        <br>
-        <p><strong>Glossary:</strong></p>
+        <h4>Glossary</h4>
         <table class="tg">
         <thead>
           <tr>
@@ -476,6 +480,7 @@ info:
           </tr>
         </tbody>
         </table>
+        </div>
       title: "Key Formulas and Concepts Recap"
 
   additional_reading:
