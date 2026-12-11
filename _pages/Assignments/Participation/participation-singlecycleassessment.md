@@ -20,7 +20,7 @@ tags:
 
 ---
 
-This is a short, low-stakes in-class assessment, completed individually on paper during class and graded on the basis of demonstrated reasoning (showing your work earns credit even when an arithmetic slip occurs).  It counts toward the Class Participation and Quizzes portion of your grade.
+This is a short, low-stakes in-class assessment, completed individually on paper during class and graded on the basis of demonstrated reasoning (showing your work earns credit even when an arithmetic slip occurs).  It counts toward the Class Participation portion of your grade.
 
 ## What to Expect
 

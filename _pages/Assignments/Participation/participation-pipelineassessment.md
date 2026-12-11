@@ -22,7 +22,7 @@ tags:
 
 ---
 
-This is a short, low-stakes in-class assessment, completed individually on paper during class and graded on the basis of demonstrated reasoning (showing your work earns credit even when a slip occurs in one cycle of the table).  It counts toward the Class Participation and Quizzes portion of your grade.
+This is a short, low-stakes in-class assessment, completed individually on paper during class and graded on the basis of demonstrated reasoning (showing your work earns credit even when a slip occurs in one cycle of the table).  It counts toward the Class Participation portion of your grade.
 
 ## What to Expect
 
