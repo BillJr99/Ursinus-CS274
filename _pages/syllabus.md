@@ -147,14 +147,12 @@ grade_breakdown:
   weight: "25%"
 - category: "Labs"
   weight: "30%"
-- category: "Written Assignments and Quizzes"
+- category: "Written Assignments, Quizzes, and Participation"
   weight: "10%"
 - category: "Midterm Exam"
   weight: "15%"
 - category: "Final Project"
   weight: "20%"
-- category: "Class Participation"
-  weight: "0%"
 
 letter_grades:
 - letter: "A+"
