@@ -255,10 +255,9 @@ schedule:
         dlink: "./Assignments/Programming/NumberSystemConversion"
         points: 100
         rubricpath: "_pages/Assignments/assignment-numbersystemconversion.md"
-      - dtitle: "Takehome: Binary Practice Problems Handed Out"
-        dlink: "./Activities/NumberSystems"
-        points: 10
-        submission_types: "written"
+    readings:
+      - rtitle: "Takehome: Binary Practice Problems Handed Out"
+        rlink: "./Activities/NumberSystems"
   - week: "3"
     date: "0"
     title: "From MIPS to Machine Language"
@@ -268,11 +267,9 @@ schedule:
         dlink: "./Labs/NumberSystems"
         points: 100
         rubricpath: "_pages/Labs/lab-numbersystems.md"
-      - dtitle: "Takehome: Binary Practice Problems Due"
-        dlink: "./Activities/NumberSystems"
-        points: 10
-        submission_types: "written"
     readings:
+      - rtitle: "Takehome: Binary Practice Problems Due"
+        rlink: "./Activities/NumberSystems"
       - rtitle: "COD Chapter 2.5-2.6"
         rlink: false
       - rtitle: "Hello World from Scratch on a 6502 by Ben Eater"
@@ -353,11 +350,9 @@ schedule:
     date: "1"
     title: "From MIPS to Machine Language: Branches and Jumps"
     link: "./Activities/MachineLanguage"
-    deliverables:
-      - dtitle: "Takehome: Branch and Jump Address Conversion Practice Handed Out"
-        dlink: "./Activities/MachineLanguage"
-        points: 10
-        submission_types: "written"
+    readings:
+      - rtitle: "Takehome: Branch and Jump Address Conversion Practice Handed Out"
+        rlink: "./Activities/MachineLanguage"
   - week: "5"
     date: "2"
     title: "The Stack"
@@ -399,10 +394,9 @@ schedule:
         dlink: "./Assignments/MIPSProgramming"
         points: 100
         rubricpath: "_pages/Assignments/assignment-mipsprogramming.md"
-      - dtitle: "Takehome: Branch and Jump Address Conversion Practice Due"
-        dlink: "./Activities/MachineLanguage"
-        points: 10
-        submission_types: "written"
+    readings:
+      - rtitle: "Takehome: Branch and Jump Address Conversion Practice Due"
+        rlink: "./Activities/MachineLanguage"
   - week: "6"
     date: "2"
     title: "Computer Arithmetic: Addition and Subtraction"
