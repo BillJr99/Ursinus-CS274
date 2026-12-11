@@ -146,13 +146,15 @@ grade_breakdown:
 - category: "Programming Assignments"
   weight: "25%"
 - category: "Labs"
-  weight: "35%"
+  weight: "30%"
+- category: "Written Assignments and Quizzes"
+  weight: "10%"
 - category: "Midterm Exam"
   weight: "15%"
 - category: "Final Project"
   weight: "20%"
-- category: "Class Participation and Quizzes"
-  weight: "5%"
+- category: "Class Participation"
+  weight: "0%"
 
 letter_grades:
 - letter: "A+"
@@ -255,7 +257,7 @@ schedule:
         dlink: "./Assignments/Programming/NumberSystemConversion"
         points: 100
         rubricpath: "_pages/Assignments/assignment-numbersystemconversion.md"
-      - dtitle: "Takehome: Binary Practice Problems Handed Out"
+      - dtitle: "Written Assignment: Binary Practice Problems Handed Out"
         dlink: "./Activities/NumberSystems"
         points: 10
         submission_types: "written"
@@ -268,7 +270,7 @@ schedule:
         dlink: "./Labs/NumberSystems"
         points: 100
         rubricpath: "_pages/Labs/lab-numbersystems.md"
-      - dtitle: "Takehome: Binary Practice Problems Due"
+      - dtitle: "Written Assignment: Binary Practice Problems Due"
         dlink: "./Activities/NumberSystems"
         points: 10
         submission_types: "written"
@@ -354,7 +356,7 @@ schedule:
     title: "From MIPS to Machine Language: Branches and Jumps"
     link: "./Activities/MachineLanguage"
     deliverables:
-      - dtitle: "Takehome: Branch and Jump Address Conversion Practice Handed Out"
+      - dtitle: "Written Assignment: Branch and Jump Address Conversion Practice Handed Out"
         dlink: "./Activities/MachineLanguage"
         points: 10
         submission_types: "written"
@@ -399,7 +401,7 @@ schedule:
         dlink: "./Assignments/MIPSProgramming"
         points: 100
         rubricpath: "_pages/Assignments/assignment-mipsprogramming.md"
-      - dtitle: "Takehome: Branch and Jump Address Conversion Practice Due"
+      - dtitle: "Written Assignment: Branch and Jump Address Conversion Practice Due"
         dlink: "./Activities/MachineLanguage"
         points: 10
         submission_types: "written"
