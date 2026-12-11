@@ -490,7 +490,7 @@ info:
       title: "Cross-Compiler Explorer"
     - link: "https://web.archive.org/web/20240805121947/http://mipsconverter.com/opcodes.html"
       title: "MIPS to Binary Translation Reference Guide"
-    - link: "https://courses.cs.washington.edu/courses/cse378/09au/MIPS_Green_Sheet.pdf"
+    - link: "https://checkoway.net/teaching/cs210/2021-fall/MIPS_Green_Sheet.pdf"
       title: "MIPS Green Sheet Textbook Reference"
 
 tags:

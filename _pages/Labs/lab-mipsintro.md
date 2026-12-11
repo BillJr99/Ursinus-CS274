@@ -42,7 +42,7 @@ info:
       rtitle: MARS MIPS Simulator    
     - rlink: https://dpetersanderson.github.io/Help/SyscallHelp.html
       rtitle: MIPS System Calls    
-    - rlink: https://inst.eecs.berkeley.edu/~cs61c/resources/MIPS_Green_Sheet.pdf
+    - rlink: https://checkoway.net/teaching/cs210/2021-fall/MIPS_Green_Sheet.pdf
       rtitle: MIPS Reference Sheet      
 
   questions:

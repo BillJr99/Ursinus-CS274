@@ -706,7 +706,7 @@ info:
   additional_reading:
     - link: https://www.billmongan.com/JsSpim/
       title: JsSpim MIPS Simulator by Shawn Zhong
-    - link: https://inst.eecs.berkeley.edu/~cs61c/resources/MIPS_Green_Sheet.pdf
+    - link: https://checkoway.net/teaching/cs210/2021-fall/MIPS_Green_Sheet.pdf
       title: MIPS Reference Sheet
     - link: https://en.wikibooks.org/wiki/MIPS_Assembly/Instruction_Formats
       title: MIPS Assembly Formats

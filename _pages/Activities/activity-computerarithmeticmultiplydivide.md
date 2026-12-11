@@ -116,7 +116,7 @@ info:
   additional_reading:
     - link: https://en.wikipedia.org/wiki/Booth%27s_multiplication_algorithm
       title: Booth's Multiplication Algorithm for Signed Values
-    - link: https://inst.eecs.berkeley.edu/~cs61c/resources/MIPS_Green_Sheet.pdf
+    - link: https://checkoway.net/teaching/cs210/2021-fall/MIPS_Green_Sheet.pdf
       title: MIPS Reference Data Sheet
       
   additional_practice:
