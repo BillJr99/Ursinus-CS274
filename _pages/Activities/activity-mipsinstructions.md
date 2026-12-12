@@ -710,7 +710,7 @@ info:
       title: MIPS Reference Sheet
     - link: https://en.wikibooks.org/wiki/MIPS_Assembly/Instruction_Formats
       title: MIPS Assembly Formats
-    - link: https://courses.missouristate.edu/kenvollmar/mars/help/syscallhelp.html
+    - link: https://web.archive.org/web/20071023203444/http://courses.missouristate.edu/KenVollmar/MARS/Help/SyscallHelp.html
       title: MIPS System Call Table
       
 tags:

@@ -223,8 +223,7 @@ info:
       title: "Key Formulas and Concepts Recap"
 
   additional_reading:
-    - link: "https://hackmd.io/@yW7HKRexRASTmH3kBDXQpQ/Sy395BDg5"
-      title: MIPS Architecture Notes        
+    - title: MIPS Architecture Notes (link no longer available)        
         
 tags:
   - mips

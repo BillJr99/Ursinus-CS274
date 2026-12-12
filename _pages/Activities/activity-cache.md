@@ -285,7 +285,7 @@ info:
         - "Compute the AMAT for a 1 ns hit time, 5% miss rate, and 80 ns miss penalty."
 
   additional_reading:
-    - link: https://drdobbs.com/parallel/eliminate-false-sharing/217500206
+    - link: https://web.archive.org/web/20130323231119/http://www.drdobbs.com/parallel/eliminate-false-sharing/217500206
       title: "Cache Coherence Across Cores: False Cache Sharing"
     - link: https://en.wikipedia.org/wiki/Locality_of_reference
       title: The Principle of Locality
