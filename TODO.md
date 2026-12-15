@@ -23,3 +23,4 @@ Consider proficiency-based grading standards (for example, standards- or specifi
 - [ ] Assignments: add a first-draft due date before each final due date. Grade the first draft all-or-nothing on submission, with heavy written feedback. Grade the final draft partly on how well the student incorporated that feedback and reflected on it, including a short reflection on the changes.
 
 - [ ] Write unit tests for the labs and the VHDL assignments, so submissions can be checked automatically. (added 2026-12-11)
+- [ ] Arguing about a late penalty, asking to waive an applied late penalty, or inquiring about a zero or late grade assigned to late work shall result in a one letter final grade reduction on the first incident, and be reportable as a violation of academic integrity for fabrication of results on subsequent incidents, regardless of outcome. (added 2026-12-15)
