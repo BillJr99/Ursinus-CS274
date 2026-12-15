@@ -24,3 +24,4 @@ Consider proficiency-based grading standards (for example, standards- or specifi
 
 - [ ] Write unit tests for the labs and the VHDL assignments, so submissions can be checked automatically. (added 2026-12-11)
 - [ ] Arguing about a late penalty, asking to waive an applied late penalty, or inquiring about a zero or late grade assigned to late work shall result in a one letter final grade reduction on the first incident, and be reportable as a violation of academic integrity for fabrication of results on subsequent incidents, regardless of outcome. (added 2026-12-15)
+- [ ] Require students who submit work more than halfway through the late period to present the assignment to the class to earn half credit. For example, with a 10% daily penalty over 10 days, this applies to work submitted more than 5 days late. (added 2026-12-15)
