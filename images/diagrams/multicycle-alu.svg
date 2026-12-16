@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" font-family="Arial, sans-serif" font-size="14">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#222"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="300" y="22" text-anchor="middle" font-size="14">One ALU shared across steps, with multiplexors choosing its inputs</text>
+<rect x="20" y="50" width="60" height="50" fill="#eef3fb" stroke="#222" stroke-width="1.5"/>
+<text x="50" y="80" text-anchor="middle">PC</text>
+<rect x="20" y="130" width="60" height="50" fill="#eef3fb" stroke="#222" stroke-width="1.5"/>
+<text x="50" y="160" text-anchor="middle">Reg A</text>
+<rect x="20" y="200" width="60" height="50" fill="#eef3fb" stroke="#222" stroke-width="1.5"/>
+<text x="50" y="230" text-anchor="middle">Reg B</text>
+<rect x="150" y="60" width="80" height="40" fill="#fff9e0" stroke="#222" stroke-width="1.5"/>
+<text x="190" y="85" text-anchor="middle">Mux</text>
+<rect x="150" y="130" width="80" height="40" fill="#fff9e0" stroke="#222" stroke-width="1.5"/>
+<text x="190" y="155" text-anchor="middle">Mux</text>
+<rect x="150" y="200" width="80" height="70" fill="#fff9e0" stroke="#222" stroke-width="1.5"/>
+<text x="190" y="223" text-anchor="middle">Mux</text>
+<text x="190" y="240" text-anchor="middle">B, 4, imm,</text>
+<text x="190" y="257" text-anchor="middle">imm x 4</text>
+<line x1="80" y1="75" x2="150" y2="75" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="80" y1="155" x2="150" y2="155" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="80" y1="225" x2="150" y2="225" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="310" y="110" width="100" height="90" fill="#e2f0d9" stroke="#222" stroke-width="1.5"/>
+<text x="360" y="160" text-anchor="middle">ALU</text>
+<line x1="230" y1="80" x2="310" y2="130" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="230" y1="235" x2="310" y2="180" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="480" y="125" width="90" height="60" fill="#eef3fb" stroke="#222" stroke-width="1.5"/>
+<text x="525" y="160" text-anchor="middle">ALUOut</text>
+<line x1="410" y1="155" x2="480" y2="155" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="300" y="300" text-anchor="middle" font-size="13">The same adder computes PC + 4, the branch target, and the data operation.</text>
+</svg>

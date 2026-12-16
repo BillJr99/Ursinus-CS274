@@ -149,7 +149,7 @@ info:
         - "The multiplexor (or &quot;mux&quot;) takes two inputs and selects one of them: for example, <code>A</code> passes through if <code>select</code> is <code>0</code>, and <code>B</code> passes through if <code>select</code> is <code>1</code>.  Draw a truth table and circuit for an ALU that selects between four options (you will need two select bits)."
         
     - model: |
-        <img src="https://www.researchgate.net/profile/V-Bhanumathi/publication/321814052/figure/fig2/AS:745655408529409@1554789511084/Functional-block-diagram-of-one-bit-ALU_W640.jpg" alt="1-bit Full Adder">
+        <img src="../images/diagrams/alu-1bit.svg" alt="1-bit Full Adder">
       title: A 1-bit ALU
       questions:
         - "Add the select line to this ALU such that the AND operation is select bits 00, the OR operation is select bits 01, and the adder is select bits 10.  Call this select line <code>operation</code>."

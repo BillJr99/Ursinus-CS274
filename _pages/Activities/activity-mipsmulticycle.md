@@ -13,13 +13,13 @@ info:
 
   models:
     - model: |
-        <img src="https://www.researchgate.net/profile/Sharmin-Abdullah/publication/323748116/figure/fig1/AS:631599347531776@1527596427022/High-level-view-of-multi-cycle-Data-path-3_W640.jpg" alt="An abstract block diagram for a multi cycle MIPS architecture">
+        <img src="../images/diagrams/multicycle-abstract.svg" alt="An abstract block diagram for a multi cycle MIPS architecture">
       title: A Multicycle Datapath Design for MIPS
       questions:
         - "Notice the inputs to the ALU: there are several of them.  What are they, and how can we choose between them?"
         
     - model: |
-        <img src="https://slideplayer.com/16/5038796/big_thumb.jpg" alt="Consolidating the ALUs from the Single Cycle Datapath, since a single ALU can be used during each instruction step for a different purpose">
+        <img src="../images/diagrams/multicycle-alu.svg" alt="Consolidating the ALUs from the Single Cycle Datapath, since a single ALU can be used during each instruction step for a different purpose">
       title: Augmenting the Single Cycle MIPS Datapath to Consolidate the ALUs
       questions:
         - "Why does the multicycle approach use only a single ALU?  Why was this impossible with the single cycle design?"
@@ -79,14 +79,14 @@ info:
         </tbody>
         </table>    
         <br>
-        <img src="https://camo.githubusercontent.com/cabec94e61a35fe078491a579b88487211fe273b53eda3b8c1d88aa3b69e7c05/68747470733a2f2f7777772e636973652e75666c2e6564752f7e6d73737a2f436f6d704f72672f466967342e32322d4d4950532d4653432d436f6d706f736974652e676966" alt="Modifying the Control Unit to Output Specialized Control Signals at Each Instruction Stage">
+        <img src="https://www.cise.ufl.edu/~mssz/CompOrg/Fig4.22-MIPS-FSC-Composite.gif" alt="Modifying the Control Unit to Output Specialized Control Signals at Each Instruction Stage">
       title: Modifying the Control Unit to Output Specialized Control Signals at Each Instruction Stage via a Finite State Machine
       questions:
         - "Describe the functionality of each control signal in this datapath, for each instruction cycle stage."   
         - "How does the conditional and boolean logic of the multi-cycle control unit differ from that of the single cycle control?  In other words, what additional input(s) are needed to the control unit to determine the output control bits, beyond merely the opcode and function code?"
 
     - model: |   
-        <img src="https://camo.githubusercontent.com/93dad2cf0647e66de5070ee90c99adaa1fe3045fa322f15bccc6fa6dcbf96050/68747470733a2f2f692e696d6775722e636f6d2f6d5758485770542e706e67" alt="The MIPS Multi Cycle Datapath">
+        <img src="https://i.imgur.com/mWXHWpT.png" alt="The MIPS Multi Cycle Datapath">
       title: The MIPS Multicycle Datapath
       questions:
         - "Trace an add, beq, and j instruction through this datapath."

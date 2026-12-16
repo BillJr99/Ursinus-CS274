@@ -10,7 +10,7 @@ info:
 
   models:
     - model: |
-        <img src="https://www.cs.fsu.edu/~hawkes/cda3101lects/chap3/F3.22.gif" alt="MIPS Stack Diagram">
+        <img src="../images/diagrams/stack.svg" alt="MIPS Stack Diagram">
       title: The MIPS Stack
       questions:
         - In which direction does the stack grow?  Why do you think this is?  In other words, why not have it grow in the same direction as the heap?

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 265" width="620" font-family="Arial, sans-serif" font-size="14">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#222"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="300" y="20" text-anchor="middle" font-size="14">Pipelined execution: a new instruction starts every cycle</text>
+<rect x="110" y="40" width="70" height="36" fill="#fde9d9" stroke="#222" stroke-width="1.5"/>
+<text x="145" y="63" text-anchor="middle">IF</text>
+<rect x="180" y="40" width="70" height="36" fill="#e2f0d9" stroke="#222" stroke-width="1.5"/>
+<text x="215" y="63" text-anchor="middle">ID</text>
+<rect x="250" y="40" width="70" height="36" fill="#eef3fb" stroke="#222" stroke-width="1.5"/>
+<text x="285" y="63" text-anchor="middle">EX</text>
+<rect x="320" y="40" width="70" height="36" fill="#fff9e0" stroke="#222" stroke-width="1.5"/>
+<text x="355" y="63" text-anchor="middle">MEM</text>
+<rect x="390" y="40" width="70" height="36" fill="#ece6f5" stroke="#222" stroke-width="1.5"/>
+<text x="425" y="63" text-anchor="middle">WB</text>
+<text x="100" y="63" text-anchor="end" font-size="13">Instr 1</text>
+<rect x="180" y="85" width="70" height="36" fill="#fde9d9" stroke="#222" stroke-width="1.5"/>
+<text x="215" y="108" text-anchor="middle">IF</text>
+<rect x="250" y="85" width="70" height="36" fill="#e2f0d9" stroke="#222" stroke-width="1.5"/>
+<text x="285" y="108" text-anchor="middle">ID</text>
+<rect x="320" y="85" width="70" height="36" fill="#eef3fb" stroke="#222" stroke-width="1.5"/>
+<text x="355" y="108" text-anchor="middle">EX</text>
+<rect x="390" y="85" width="70" height="36" fill="#fff9e0" stroke="#222" stroke-width="1.5"/>
+<text x="425" y="108" text-anchor="middle">MEM</text>
+<rect x="460" y="85" width="70" height="36" fill="#ece6f5" stroke="#222" stroke-width="1.5"/>
+<text x="495" y="108" text-anchor="middle">WB</text>
+<text x="100" y="108" text-anchor="end" font-size="13">Instr 2</text>
+<rect x="250" y="130" width="70" height="36" fill="#fde9d9" stroke="#222" stroke-width="1.5"/>
+<text x="285" y="153" text-anchor="middle">IF</text>
+<rect x="320" y="130" width="70" height="36" fill="#e2f0d9" stroke="#222" stroke-width="1.5"/>
+<text x="355" y="153" text-anchor="middle">ID</text>
+<rect x="390" y="130" width="70" height="36" fill="#eef3fb" stroke="#222" stroke-width="1.5"/>
+<text x="425" y="153" text-anchor="middle">EX</text>
+<rect x="460" y="130" width="70" height="36" fill="#fff9e0" stroke="#222" stroke-width="1.5"/>
+<text x="495" y="153" text-anchor="middle">MEM</text>
+<rect x="530" y="130" width="70" height="36" fill="#ece6f5" stroke="#222" stroke-width="1.5"/>
+<text x="565" y="153" text-anchor="middle">WB</text>
+<text x="100" y="153" text-anchor="end" font-size="13">Instr 3</text>
+<rect x="320" y="175" width="70" height="36" fill="#fde9d9" stroke="#222" stroke-width="1.5"/>
+<text x="355" y="198" text-anchor="middle">IF</text>
+<rect x="390" y="175" width="70" height="36" fill="#e2f0d9" stroke="#222" stroke-width="1.5"/>
+<text x="425" y="198" text-anchor="middle">ID</text>
+<rect x="460" y="175" width="70" height="36" fill="#eef3fb" stroke="#222" stroke-width="1.5"/>
+<text x="495" y="198" text-anchor="middle">EX</text>
+<rect x="530" y="175" width="70" height="36" fill="#fff9e0" stroke="#222" stroke-width="1.5"/>
+<text x="565" y="198" text-anchor="middle">MEM</text>
+<rect x="600" y="175" width="70" height="36" fill="#ece6f5" stroke="#222" stroke-width="1.5"/>
+<text x="635" y="198" text-anchor="middle">WB</text>
+<text x="100" y="198" text-anchor="end" font-size="13">Instr 4</text>
+<text x="145" y="230" text-anchor="middle" font-size="12">1</text>
+<text x="215" y="230" text-anchor="middle" font-size="12">2</text>
+<text x="285" y="230" text-anchor="middle" font-size="12">3</text>
+<text x="355" y="230" text-anchor="middle" font-size="12">4</text>
+<text x="425" y="230" text-anchor="middle" font-size="12">5</text>
+<text x="495" y="230" text-anchor="middle" font-size="12">6</text>
+<text x="565" y="230" text-anchor="middle" font-size="12">7</text>
+<text x="635" y="230" text-anchor="middle" font-size="12">8</text>
+<text x="300" y="252" text-anchor="middle" font-size="12">Clock cycle</text>
+</svg>

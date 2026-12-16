@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 285" width="560" font-family="Arial, sans-serif" font-size="14">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#222"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="190" y="22" text-anchor="middle" font-size="14">MIPS memory layout, high addresses at the top</text>
+<rect x="60" y="35" width="260" height="50" fill="#fde9d9" stroke="#222" stroke-width="1.5"/>
+<text x="190" y="65" text-anchor="middle">Stack (grows down)</text>
+<rect x="60" y="85" width="260" height="40" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="190" y="110" text-anchor="middle">Free space</text>
+<rect x="60" y="125" width="260" height="50" fill="#e2f0d9" stroke="#222" stroke-width="1.5"/>
+<text x="190" y="155" text-anchor="middle">Heap (grows up)</text>
+<rect x="60" y="175" width="260" height="40" fill="#eef3fb" stroke="#222" stroke-width="1.5"/>
+<text x="190" y="200" text-anchor="middle">Static data</text>
+<rect x="60" y="215" width="260" height="40" fill="#eef3fb" stroke="#222" stroke-width="1.5"/>
+<text x="190" y="240" text-anchor="middle">Program text</text>
+<text x="55" y="52" text-anchor="end" font-size="12">0x7fffeffc</text>
+<text x="55" y="252" text-anchor="end" font-size="12">0x00400000</text>
+<line x1="340" y1="60" x2="340" y2="110" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="350" y="95" text-anchor="start" font-size="12">push: addi $sp, $sp, -4</text>
+<text x="350" y="112" text-anchor="start" font-size="12">pop: addi $sp, $sp, 4</text>
+<text x="60" y="275" font-size="12">$sp always points at the most recently pushed word.</text>
+</svg>
