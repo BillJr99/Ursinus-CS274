@@ -39,7 +39,7 @@ info:
     - model: |
         <img src="https://i.stack.imgur.com/uNH44.gif" alt="A Direct Mapped Single Word Block Cache">
         <br>
-        <img src="https://harttle.land/assets/img/blog/direct-mapped-cache.png" alt="Direct Mapped Cache Design with Address Bits">
+        <img src="../images/diagrams/direct-mapped-cache.svg" alt="Direct Mapped Cache Design with Address Bits">
       title: Exploiting Temporal Locality with the Direct Mapped Cache
       questions:
         - "Which address bits are used to determine which block a word maps to?"
@@ -198,7 +198,7 @@ info:
         - "What other words would be loaded into this block?"
 
     - model: |
-        <img src="https://harttle.land/assets/img/blog/set-associative.png" alt="A set associative cache">
+        <img src="../images/diagrams/set-associative.svg" alt="A set associative cache">
       title: Mitigating Cache Conflicts with Associative Caches
       questions:
         - "Draw a 1 MB cache that is 4-way set associative, with 8 words per block."

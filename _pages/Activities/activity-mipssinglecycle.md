@@ -12,7 +12,7 @@ info:
 
   models:
     - model: |
-        <img src="https://harttle.land/assets/img/blog/mips-abs.png" alt="The abstract MIPS Single Cycle Datapath">
+        <img src="../images/diagrams/mips-abs.svg" alt="The abstract MIPS Single Cycle Datapath">
       title: Abstract MIPS Datapath
       questions:
         - "There are five basic steps in this abstract datapath.  In your own words, describe each one."
@@ -21,7 +21,7 @@ info:
         - "The register unit accepts three registers (<code>rs</code>, <code>rt</code>, and <code>rd</code>).  However, sometimes <code>rd</code> is the write register (for R type instructions), and sometimes <code>rt</code> is the write register (for I type instructions).  Add a multiplexor to select the correct register."
         
     - model: |
-        <img src="https://harttle.land/assets/img/blog/mips-basic.png" alt="Control Signals for the MIPS Single Cycle Components">
+        <img src="../images/diagrams/mips-basic.svg" alt="Control Signals for the MIPS Single Cycle Components">
         <br>
         <img src="https://i.imgur.com/VFBxSlq.png" alt="Description of the Control Signals">
       title: Using Control Signals to Manipulate the Datapath Components
@@ -30,7 +30,7 @@ info:
         - "Name an instruction that would cause each possible control value, and what that value would be."      
 
     - model: |
-        <img src="https://harttle.land/assets/img/blog/mips-all.png" alt="Single Cycle Datapath with Control Signals">
+        <img src="../images/diagrams/mips-all.svg" alt="Single Cycle Datapath with Control Signals">
         <br>
         <style type="text/css">
         .tg  {border-collapse:collapse;border-spacing:0;}

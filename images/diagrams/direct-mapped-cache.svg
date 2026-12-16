@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 360" width="740" font-family="Arial, sans-serif" font-size="14">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#222"/></marker><marker id="r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c00"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="30" y="20" text-anchor="start" font-size="14" fill="#000">Direct mapped cache with 1024 one-word blocks</text>
+<rect x="30" y="40" width="200" height="32" fill="#fde9d9" stroke="#222" stroke-width="1.5"/>
+<text x="130" y="61" text-anchor="middle">Tag (bits 31-12)</text>
+<rect x="230" y="40" width="150" height="32" fill="#e2f0d9" stroke="#222" stroke-width="1.5"/>
+<text x="305" y="61" text-anchor="middle">Index (bits 11-2)</text>
+<rect x="380" y="40" width="90" height="32" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<text x="425" y="61" text-anchor="middle">Byte (1-0)</text>
+<rect x="30" y="140" width="60" height="26" fill="#e2f0d9" stroke="#222" stroke-width="1.5"/>
+<text x="60" y="158" text-anchor="middle">Index</text>
+<rect x="90" y="140" width="60" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="120" y="158" text-anchor="middle">Valid</text>
+<rect x="150" y="140" width="150" height="26" fill="#eef3fb" stroke="#222" stroke-width="1.5"/>
+<text x="225" y="158" text-anchor="middle">Data (32 bits)</text>
+<rect x="300" y="140" width="110" height="26" fill="#fde9d9" stroke="#222" stroke-width="1.5"/>
+<text x="355" y="158" text-anchor="middle">Tag</text>
+<rect x="30" y="166" width="60" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="60" y="184" text-anchor="middle">0</text>
+<rect x="90" y="166" width="60" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="120" y="184" text-anchor="middle"></text>
+<rect x="150" y="166" width="150" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="225" y="184" text-anchor="middle"></text>
+<rect x="300" y="166" width="110" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="355" y="184" text-anchor="middle"></text>
+<rect x="30" y="192" width="60" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="60" y="210" text-anchor="middle">1</text>
+<rect x="90" y="192" width="60" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="120" y="210" text-anchor="middle"></text>
+<rect x="150" y="192" width="150" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="225" y="210" text-anchor="middle"></text>
+<rect x="300" y="192" width="110" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="355" y="210" text-anchor="middle"></text>
+<rect x="30" y="218" width="60" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="60" y="236" text-anchor="middle">2</text>
+<rect x="90" y="218" width="60" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="120" y="236" text-anchor="middle"></text>
+<rect x="150" y="218" width="150" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="225" y="236" text-anchor="middle"></text>
+<rect x="300" y="218" width="110" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="355" y="236" text-anchor="middle"></text>
+<rect x="30" y="244" width="60" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="60" y="262" text-anchor="middle">...</text>
+<rect x="90" y="244" width="60" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="120" y="262" text-anchor="middle"></text>
+<rect x="150" y="244" width="150" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="225" y="262" text-anchor="middle"></text>
+<rect x="300" y="244" width="110" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="355" y="262" text-anchor="middle"></text>
+<rect x="30" y="270" width="60" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="60" y="288" text-anchor="middle">1023</text>
+<rect x="90" y="270" width="60" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="120" y="288" text-anchor="middle"></text>
+<rect x="150" y="270" width="150" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="225" y="288" text-anchor="middle"></text>
+<rect x="300" y="270" width="110" height="26" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="355" y="288" text-anchor="middle"></text>
+<rect x="30" y="192" width="380" height="26" fill="none" stroke="#c00" stroke-width="2.5"/>
+<polyline points="305,72 305,138" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="312" y="100" text-anchor="start" font-size="12" fill="#000">index picks one row</text>
+<polyline points="130,72 130,115 520,115 520,188" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="140" y="132" text-anchor="start" font-size="12" fill="#000">tag from the address</text>
+<rect x="490" y="188" width="60" height="34" fill="#fff9e0" stroke="#222" stroke-width="1.5"/>
+<text x="520" y="210" text-anchor="middle">=</text>
+<polyline points="410,205 490,205" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="590" y="188" width="60" height="34" fill="#fff9e0" stroke="#222" stroke-width="1.5"/>
+<text x="620" y="210" text-anchor="middle">AND</text>
+<polyline points="550,205 590,205" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="650,205 700,205" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="706" y="210" text-anchor="start" font-size="14" fill="#000">Hit</text>
+<polyline points="620,260 620,222" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="620" y="278" text-anchor="middle" font-size="12" fill="#000">valid bit of the row</text>
+<polyline points="225,296 225,325" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="225" y="343" text-anchor="middle" font-size="12" fill="#000">Data returned on a hit</text>
+</svg>

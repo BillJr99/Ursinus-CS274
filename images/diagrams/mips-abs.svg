@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" font-family="Arial, sans-serif" font-size="14">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#222"/></marker><marker id="r" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c00"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="30" y="20" text-anchor="start" font-size="13" fill="#000">Abstract single cycle MIPS datapath: fetch, decode, execute, memory, write back</text>
+<rect x="20" y="110" width="60" height="60" fill="#ece6f5" stroke="#222" stroke-width="1.5"/>
+<text x="50" y="145" text-anchor="middle">PC</text>
+<rect x="130" y="110" width="100" height="60" fill="#e2f0d9" stroke="#222" stroke-width="1.5"/>
+<text x="180" y="136" text-anchor="middle">Instruction</text>
+<text x="180" y="153" text-anchor="middle">memory</text>
+<rect x="290" y="100" width="100" height="80" fill="#e2f0d9" stroke="#222" stroke-width="1.5"/>
+<text x="340" y="136" text-anchor="middle">Register</text>
+<text x="340" y="153" text-anchor="middle">file</text>
+<rect x="450" y="110" width="70" height="60" fill="#fde9d9" stroke="#222" stroke-width="1.5"/>
+<text x="485" y="145" text-anchor="middle">ALU</text>
+<rect x="580" y="110" width="100" height="60" fill="#e2f0d9" stroke="#222" stroke-width="1.5"/>
+<text x="630" y="136" text-anchor="middle">Data</text>
+<text x="630" y="153" text-anchor="middle">memory</text>
+<polyline points="80,140 130,140" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="230,140 290,140" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="260" y="130" text-anchor="middle" font-size="11" fill="#000">rs, rt, rd</text>
+<polyline points="390,140 450,140" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="520,140 580,140" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="680,140 720,140 720,215 340,215 340,180" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="470" y="232" text-anchor="end" font-size="12" fill="#000">write back to the register file</text>
+<rect x="130" y="260" width="100" height="34" fill="#fff9e0" stroke="#222" stroke-width="1.5"/>
+<text x="180" y="282" text-anchor="middle">Sign extend</text>
+<polyline points="180,170 180,260" fill="none" stroke="#222" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a)"/>
+<text x="188" y="225" text-anchor="start" font-size="11" fill="#000">immediate</text>
+<polyline points="230,277 485,277 485,170" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="30" y="48" width="70" height="30" fill="#fff9e0" stroke="#222" stroke-width="1.5"/>
+<text x="65" y="68" text-anchor="middle">PC + 4</text>
+<polyline points="65,78 65,110" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="210" y="48" width="70" height="30" fill="#fde9d9" stroke="#222" stroke-width="1.5"/>
+<text x="245" y="68" text-anchor="middle">Add</text>
+<rect x="400" y="48" width="70" height="30" fill="#fff9e0" stroke="#222" stroke-width="1.5"/>
+<text x="435" y="68" text-anchor="middle">Mux</text>
+<polyline points="100,63 210,63" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="280,63 400,63" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="150,63 150,38 435,38 435,48" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="470,63 740,63 740,320 50,320 50,170" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="400" y="345" text-anchor="middle" font-size="12" fill="#000">The mux picks PC + 4 or the branch target (PC + 4 plus the shifted immediate) as the next PC.</text>
+</svg>

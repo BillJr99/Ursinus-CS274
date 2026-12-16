@@ -28,7 +28,7 @@ info:
         - "These data and control lines can now be associated with one of up to five different instructions.  How can we keep them separated, while at the same time ensure we do not lose them as the instruction propagates from stage to stage?"
 
     - model: |
-        <img src="https://harttle.land/assets/img/blog/single-clock-cycle-pipeline.png" alt="Pipelined Datapath and Control with Pipeline Registers">
+        <img src="../images/diagrams/pipeline-registers.svg" alt="Pipelined Datapath and Control with Pipeline Registers">
         <br>
         <img src="../images/pipeline/pipeline-animation.gif" alt="Animation of instructions executing through the pipeline from Patterson and Hennessy Computer Organization and Design">
       title: Pipelined Datapath and Control with Pipeline Registers
@@ -36,7 +36,7 @@ info:
         - "What instructions cross stage boundaries during their stage execution?  How does this compare to the former &quot;backwards lines&quot; we saw in the datapath?"   
 
     - model: |
-        <img src="https://harttle.land/assets/img/blog/single-clock-cycle-pipeline.png" alt="The full pipelined datapath">
+        <img src="../images/diagrams/pipeline-registers.svg" alt="The full pipelined datapath">
       title: Correction to Allow Loads in the Writeback Stage
       questions:
         - "From which pipeline register should the <code>RegWrite</code> and <code>RegDst</code> control lines be fed, and why?"
