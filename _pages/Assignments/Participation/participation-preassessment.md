@@ -71,7 +71,7 @@ info:
     - weight: 3
       description: "Naming"
       preemerging: "Not identifiable"
-      beginning: "Both are missing"
+      beginning: "Both the title and your name are missing"
       progressing: "The name or title is missing"
       proficient: "The file or entry carries a clear title (for example, Pre-Assessment) and your name"
   

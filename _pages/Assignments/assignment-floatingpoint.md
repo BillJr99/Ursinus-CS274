@@ -61,7 +61,7 @@ info:
     - weight: 4
       description: "Special values"
       preemerging: "None are addressed"
-      beginning: "One is handled or documented"
+      beginning: "One of these is handled or documented"
       progressing: "Two of these are handled or documented"
       proficient: "Zero, denormals, infinity, and NaN are handled or clearly documented as unsupported"
     - weight: 6

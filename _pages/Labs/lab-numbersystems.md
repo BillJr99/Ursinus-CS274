@@ -58,7 +58,7 @@ info:
       preemerging: "You did not submit where the assignment says (for example, you emailed it or shared a link nobody can open), or the submission cannot be opened"
       beginning: "You submitted in the right place, but several details are off, or the grader had to ask you to fix a file or a link"
       progressing: "You submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a duplicate submission, or a missing team member name"
-      proficient: "Submitted as the Canvas submission, with the console log pasted into your class notebook, using a notebook page and the Canvas entry the lab names; every link and attachment opens without asking for permission"
+      proficient: "Submitted in Canvas where the lab says, with the console log pasted into a page of your class notebook; every link and attachment opens without asking for permission"
     - weight: 6
       description: "Documentation"
       preemerging: "There is no readme, report, or comments, or they do not relate to the work you submitted"

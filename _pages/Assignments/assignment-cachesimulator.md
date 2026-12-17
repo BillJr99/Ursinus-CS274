@@ -62,24 +62,24 @@ info:
     - weight: 3
       description: "Unit tests or trace tests"
       preemerging: "There are no tests"
-      beginning: "Tests cover one"
+      beginning: "Tests cover one of the three"
       progressing: "Tests cover two of the three"
       proficient: "Tests check address decomposition, LRU, and write-back, with expected hits and misses, and they pass"
     - weight: 4
       description: "Textbook questions 5.1 and 5.2"
-      preemerging: "You did not answer it"
+      preemerging: "You did not answer them"
       beginning: "Both have errors"
       progressing: "One is correct, or both are correct but work is missing"
       proficient: "Both are answered with the address breakdown and hit and miss labels per reference shown"
     - weight: 4
       description: "Textbook questions 5.5, 5.6.2, and 5.6.3"
-      preemerging: "You did not answer it"
+      preemerging: "You did not answer them"
       beginning: "One is correct"
       progressing: "Two of three are correct"
       proficient: "All are answered with the arithmetic shown"
     - weight: 3
       description: "Textbook questions 5.10.1, 5.10.2, and 5.10.4"
-      preemerging: "You did not answer it"
+      preemerging: "You did not answer them"
       beginning: "One part is correct"
       progressing: "Two parts are correct"
       proficient: "All three parts are answered with the work shown"

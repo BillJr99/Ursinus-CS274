@@ -60,7 +60,7 @@ info:
       preemerging: "The quiz is not taken or is mostly wrong"
       beginning: "The quiz is taken with three or four wrong"
       progressing: "The quiz is taken with one or two questions wrong"
-      proficient: "The quiz is taken by its deadline with all questions answered, and the score reflects the late, closing, and finals week policies"
+      proficient: "The quiz is taken by its deadline, and every question is answered correctly, including those on late work, closing dates, and finals week"
     - weight: 4
       description: "Submitted on time"
       preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
@@ -72,13 +72,13 @@ info:
       preemerging: "You did not submit where the assignment says (for example, you emailed it or shared a link nobody can open), or the submission cannot be opened"
       beginning: "You submitted in the right place, but several details are off, or the grader had to ask you to fix a file or a link"
       progressing: "You submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a duplicate submission, or a missing team member name"
-      proficient: "Submitted as one submission in Canvas with the survey answers, the syllabus answers, the headshot, and the Syllabus Quiz taken in Canvas, using the Canvas submission and the quiz in Canvas; every link and attachment opens without asking for permission"
+      proficient: "Submitted once in Canvas with the survey answers, the syllabus answers, and the headshot, and the Syllabus Quiz is taken in Canvas; every link and attachment opens without asking for permission"
     - weight: 6
       description: "Documentation"
-      preemerging: "There is no readme, report, or comments, or they do not relate to the work you submitted"
-      beginning: "Documentation is thin: the numbered answers mostly restate the code or the task, and a reader would have to guess how to build and run the work"
-      progressing: "Documentation covers most of what the assignment asks (the numbered answers), but one expected item is missing or a step needed to build and run the work is left out"
-      proficient: "There is no write-up to submit: your answers are numbered to match the questions and are written clearly enough to be graded without guessing; a reader can reproduce your work from the documentation alone"
+      preemerging: "No answers are written out, or they do not relate to the questions"
+      beginning: "The answers are thin: most only restate the question, and a grader would have to guess what you mean"
+      progressing: "Most answers are clear, but one is unnumbered or too brief to grade"
+      proficient: "No write-up is needed: your answers are numbered to match the questions and are clear enough to grade without guessing"
     - weight: 4
       description: "All required files included"
       preemerging: "Most required files are missing, so you submitted only part of the work"

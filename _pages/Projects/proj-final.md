@@ -105,7 +105,7 @@ info:
       preemerging: "You did not submit where the assignment says (for example, you emailed it or shared a link nobody can open), or the submission cannot be opened"
       beginning: "You submitted in the right place, but several details are off, or the grader had to ask you to fix a file or a link"
       progressing: "You submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a duplicate submission, or a missing team member name"
-      proficient: "Submitted as one team submission in Canvas (or as the page directs) with a link to the repository or an archive, and every team member named, using the repository or archive and documents the page names; every link and attachment opens without asking for permission; all team members are listed"
+      proficient: "Submitted as one team submission in Canvas (or as the page directs) with a link to the repository or an archive, and every team member named; every link and attachment opens without asking for permission; all team members are listed"
     - weight: 6
       description: "Documentation"
       preemerging: "There is no readme, report, or comments, or they do not relate to the work you submitted"

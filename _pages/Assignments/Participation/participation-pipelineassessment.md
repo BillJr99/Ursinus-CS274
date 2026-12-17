@@ -61,7 +61,7 @@ info:
     - weight: 4
       description: "Name and instructions labeled"
       preemerging: "Nothing is labeled"
-      beginning: "Both are missing for part of the work"
+      beginning: "Your name and the instruction labels are both missing from part of the work"
       progressing: "One is missing"
       proficient: "Your name and each instruction are labeled on the page"
 
