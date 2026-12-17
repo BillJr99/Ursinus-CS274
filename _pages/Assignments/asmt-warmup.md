@@ -13,36 +13,30 @@ info:
   submission: "Submit this assignment in Canvas: your survey answers, your answers to the syllabus questions, and the Syllabus Quiz. There is no need to write up any documentation. You may also message me on Microsoft Teams if you have a question or want to say hello, but that is optional."
   points: 10
   rubric:
-    - weight: 14
-      description: "Personal survey answers 1 to 9"
+    - weight: 16
+      description: "Personal survey questions 1 to 9"
       preemerging: "Three or fewer are answered"
       beginning: "Four to six questions are answered"
       progressing: "Seven or eight questions are answered, or answers are one word"
       proficient: "All nine survey questions are answered in full sentences with real detail (including reasons and worries)"
-    - weight: 6
-      description: "Headshot attached"
+    - weight: 7
+      description: "Survey question 10: headshot attached"
       preemerging: "No headshot is attached"
       beginning: "A headshot is described but not attached"
       progressing: "A headshot is attached but unclear or cropped"
       proficient: "A clear headshot is attached to the Canvas submission"
-    - weight: 8
-      description: "Introduction posted to the Canvas Introductions forum"
+    - weight: 9
+      description: "Survey question 11: introduction posted to the Canvas Introductions forum"
       preemerging: "No post is made"
       beginning: "A post is made in the wrong forum"
       progressing: "A post is made but it is one line with no content"
       proficient: "A short introduction and hello is posted to the Introductions discussion"
-    - weight: 4
-      description: "Pseudonym preference stated"
+    - weight: 5
+      description: "Survey question 12: pseudonym preference stated"
       preemerging: "You did not address it"
       beginning: "The question is mentioned but not answered"
       progressing: "The preference is stated without the name"
       proficient: "The submission says whether you want a pseudonym and, if so, what name"
-    - weight: 5
-      description: "Class notebook set up"
-      preemerging: "The notebook is not set up"
-      beginning: "The notebook link is opened only"
-      progressing: "The notebook is opened but one setup step is missing"
-      proficient: "The class notebook is opened and the setup steps in the page are done, and the submission says so"
     - weight: 12
       description: "Syllabus questions 1 to 5 (true or false)"
       preemerging: "One or none are correct"
