@@ -194,6 +194,8 @@ schedule:
     readings:
       - rtitle: "Why the First Computers were Made out of Light Bulbs"
         rlink: "https://www.youtube.com/watch?v=FU_YFpfDqqA"
+      - rtitle: "Working in the Terminal (LiaScript activity)"
+        rlink: "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-Exercises/main/Terminal/liascript-terminal.md"
     deliverables:
       - dtitle: "Programming Assignment: Warmup Handed Out"
         dlink: "./Assignments/Warmup"
