@@ -198,7 +198,6 @@ schedule:
       - dtitle: "Programming Assignment: Warmup Handed Out"
         dlink: "./Assignments/Warmup"
         points: 10
-        submission_types: "noupload"
   - week: "0"
     date: "2"
     title: "From Circuits to Systems: the 555 Timer"
@@ -230,7 +229,6 @@ schedule:
       - dtitle: "Programming Assignment: Warmup Due"
         dlink: "./Assignments/Warmup"
         points: 10
-        submission_types: "noupload"
   - week: "1"
     date: "1"
     title: "Lab: Number Systems"
