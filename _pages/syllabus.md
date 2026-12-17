@@ -144,17 +144,17 @@ goals:
 
 grade_breakdown:
 - category: "Programming Assignments"
-  weight: "18%"
+  weight: "15%"
 - category: "Labs"
-  weight: "27%"
+  weight: "25%"
 - category: "Written Assignments"
-  weight: "9%"
+  weight: "10%"
 - category: "Participation and Quizzes"
-  weight: "4.5%"
+  weight: "5%"
 - category: "Midterm Exam"
-  weight: "13.5%"
+  weight: "15%"
 - category: "Final Project"
-  weight: "18%"
+  weight: "20%"
 - category: "On-Time Submissions"
   weight: "10%"
 
