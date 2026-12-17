@@ -11,24 +11,84 @@ info:
     - To implement computer multiplication and division algorithms
 
   rubric:
-    - weight: 50
-      description: Algorithm Implementation
-      preemerging: The algorithm fails on the test inputs due to major issues, or the program fails to compile and/or run
-      beginning: The algorithm fails on the test inputs due to one or more minor issues
-      progressing: The algorithm is implemented to solve the problem correctly according to given test inputs, but would fail if executed in a general case due to a minor issue or omission in the algorithm design or implementation
-      proficient: A reasonable algorithm is implemented to solve the problem which correctly solves the problem according to the given test inputs, and would be reasonably expected to solve the problem in the general case
-    - weight: 30
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, or code structure departs significantly from best practice, and/or the code departs significantly from the style guide
-      beginning: Code commenting and structure is limited in ways that reduce the readability of the program, and/or there are minor departures from the style guide
-      progressing: Code documentation is present that re-states the explicit code definitions, and/or code is written that mostly adheres to the style guide
-      proficient: Code is documented at non-trivial points in a manner that enhances the readability of the program, and code is written according to the style guide
-    - weight: 20
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, because it is lacking a readme writeup)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed, and with at least superficial responses to the bolded questions throughout
-      proficient: The program is submitted according to the directions, including a readme writeup describing the solution, and thoughtful answers to the bolded or textbook questions throughout
+    - weight: 8
+      description: "Registers modeled as variables"
+      preemerging: "The program does not follow the circuit; there is no mapping to registers"
+      beginning: "Only some circuit registers appear, and the rest are hidden in the code"
+      progressing: "Most circuit registers are modeled, but one is merged with another"
+      proficient: "Each register in the multiplier and divider circuit (multiplicand, multiplier, product, quotient, remainder) is a named register or variable in your program"
+    - weight: 18
+      description: "Multiplication algorithm as a state machine"
+      preemerging: "There is no working multiplication"
+      beginning: "The multiply program produces correct results only for small or special inputs"
+      progressing: "The multiply loop is correct for most inputs but one step (for example, the shift direction) is wrong"
+      proficient: "The multiply program follows the flowchart: test the low multiplier bit, add the multiplicand to the product if set, shift the multiplicand left and the multiplier right, and repeat for each bit"
+    - weight: 18
+      description: "Division algorithm as a state machine"
+      preemerging: "There is no working division"
+      beginning: "The division gives a correct quotient but a wrong remainder, or the reverse"
+      progressing: "The division is correct for most inputs but fails on one case (for example, a divisor larger than the dividend)"
+      proficient: "The divide program follows the flowchart: subtract the divisor, test the sign, restore or keep the remainder, shift, and repeat, producing a correct quotient and remainder"
+    - weight: 10
+      description: "Allowed instructions only"
+      preemerging: "Both programs rely on mul or div"
+      beginning: "A disallowed instruction is the core of one program"
+      progressing: "One use of a disallowed instruction appears in a helper step"
+      proficient: "No mul or div instructions are used; only sll, add, and the other allowed arithmetic and logic instructions"
+    - weight: 10
+      description: "Result registers and 16-bit assumption"
+      preemerging: "Results are not stored in registers the lab describes"
+      beginning: "Results are stored but over- or underflow for 16-bit inputs"
+      progressing: "Results are stored correctly but placement is unclear"
+      proficient: "The product is placed in a pair of 32-bit registers (or a 32-bit register for 16-bit inputs), and the quotient and remainder are in their own registers or halves, as the lab states"
+    - weight: 10
+      description: "Tested inputs"
+      preemerging: "No tests are shown"
+      beginning: "Tests are listed without their outputs"
+      progressing: "Tests cover typical values but not the edge cases"
+      proficient: "The readme shows tested inputs for each program, including zero, one, and a large 16-bit value, and the outputs are correct"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
+      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
+      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
+      proficient: "Submitted on or before the due date and time, with no late penalty"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
+      beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
+      progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
+      proficient: "Submitted as a single submission in Canvas, using the .asm file(s) and a readme; every link and attachment opens without asking for permission"
+    - weight: 6
+      description: "Documentation"
+      preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
+      beginning: "Documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
+      progressing: "Documentation covers most of what the assignment asks (the comments and the readme), but one expected item is missing or a step needed to build and run the work is left out"
+      proficient: "Comments map each register to its place in the circuit, label each state of the control flow, and the readme answers the lab questions and shows tested inputs; a reader can build and run (or reproduce) your work from this documentation alone"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required items are missing; only part of the work was submitted"
+      beginning: "Two required items are missing, empty, or will not open"
+      progressing: "One required item is missing, empty, or will not open"
+      proficient: "Every required item is present, opens, and is the final version: the MIPS source for the multiplier and the divider (two files or two clearly labeled functions) and the readme"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is mostly clutter (compiled output, IDE folders, large data, many old copies), or it includes secrets or credentials"
+      beginning: "Several stray items are included, or an old or duplicate copy of the work makes it unclear which version to grade"
+      progressing: "One or two stray items are included (for example, one build artifact, an editor file, or an old copy)"
+      proficient: "The submission contains only what was asked for: no simulator output files, IDE or OS files, or old copies of either program, and no secrets, passwords, or personal data"
+    - weight: 3
+      description: "Organization"
+      preemerging: "No discernible organization: everything is in one place or one block, so the grader cannot tell what is what"
+      beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
+      progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
+      proficient: "Multiplication and division are in clearly separated files or functions, and each follows the flowchart's state order"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
+      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
+      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Registers and labels carry the circuit names (multiplicand, multiplier, product, quotient, remainder) and the two programs are named for what they do"
   readings:
     - rlink: ../Activities/ComputerArithmeticMultiplyDivide
       rtitle: "Computer Arithmetic: Multiplication and Division Algorithms"

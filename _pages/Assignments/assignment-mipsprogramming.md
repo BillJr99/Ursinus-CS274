@@ -16,35 +16,133 @@ info:
     rubric:
       - description: "Plan"
         one: "No plan yet."
-        two: "A plan with gaps: some steps, but not how you will test them."
-        three: "A clear plan: the steps, the data you need, and how you will check it works."
+        two: "A plan lists some steps but not the registers or how you will test them."
+        three: "A plan covers the registers, the loop, and how you will test several (x, y) pairs."
       - description: "Working start"
-        one: "Little or no code runs yet."
-        two: "Part of the program runs, or it runs only on the simplest case."
-        three: "The core of the program runs on a simple case, and you can show it."
+        one: "Little or no code assembles."
+        two: "The program assembles and reads input, but the loop does not run yet."
+        three: "The program reads x and y and computes at least one power in the simulator, and you can show it."
       - description: "Questions for feedback"
         one: "No questions or notes."
-        two: "A question or a blocker is described, but not what you tried."
+        two: "A question or blocker is described, but not what you tried."
         three: "Specific questions about what is hard, with what you already tried."
+      - description: "Submitted on time and documented"
+        one: "Late, or no comments."
+        two: "On time, with some comments or a short readme that is incomplete."
+        three: "On time, with comments and a short readme on how to run it."
+      - description: "Files, organization, and naming"
+        one: "Files are missing, disorganized, or unnamed."
+        two: "The files are present, but names or layout are unclear."
+        three: "The needed files are present, clearly named, and in a clean folder with no extras."
   rubric:
-    - weight: 45
-      description: Algorithm Implementation
-      preemerging: The program does not assemble in the MIPS simulator, crashes at runtime, or does not implement the iterative power algorithm (for example, it prints a hard-coded value or uses a pseudoinstruction to do the whole computation)
-      beginning: The program assembles and runs, prompting for x and y via syscalls, but computes an incorrect result on one or more of the provided test inputs due to a minor issue (for example, an off-by-one loop bound, an uninitialized result register, or reversed operands)
-      progressing: The program assembles, prompts for x and y via syscalls, computes x^y iteratively with a loop and the mul instruction, and prints the correct result via a syscall for the provided test inputs, but would fail in a general small-input case (for example, y = 0 or x = 1 is not handled, or a register is clobbered between iterations)
-      proficient: The program assembles and runs in the MIPS simulator, prompts the user for x and y using syscalls, computes x^y with an iterative loop using mul, correctly handles small general inputs including the y = 0 case, and prints the correct result to the console via a syscall
-    - weight: 27
-      description: Code Quality and Documentation
-      preemerging: The assembly source has no comments and no register-use documentation, and/or labels and structure make the loop impossible to follow
-      beginning: Comments are sparse or restate the instruction mnemonics (for example, "add one to t0"), and register usage is not documented, reducing the readability of the program
-      progressing: Most lines or blocks are commented in terms of the algorithm (for example, "multiply result by x"), and register usage is mostly consistent, but a register-usage summary or meaningful label names are missing in places
-      proficient: Each logical block of the program is commented in terms of the power algorithm rather than the mnemonics, a header comment documents which registers hold x, y, the loop counter, and the result, labels are meaningfully named, and register conventions (temporaries vs. saved) are respected
-    - weight: 18
-      description: Writeup, Textbook Questions, and Submission
-      preemerging: An incomplete submission is provided; the readme, memory layout sketch, and answers to Textbook Questions 2.1-2.3 are missing
-      beginning: The program is submitted, but the readme is missing one or more required elements (the solution description, the memory layout sketch, or answers to one or more of Textbook Questions 2.1-2.3 and the two address conversion questions)
-      progressing: The readme describes the solution and includes the memory layout sketch and an answer to each of Textbook Questions 2.1-2.3 and the two address conversion questions, but the sketch omits one of the required segments or addresses, or one or more question answers are superficial or lack shown work
-      proficient: The readme describes the solution, includes a memory layout sketch labeling the text segment, data segment, heap, and stack with their approximate addresses and the locations of the program's own labels, and answers each of Textbook Questions 2.1-2.3 and the two address conversion questions correctly with work shown (each MIPS line commented, register choices explained, and each address conversion step written out)
+    - weight: 6
+      description: "Prompt for and read x and y"
+      preemerging: "No input is read"
+      beginning: "Only one value is read, or one is hard-coded"
+      progressing: "Both values are read but one prompt is missing"
+      proficient: "The program prompts with syscall 4 and reads x and y with syscall 5 into separate registers"
+    - weight: 14
+      description: "Iterative power loop"
+      preemerging: "There is no working loop"
+      beginning: "The loop runs only for fixed values or does not terminate for some inputs"
+      progressing: "The loop works for most pairs but is off by one in the count"
+      proficient: "The loop multiplies the result by x once per pass, counts y down (or up), uses branches and labels correctly, and gives correct powers for several (x, y) pairs"
+    - weight: 6
+      description: "Edge cases"
+      preemerging: "None are correct"
+      beginning: "One or two are correct"
+      progressing: "Three of these are correct"
+      proficient: "y = 0 gives 1, y = 1 gives x, x = 0 gives 0, and 1 raised to any power gives 1"
+    - weight: 4
+      description: "Result printed and clean exit"
+      preemerging: "Nothing is printed"
+      beginning: "The wrong register is printed"
+      progressing: "The result prints but there is no clean exit"
+      proficient: "The result prints with syscall 1 and the program ends with syscall 10"
+    - weight: 6
+      description: "Memory layout sketch"
+      preemerging: "No sketch is included"
+      beginning: "Some segments or addresses are shown"
+      progressing: "All four segments and addresses are shown but your labels are missing"
+      proficient: "The sketch shows text at 0x00400000, data at 0x10010000, the heap growing up, and the stack growing down, with your own labels placed"
+    - weight: 4
+      description: "Textbook question 2.1"
+      preemerging: "Not answered"
+      beginning: "The translation has an error"
+      progressing: "The translation is correct but comments are missing"
+      proficient: "The C statement is translated to MIPS with each line commented and register choices stated"
+    - weight: 4
+      description: "Textbook question 2.2"
+      preemerging: "Not answered"
+      beginning: "The C has an error"
+      progressing: "The C is correct but roles are not identified"
+      proficient: "The MIPS sequence is translated back to C with each register's role identified"
+    - weight: 4
+      description: "Textbook question 2.3"
+      preemerging: "Not answered"
+      beginning: "The translation has an error"
+      progressing: "The translation is correct but comments are missing"
+      proficient: "A working MIPS translation with each line commented and constants handled correctly"
+    - weight: 6
+      description: "Address conversion question A"
+      preemerging: "Not answered"
+      beginning: "The offset is computed but the sign or the units are wrong"
+      progressing: "The answer is correct but the check is missing"
+      proficient: "The branch immediate is derived step by step (PC + 4, byte and word offset, 16-bit two's complement) and the target is recomputed as a check"
+    - weight: 6
+      description: "Address conversion question B"
+      preemerging: "Not answered"
+      beginning: "The field is derived but the opcode or the shift is wrong"
+      progressing: "The encoding is correct but the target is not rebuilt"
+      proficient: "The j instruction is encoded with the 26-bit field derived by dividing the target by 4, and the 32-bit target is rebuilt"
+    - weight: 4
+      description: "Testing evidence"
+      preemerging: "No testing is shown"
+      beginning: "Tests are mentioned but not recorded"
+      progressing: "Tests are listed but without expected values"
+      proficient: "The readme lists several small (x, y) pairs (including y = 0) with the program's output and the expected result"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
+      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
+      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
+      proficient: "Submitted on or before the due date and time, with no late penalty"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
+      beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
+      progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
+      proficient: "Submitted as a single submission in Canvas, using an .asm file and a readme; every link and attachment opens without asking for permission"
+    - weight: 6
+      description: "Documentation"
+      preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
+      beginning: "Documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
+      progressing: "Documentation covers most of what the assignment asks (the comments and the readme), but one expected item is missing or a step needed to build and run the work is left out"
+      proficient: "Comments describe each block of the program (prompt, loop, print, exit), and the readme describes your solution and holds the memory layout sketch, textbook answers, and address conversions; a reader can build and run (or reproduce) your work from this documentation alone"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required items are missing; only part of the work was submitted"
+      beginning: "Two required items are missing, empty, or will not open"
+      progressing: "One required item is missing, empty, or will not open"
+      proficient: "Every required item is present, opens, and is the final version: the .asm source file and the readme with the sketch, the textbook answers, and the two address conversion answers"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is mostly clutter (compiled output, IDE folders, large data, many old copies), or it includes secrets or credentials"
+      beginning: "Several stray items are included, or an old or duplicate copy of the work makes it unclear which version to grade"
+      progressing: "One or two stray items are included (for example, one build artifact, an editor file, or an old copy)"
+      proficient: "The submission contains only what was asked for: no simulator output files, IDE or OS files, or old copies of the program, and no secrets, passwords, or personal data"
+    - weight: 3
+      description: "Organization"
+      preemerging: "No discernible organization: everything is in one place or one block, so the grader cannot tell what is what"
+      beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
+      progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
+      proficient: "The program runs in order prompt, read, loop, print, exit, and the readme sections follow the order of the page"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
+      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
+      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "The source file ends in .asm, labels (loop, done) and registers are named for their role, and the readme sections are labeled by question"
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."

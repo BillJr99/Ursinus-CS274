@@ -15,6 +15,55 @@ info:
       rtitle: MIPS Pipeline Activity
     - rlink: ../../Activities/MIPSPipelineHazards
       rtitle: MIPS Pipeline Hazards Activity
+  rubric:
+    - weight: 24
+      description: "Pipeline diagram table"
+      preemerging: "The table is missing"
+      beginning: "The table has several errors"
+      progressing: "The table is right except for one stage or cycle"
+      proficient: "The table shows each instruction across the cycles with IF, ID, EX, MEM, and WB, with stalls placed correctly"
+    - weight: 16
+      description: "Data dependences identified"
+      preemerging: "None are identified"
+      beginning: "Few are identified"
+      progressing: "Most are identified"
+      proficient: "Every data dependence is circled and labeled as hazard or not"
+    - weight: 18
+      description: "Resolution of each hazard"
+      preemerging: "None are resolved"
+      beginning: "Some are resolved without reasons"
+      progressing: "Most are resolved with reasons"
+      proficient: "Each hazard is resolved with forwarding, a stall, or reordering, with a one-line reason (a load-use hazard costs one bubble)"
+    - weight: 16
+      description: "Cycle counts with and without forwarding"
+      preemerging: "No totals are given"
+      beginning: "Totals are given with errors"
+      progressing: "One total is correct"
+      proficient: "Both totals are computed correctly with the arithmetic shown"
+    - weight: 6
+      description: "Completed during the class period"
+      preemerging: "Not completed in class"
+      beginning: "Only part was done"
+      progressing: "Finished slightly after the period"
+      proficient: "Finished within the class period"
+    - weight: 12
+      description: "Work shown, legible, and organized"
+      preemerging: "Illegible or unordered"
+      beginning: "Hard to follow in places"
+      progressing: "Mostly legible and ordered"
+      proficient: "Work is legible and ordered, so a grader can follow each step"
+    - weight: 4
+      description: "Every required part present"
+      preemerging: "Only one part is present"
+      beginning: "Two parts are missing"
+      progressing: "One part is missing"
+      proficient: "Table, dependences, resolutions, and counts are all present"
+    - weight: 4
+      description: "Name and instructions labeled"
+      preemerging: "Nothing is labeled"
+      beginning: "Both are missing for part of the work"
+      progressing: "One is missing"
+      proficient: "Your name and each instruction are labeled on the page"
 
 tags:
   - participation

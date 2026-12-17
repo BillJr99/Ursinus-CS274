@@ -11,24 +11,84 @@ info:
     - To write a MIPS assembly program using iteration
 
   rubric:
-    - weight: 60
-      description: Algorithm Implementation
-      preemerging: The algorithm fails on the test inputs due to major issues, or the program fails to compile and/or run
-      beginning: The algorithm fails on the test inputs due to one or more minor issues
-      progressing: The algorithm is implemented to solve the problem correctly according to given test inputs, but would fail if executed in a general case due to a minor issue or omission in the algorithm design or implementation
-      proficient: A reasonable algorithm is implemented to solve the problem which correctly solves the problem according to the given test inputs, and would be reasonably expected to solve the problem in the general case
-    - weight: 30
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, or code structure departs significantly from best practice, and/or the code departs significantly from the style guide
-      beginning: Code commenting and structure is limited in ways that reduce the readability of the program, and/or there are minor departures from the style guide
-      progressing: Code documentation is present that re-states the explicit code definitions, and/or code is written that mostly adheres to the style guide
-      proficient: Code is documented at non-trivial points in a manner that enhances the readability of the program, and code is written according to the style guide
+    - weight: 12
+      description: "Prompt for and read the integer n"
+      preemerging: "No input is read; n is hard-coded"
+      beginning: "n is read but the program uses a fixed value for part of its work"
+      progressing: "n is read but the prompt is missing or n is overwritten later"
+      proficient: "The program prints a prompt with syscall 4 and reads n with syscall 5, and saves n in its own register"
+    - weight: 18
+      description: "Loop over k from 2 to n-1"
+      preemerging: "There is no loop; the checks are written out one by one"
+      beginning: "The loop runs but does not always terminate, or skips values of k"
+      progressing: "The loop runs but is off by one at an end (for example, includes n or starts at 1)"
+      proficient: "A loop starts k at 2, increments it each pass, and stops when k reaches n, with the branch and jump labels used correctly"
+    - weight: 14
+      description: "Remainder test with rem"
+      preemerging: "The remainder is never computed"
+      beginning: "The remainder is computed but its result is never tested"
+      progressing: "The remainder is computed but the zero test uses the wrong branch"
+      proficient: "Each pass computes n rem k and tests it against zero with a branch"
+    - weight: 12
+      description: "Early exit on a divisor"
+      preemerging: "The loop never exits early"
+      beginning: "The program notes a divisor but keeps looping"
+      progressing: "The loop stops but continues to print or run extra work"
+      proficient: "When any remainder is 0 the loop stops at once and the program prints that n is not prime"
     - weight: 10
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, because it is lacking a readme writeup)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed, and with at least superficial responses to the bolded questions throughout
-      proficient: The program is submitted according to the directions, including a readme writeup describing the solution, and thoughtful answers to the bolded questions throughout
+      description: "Prime result and exit"
+      preemerging: "No prime message is printed"
+      beginning: "The message prints for some primes but not for small inputs"
+      progressing: "The prime message prints but with no clean exit"
+      proficient: "If the loop finishes with no divisor, the program prints that n is prime, then exits with syscall 10"
+    - weight: 8
+      description: "Edge cases"
+      preemerging: "Most test inputs give wrong answers"
+      beginning: "It handles simple composites only"
+      progressing: "It handles all but one of these cases correctly (for example, n = 2)"
+      proficient: "The program gives the right answer for n = 2, 3, a larger prime, a composite, and a square such as 9"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
+      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
+      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
+      proficient: "Submitted on or before the due date and time, with no late penalty"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
+      beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
+      progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
+      proficient: "Submitted as a single submission in Canvas, using an .asm file and a readme; every link and attachment opens without asking for permission"
+    - weight: 6
+      description: "Documentation"
+      preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
+      beginning: "Documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
+      progressing: "Documentation covers most of what the assignment asks (the comments and the readme), but one expected item is missing or a step needed to build and run the work is left out"
+      proficient: "Comments mark the prompt, the loop setup, the remainder test, and the two outputs, and the readme says how to run the program and what inputs you tested; a reader can build and run (or reproduce) your work from this documentation alone"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required items are missing; only part of the work was submitted"
+      beginning: "Two required items are missing, empty, or will not open"
+      progressing: "One required item is missing, empty, or will not open"
+      proficient: "Every required item is present, opens, and is the final version: the .asm source file and the readme"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is mostly clutter (compiled output, IDE folders, large data, many old copies), or it includes secrets or credentials"
+      beginning: "Several stray items are included, or an old or duplicate copy of the work makes it unclear which version to grade"
+      progressing: "One or two stray items are included (for example, one build artifact, an editor file, or an old copy)"
+      proficient: "The submission contains only what was asked for: no simulator output files, IDE or OS files, or old copies of the program, and no secrets, passwords, or personal data"
+    - weight: 3
+      description: "Organization"
+      preemerging: "No discernible organization: everything is in one place or one block, so the grader cannot tell what is what"
+      beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
+      progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
+      proficient: "The code runs top to bottom as prompt, loop, prime message, composite message, exit, with labels set apart from the instructions"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
+      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
+      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Labels such as loop, notPrime, and done say what they do, and the registers for n and k are named in comments and used consistently"
 
   readings:
     - rlink: ../Activities/MIPSIteration

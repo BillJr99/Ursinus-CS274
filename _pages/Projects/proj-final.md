@@ -25,37 +25,117 @@ info:
         one: "No work to show yet."
         two: "Some work to show, but little of it supports the plan."
         three: "Work you can show that supports the plan, with what you learned so far."
+      - description: "Submitted on time and documented"
+        one: "Late, or no notes on the work."
+        two: "On time, with notes or a short readme that is incomplete."
+        three: "On time, with a short readme or notes naming the team, roles, and what exists so far."
+      - description: "Files, organization, and naming"
+        one: "Files are missing, disorganized, or unnamed."
+        two: "The files are present, but names or layout are unclear."
+        three: "The needed files are present, clearly named, and in a clean folder with no extras."
   rubric:
-    - weight: 36
-      description: Algorithm Implementation
-      preemerging: The circuit, microcontroller program, or VHDL simulation does not perform the task proposed and approved in the project proposal, or cannot be demonstrated or simulated at all
-      beginning: The system performs the proposed task in a demonstration or simulation, but fails on one or more of its intended cases due to a minor issue (for example, a miswired signal, an incorrect control input, or a timing issue in the simulation)
-      progressing: The system correctly performs the proposed task as demonstrated or simulated, but only for a narrow fixed case, or version control history (or initialed code sections) does not show meaningful check-ins from every team member
-      proficient: The system correctly performs the proposed task in the general cases described in the proposal, is demonstrated working (live, recorded, or in simulation), and the version control history (or commented code sections) shows meaningful contributions checked in by every team member
-    - weight: 18
-      description: Protocol Description
-      preemerging: Neither the components of the design nor how information flows between them (signals, buses, register transfers, or messages) is described at a level of detail adequate to comprehend how the system operates
-      beginning: Either the components (units of the circuit, program, or VHDL entities) or the flow of information between them is described adequately, but not both
-      progressing: The writeup describes both the components and the flow of information between them (for example, the control and data signals between units, or the message exchanges with the microcontroller) at an adequate level of detail to comprehend the system's operation
-      proficient: The writeup describes the components and the flow of information between them precisely enough that a classmate could rebuild the system from the tutorial alone, including pin/signal assignments or entity interfaces, the sequence of operations, and a diagram of the design
-    - weight: 18
-      description: Code Quality and Documentation
-      preemerging: Code (or VHDL) commenting and structure are absent, the circuit or design has no labeling or schematic, and/or the work departs significantly from the style guide
-      beginning: Comments and labeling are sparse or restate the statements themselves, and/or there are minor departures from the style guide that reduce the readability of the code, VHDL, or schematic
-      progressing: The code or VHDL is organized into functions, modules, or entities with comments describing what each does, and mostly adheres to the style guide, but comments restate definitions rather than explaining the design decisions
-      proficient: The code or VHDL is organized into well-named functions, modules, or entities, comments explain the architectural role of each part (what hardware behavior it implements and why), the schematic or wiring is labeled, and the work follows the style guide
-    - weight: 9
-      description: Presentation and Participation
-      preemerging: No presentation was provided, the presentation could not be viewed, or the presentation was not on the subject of the final project; one or more students did not participate in the project and the matter was not addressed by the team to the instructor
-      beginning: A presentation was provided that summarizes the project, but does not provide a demo of the working system or discuss broader impacts; each student participated in a meaningful way
-      progressing: A presentation was provided that summarizes the project, provides a demo (live, recorded, or simulated), and discusses broader impacts; all students participated in either the project or the presentation
-      proficient: A presentation was provided that summarizes the project, provides a demo, discusses broader impacts, and highlights the challenges the team overcame and how the group organized its development; every student had a speaking role and contributed to both the project and the presentation
-    - weight: 9
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided; the tutorial writeup is missing
-      beginning: The project is submitted, but not according to the directions in one or more ways (for example, the tutorial writeup is missing, or code and design files are not included)
-      progressing: The project is submitted according to the directions with a minor omission or correction needed, and the tutorial writeup would allow a classmate to follow the design with some effort
-      proficient: The project is submitted according to the directions, including a tutorial-style writeup with the parts/tools used, the schematic or design files, step-by-step reproduction instructions, and a description of the solution that a classmate could follow to rebuild it
+    - weight: 6
+      description: "Approved proposal and group document"
+      preemerging: "No proposal was submitted or approved"
+      beginning: "The proposal was sent late or was not approved before work began"
+      progressing: "The proposal was approved but one detail (a member's responsibilities or the summary) was thin"
+      proficient: "A proposal naming every member (2 or 3), summarizing the project, and listing each member's responsibilities was sent by each member and approved by the instructor before work began"
+    - weight: 14
+      description: "Design performs the approved task"
+      preemerging: "It does not perform the task, or cannot be demonstrated"
+      beginning: "It performs only part of the task, or only a narrow fixed case"
+      progressing: "It performs the task but fails one intended case because of a small fault (a miswired signal, a control input, or a timing issue)"
+      proficient: "The circuit, microcontroller program, or VHDL simulation performs the task in the approved proposal in its stated cases"
+    - weight: 8
+      description: "Correct for general cases, not one example"
+      preemerging: "No generality is shown"
+      beginning: "It works for one fixed case only"
+      progressing: "It works for the main case and one other"
+      proficient: "The system works for the general cases the proposal describes, tested with several inputs or scenarios"
+    - weight: 6
+      description: "Demonstration"
+      preemerging: "There is no demonstration"
+      beginning: "The demonstration is partial or shows only the final result"
+      progressing: "The demonstration works but one part cannot be checked"
+      proficient: "The system is shown working (live, recorded, or in simulation), with outputs the audience can check"
+    - weight: 6
+      description: "Components described"
+      preemerging: "Components are not described"
+      beginning: "Only some are described, or without roles"
+      progressing: "Most components are described"
+      proficient: "The tutorial names each component (units, VHDL entities, or program modules) and the role of each"
+    - weight: 6
+      description: "Flow of information described"
+      preemerging: "The flow is not described"
+      beginning: "The flow is described for only part of the system"
+      progressing: "The flow is described but pin or signal details are missing"
+      proficient: "The tutorial describes the signals, buses, register transfers, or messages between components, including pin or signal assignments or entity interfaces"
+    - weight: 4
+      description: "Diagram or schematic"
+      preemerging: "No diagram is included"
+      beginning: "The diagram is incomplete or does not match the build"
+      progressing: "The diagram is correct but unlabeled in places"
+      proficient: "A clear, labeled diagram or schematic shows the design and matches the build"
+    - weight: 6
+      description: "Tutorial a classmate could reproduce"
+      preemerging: "No tutorial steps are given"
+      beginning: "The steps are described at a high level only"
+      progressing: "The steps are mostly complete but one is missing"
+      proficient: "The steps (parts list, wiring or code, build, run, and expected result) are in order and precise enough to rebuild the system"
+    - weight: 4
+      description: "Every member's contribution in version control"
+      preemerging: "No version control or initials are used"
+      beginning: "Only one or two members show contributions"
+      progressing: "One member's contribution is thin or unclear"
+      proficient: "The version control history (or initialed or pseudonymed code sections) shows meaningful check-ins by every member"
+    - weight: 4
+      description: "Presentation with a role for every student"
+      preemerging: "No presentation, or most students do not speak"
+      beginning: "The presentation covers only part of the project, or one student does not speak"
+      progressing: "The presentation is complete but one student has a minimal role"
+      proficient: "The team presents live, every student has a speaking role, and the talk covers the design, demo, and what was learned"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
+      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
+      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
+      proficient: "Submitted on or before the due date and time, with no late penalty"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
+      beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
+      progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
+      proficient: "Submitted as one team submission in Canvas (or as the page directs) with a link to the repository or an archive, and every team member named, using the repository or archive and documents the page names; every link and attachment opens without asking for permission; all team members are listed"
+    - weight: 6
+      description: "Documentation"
+      preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
+      beginning: "Documentation is thin: the tutorial, comments, and readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
+      progressing: "Documentation covers most of what the assignment asks (the tutorial, comments, and readme), but one expected item is missing or a step needed to build and run the work is left out"
+      proficient: "The tutorial writeup explains the design, the build, and the run steps, the code or VHDL is commented, and a readme names the team and the roles; a reader can build and run (or reproduce) your work from this documentation alone"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required items are missing; only part of the work was submitted"
+      beginning: "Two required items are missing, empty, or will not open"
+      progressing: "One required item is missing, empty, or will not open"
+      proficient: "Every required item is present, opens, and is the final version: the proposal document, the design files (schematic, VHDL, or microcontroller code), the tutorial writeup with its diagram, and the presentation slides"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is mostly clutter (compiled output, IDE folders, large data, many old copies), or it includes secrets or credentials"
+      beginning: "Several stray items are included, or an old or duplicate copy of the work makes it unclear which version to grade"
+      progressing: "One or two stray items are included (for example, one build artifact, an editor file, or an old copy)"
+      proficient: "The submission contains only what was asked for: no compiled output, simulator work libraries, IDE or OS files, large videos or data not needed, old copies of the design, or credentials, and no secrets, passwords, or personal data"
+    - weight: 3
+      description: "Organization"
+      preemerging: "No discernible organization: everything is in one place or one block, so the grader cannot tell what is what"
+      beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
+      progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
+      proficient: "The repository or archive has clear folders (design, docs, slides), the tutorial runs in build order, and the slides follow the same story"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
+      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
+      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Files, entities, signals, and modules are named for their roles, and the repository, documents, and slides carry the project name and team"
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."

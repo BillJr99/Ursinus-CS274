@@ -14,36 +14,145 @@ info:
     rubric:
       - description: "Plan"
         one: "No plan yet."
-        two: "A plan with gaps: some steps, but not how you will test them."
-        three: "A clear plan: the steps, the data you need, and how you will check it works."
+        two: "A plan lists some components but not how they connect or how you will test them."
+        three: "A plan lists the components, their inputs and outputs, and how you will test each one."
       - description: "Working start"
-        one: "Little or no code runs yet."
-        two: "Part of the program runs, or it runs only on the simplest case."
-        three: "The core of the program runs on a simple case, and you can show it."
+        one: "Little or no code runs."
+        two: "Some components exist (for example, the register file), but nothing runs end to end."
+        three: "The simulator runs one instruction (for example, add) through the components and you can show it."
       - description: "Questions for feedback"
         one: "No questions or notes."
-        two: "A question or a blocker is described, but not what you tried."
+        two: "A question or blocker is described, but not what you tried."
         three: "Specific questions about what is hard, with what you already tried."
+      - description: "Submitted on time and documented"
+        one: "Late, or no notes on the code."
+        two: "On time, with some comments or a short readme that is incomplete."
+        three: "On time, with comments and a short readme on how to build and run."
+      - description: "Files, organization, and naming"
+        one: "Files are missing, disorganized, or unnamed."
+        two: "The files are present, but names or layout are unclear."
+        three: "The needed files are present, clearly named, and in a clean folder with no extras."
   rubric:
-    - weight: 54
-      description: Algorithm Implementation
-      preemerging: The program does not compile or run via the Makefile, cannot parse the assembly text file format, or executes instructions directly (for example, via string matching straight to a result) without modeling the datapath stages and control signals
-      beginning: The program parses the input file and models the datapath, but one or more of the five required instructions (add, sub, beq, lw, sw) produces incorrect register or memory state due to a minor issue (for example, a control signal such as RegDst or ALUSrc set incorrectly, or a branch target miscomputed)
-      progressing: All five instructions execute correctly for the tested programs, with simulated register and memory arrays and per-instruction control signals, but a general case fails -- for example, labels like "Label:" on the same line as an instruction are not parsed, beq's sign-extended and PC-relative offset is wrong for backward branches, or lw/sw offsets off $sp are mishandled
-      proficient: The simulator reads a MIPS assembly file, resolves labels, and for each of add, sub, beq, lw, and sw models the single cycle datapath -- setting the control signals (RegDst, ALUSrc, MemtoReg, RegWrite, MemRead, MemWrite, Branch, ALUOp), reading the register array, computing through the ALU, and updating registers, memory, and the PC (including taken and not-taken branches) -- correctly in the general case; a Makefile compiles and runs it
-    - weight: 18
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, the fetch/decode/execute logic is one monolithic block, and/or the code departs significantly from the style guide
-      beginning: Comments are sparse or restate the code, and/or there are minor departures from the style guide that reduce the readability of the datapath logic
-      progressing: The stages (fetch, decode, execute, memory, write-back) or units are organized into functions with comments describing what each does, and the code mostly adheres to the style guide, but comments restate definitions rather than naming the datapath elements and control lines being modeled
-      proficient: The code is structured to mirror the datapath -- with separately identifiable register file, ALU, control, and memory components -- comments name the control signals and datapath elements each section models, and the code follows the style guide
-    - weight: 18
-      description: Writeup, Textbook Questions, and Submission
-      preemerging: An incomplete submission is provided; the readme and the answers to Textbook Questions 4.1, 4.2, 4.4, 4.5, and 4.6 are missing
-      beginning: The program is submitted, but the readme is missing the solution description or answers to one or more of Textbook Questions 4.1, 4.2, 4.4, 4.5, and 4.6
-      progressing: The readme describes the solution and answers each of the five assigned questions, but one or more answers are superficial or state control signal values or latencies without showing which datapath elements and paths produced them
-      proficient: The readme describes the solution (including an example input program and its resulting register/memory state), and each of Textbook Questions 4.1, 4.2, 4.4, 4.5, and 4.6 is answered correctly with work shown -- identifying the datapath blocks and control signal values involved and, where asked, the latency arithmetic along each path
-      
+    - weight: 4
+      description: "Read the assembly program from a text file"
+      preemerging: "The program is hard-coded"
+      beginning: "Parsing works only for a fixed program"
+      progressing: "Parsing works for most lines but fails on one format (for example, offsets in lw and sw)"
+      proficient: "The simulator reads a program from a text file in the page's format and parses each line into an instruction and operands"
+    - weight: 4
+      description: "Register file and memory arrays"
+      preemerging: "Neither array is modeled"
+      beginning: "Only one array is modeled"
+      progressing: "Both exist but one is read or written directly without a function"
+      proficient: "A 32-register array and a memory array are created, initialized, and read and written through functions"
+    - weight: 8
+      description: "Control unit"
+      preemerging: "The control unit is missing"
+      beginning: "The control values are correct for two or three instructions"
+      progressing: "The control values are correct for four of the five instructions"
+      proficient: "A control unit sets RegDst, RegWrite, ALUSrc, ALUOp, MemRead, MemWrite, MemtoReg, and Branch correctly for each supported opcode"
+    - weight: 6
+      description: "ALU and add and sub"
+      preemerging: "Neither works"
+      beginning: "Both execute but with a wrong destination or operand"
+      progressing: "add works and sub fails (or the reverse)"
+      proficient: "The ALU supports add, sub, and the compare for beq, and add and sub execute correctly, writing the result to the destination register"
+    - weight: 8
+      description: "lw and sw"
+      preemerging: "Neither works"
+      beginning: "The address is computed but memory is not accessed"
+      progressing: "lw works and sw fails (or the reverse)"
+      proficient: "lw and sw compute the address from the base and sign-extended offset and read or write memory, with lw writing the register file"
+    - weight: 8
+      description: "beq and the PC update"
+      preemerging: "beq does not work"
+      beginning: "The branch decision is right but the target is wrong"
+      progressing: "The taken branch works but the not taken path is wrong"
+      proficient: "beq compares registers, and the PC becomes PC + 4 + offset * 4 when taken and PC + 4 otherwise, with correct results for taken and not taken"
+    - weight: 6
+      description: "Unit tests for ALU, control, and register file"
+      preemerging: "There are no unit tests"
+      beginning: "One component is tested"
+      progressing: "Two of three components are tested"
+      proficient: "Each component has asserts (for example, the control unit's expected signals per opcode), and all tests pass"
+    - weight: 4
+      description: "Makefile and make test"
+      preemerging: "There is no Makefile"
+      beginning: "The Makefile needs manual edits"
+      progressing: "The Makefile builds and runs but has no test target"
+      proficient: "The Makefile builds and runs a short sample program, and make test runs the tests"
+    - weight: 3
+      description: "Textbook question 4.1"
+      preemerging: "Not answered"
+      beginning: "Some subparts are right, with little reasoning"
+      progressing: "Most subparts are right"
+      proficient: "Each subpart is answered with signal values and widths, with reasoning"
+    - weight: 3
+      description: "Textbook question 4.2"
+      preemerging: "Not answered"
+      beginning: "The trace has several wrong values"
+      progressing: "The trace is correct but one value is missing"
+      proficient: "The instruction is traced and the value on each requested wire is stated"
+    - weight: 3
+      description: "Textbook question 4.4"
+      preemerging: "Not answered"
+      beginning: "Some are right with weak reasoning"
+      progressing: "Most scenarios are right"
+      proficient: "For each fault, which instructions still work and which break is stated and justified by the blocks and lines involved"
+    - weight: 3
+      description: "Textbook question 4.5"
+      preemerging: "Not answered"
+      beginning: "The table has several errors"
+      progressing: "The table is correct but X values are unexplained"
+      proficient: "The control signal table is re-derived for the modified datapath, with X values justified"
+    - weight: 4
+      description: "Textbook question 4.6"
+      preemerging: "Not answered"
+      beginning: "The sums contain an error"
+      progressing: "The sums are correct but the critical path is not named"
+      proficient: "Latency is summed along each instruction's path with arithmetic shown, and the critical path and clock period are named"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
+      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
+      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
+      proficient: "Submitted on or before the due date and time, with no late penalty"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
+      beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
+      progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
+      proficient: "Submitted as a single submission in Canvas, using source files, a Makefile, and a readme; every link and attachment opens without asking for permission"
+    - weight: 6
+      description: "Documentation"
+      preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
+      beginning: "Documentation is thin: the component comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
+      progressing: "Documentation covers most of what the assignment asks (the component comments and the readme), but one expected item is missing or a step needed to build and run the work is left out"
+      proficient: "Each component (ALU, control, register file, memory) has a comment describing its inputs and outputs, and the readme describes the structure, how to build, run, and test with make, an example run with its register and memory state, and the textbook answers; a reader can build and run (or reproduce) your work from this documentation alone"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required items are missing; only part of the work was submitted"
+      beginning: "Two required items are missing, empty, or will not open"
+      progressing: "One required item is missing, empty, or will not open"
+      proficient: "Every required item is present, opens, and is the final version: the simulator source, the unit test file(s), the Makefile, a sample input program, and the readme with the textbook answers"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is mostly clutter (compiled output, IDE folders, large data, many old copies), or it includes secrets or credentials"
+      beginning: "Several stray items are included, or an old or duplicate copy of the work makes it unclear which version to grade"
+      progressing: "One or two stray items are included (for example, one build artifact, an editor file, or an old copy)"
+      proficient: "The submission contains only what was asked for: no compiled binaries, object files, the build directory, IDE or OS files (such as .DS_Store or .vscode), virtual environments, or old copies, and no secrets, passwords, or personal data"
+    - weight: 3
+      description: "Organization"
+      preemerging: "No discernible organization: everything is in one place or one block, so the grader cannot tell what is what"
+      beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
+      progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
+      proficient: "Components are separate files or classes and the main loop wires them in datapath order (fetch, decode, execute, memory, write back)"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
+      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
+      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Components, signals, and variables use the datapath's names (RegDst, ALUSrc, MemtoReg, PC) and tests and files are named for what they check"
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."

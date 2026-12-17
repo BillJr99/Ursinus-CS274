@@ -12,24 +12,96 @@ info:
     - To gain familiarity with a MIPS simulator to run MIPS assembly language code
 
   rubric:
-    - weight: 60
-      description: Algorithm Implementation
-      preemerging: The algorithm fails on the test inputs due to major issues, or the program fails to compile and/or run
-      beginning: The algorithm fails on the test inputs due to one or more minor issues
-      progressing: The algorithm is implemented to solve the problem correctly according to given test inputs, but would fail if executed in a general case due to a minor issue or omission in the algorithm design or implementation
-      proficient: A reasonable algorithm is implemented to solve the problem which correctly solves the problem according to the given test inputs, and would be reasonably expected to solve the problem in the general case
-    - weight: 30
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, or code structure departs significantly from best practice, and/or the code departs significantly from the style guide
-      beginning: Code commenting and structure is limited in ways that reduce the readability of the program, and/or there are minor departures from the style guide
-      progressing: Code documentation is present that re-states the explicit code definitions, and/or code is written that mostly adheres to the style guide
-      proficient: Code is documented at non-trivial points in a manner that enhances the readability of the program, and code is written according to the style guide
+    - weight: 8
+      description: "Program skeleton and data section"
+      preemerging: "The program does not assemble, or has no .data section"
+      beginning: "The program assembles only after you fix the directives, or has one prompt"
+      progressing: "The skeleton is correct but one prompt lacks a newline or the .globl main line is missing"
+      proficient: "The program has .text and .globl main, a main label, and a .data section with two .asciiz prompts that each end with a newline"
     - weight: 10
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, because it is lacking a readme writeup)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed, and with at least superficial responses to the bolded questions throughout
-      proficient: The program is submitted according to the directions, including a readme writeup describing the solution, and thoughtful answers to the bolded questions throughout
+      description: "Prompt for and read wps and spw using syscalls"
+      preemerging: "No input is read, or the program uses a hard-coded wps and spw"
+      beginning: "Only one value is read correctly, or the syscall numbers are used in the wrong order"
+      progressing: "Both values are read, but one is overwritten because the same register is reused, or one prompt is missing"
+      proficient: "Syscall 4 prints each prompt (with $v0 set by li and $a0 by la) and syscall 5 reads each integer, and each value is copied into its own register before $v0 is reused"
+    - weight: 12
+      description: "Flesch-Kincaid formula computed with add, sub, and mul"
+      preemerging: "The formula is missing, or uses instructions the lab does not allow"
+      beginning: "The formula uses the right instructions but gives wrong results because of a missing constant or sign error"
+      progressing: "The formula is correct for simple inputs, but one operation is in the wrong order (for example, 5 is added instead of multiplied)"
+      proficient: "gradeLevel = wps + 5*spw - 12 is computed with the constants loaded by li and the order of operations respected, and the answer is correct for several inputs"
+    - weight: 8
+      description: "Result printed and program exits cleanly"
+      preemerging: "Nothing is printed, or the program crashes"
+      beginning: "The result prints from the wrong register so the value is wrong"
+      progressing: "The result prints but with no exit syscall, or with stray output"
+      proficient: "Syscall 1 prints the integer from $a0 and syscall 10 ends the program, with no extra output or crash"
+    - weight: 10
+      description: "Memory layout sketch"
+      preemerging: "No sketch is included"
+      beginning: "The sketch shows some segments or addresses, but no labels from your program"
+      progressing: "The sketch shows all four segments and the anchor addresses, but your own labels are missing or in the wrong segment"
+      proficient: "The sketch shows the text segment at 0x00400000, static data at 0x10010000, the heap growing up, and the stack growing down from near 0x7FFFFFFC, with main in text and both prompt labels in data"
+    - weight: 8
+      description: "Segments for $sp and PC"
+      preemerging: "Neither is addressed"
+      beginning: "Both are stated but placed in the wrong segment, or only named without saying where they point"
+      progressing: "One of the two is correct"
+      proficient: "The sketch (or text) says $sp points into the stack and the PC points into the text segment at the executing instruction"
+    - weight: 8
+      description: "Address of the first prompt string and why la loads it"
+      preemerging: "The question is not answered"
+      beginning: "The address is guessed or copied from the example without checking the simulator"
+      progressing: "The address is correct but the explanation of la is vague"
+      proficient: "The answer gives the first label's address from the simulator (0x10010000) and explains that la loads the label's address into $a0"
+    - weight: 10
+      description: "Address of the second string and the terminator"
+      preemerging: "The question is not answered"
+      beginning: "The address is off by the length of the terminator, or is stated without any arithmetic"
+      progressing: "The address is right but the \\0 byte is not accounted for in the explanation"
+      proficient: "The answer gives the second string's address and shows it equals the first address plus the first string's length including the invisible \\0 terminator"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
+      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
+      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
+      proficient: "Submitted on or before the due date and time, with no late penalty"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
+      beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
+      progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
+      proficient: "Submitted as a single submission in Canvas, using an .asm file and a readme (text, PDF, or Markdown); every link and attachment opens without asking for permission"
+    - weight: 6
+      description: "Documentation"
+      preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
+      beginning: "Documentation is thin: the program comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
+      progressing: "Documentation covers most of what the assignment asks (the program comments and the readme), but one expected item is missing or a step needed to build and run the work is left out"
+      proficient: "Each block of the program is commented with what it does (prompt, read, compute, print, exit), and the readme holds the memory layout sketch and the answers to the two address questions; a reader can build and run (or reproduce) your work from this documentation alone"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required items are missing; only part of the work was submitted"
+      beginning: "Two required items are missing, empty, or will not open"
+      progressing: "One required item is missing, empty, or will not open"
+      proficient: "Every required item is present, opens, and is the final version: the .asm source file and the readme with the memory layout sketch and the two address answers"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is mostly clutter (compiled output, IDE folders, large data, many old copies), or it includes secrets or credentials"
+      beginning: "Several stray items are included, or an old or duplicate copy of the work makes it unclear which version to grade"
+      progressing: "One or two stray items are included (for example, one build artifact, an editor file, or an old copy)"
+      proficient: "The submission contains only what was asked for: no simulator output files, IDE or OS files, or old copies of the program, and no secrets, passwords, or personal data"
+    - weight: 3
+      description: "Organization"
+      preemerging: "No discernible organization: everything is in one place or one block, so the grader cannot tell what is what"
+      beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
+      progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
+      proficient: "The program runs in the order prompt, read, compute, print, exit with the .data section before .text, and the readme puts the sketch before the two answers"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
+      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
+      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "The source file has a clear name ending in .asm, labels such as main and prompt strings are named for their role, and registers holding wps and spw are used consistently"
 
   readings:
     - rlink: ../Activities/MIPSInstructions

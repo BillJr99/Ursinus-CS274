@@ -11,24 +11,90 @@ info:
     - To connect individual ALU designs into a multi-bit ALU
 
   rubric:
-    - weight: 60
-      description: Algorithm Implementation
-      preemerging: The algorithm fails on the test inputs due to major issues, or the program fails to compile and/or run
-      beginning: The algorithm fails on the test inputs due to one or more minor issues
-      progressing: The algorithm is implemented to solve the problem correctly according to given test inputs, but would fail if executed in a general case due to a minor issue or omission in the algorithm design or implementation
-      proficient: A reasonable algorithm is implemented to solve the problem which correctly solves the problem according to the given test inputs, and would be reasonably expected to solve the problem in the general case
-    - weight: 30
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, or code structure departs significantly from best practice, and/or the code departs significantly from the style guide
-      beginning: Code commenting and structure is limited in ways that reduce the readability of the program, and/or there are minor departures from the style guide
-      progressing: Code documentation is present that re-states the explicit code definitions, and/or code is written that mostly adheres to the style guide
-      proficient: Code is documented at non-trivial points in a manner that enhances the readability of the program, and code is written according to the style guide
     - weight: 10
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, because it is lacking a readme writeup)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed, and with at least superficial responses to the bolded questions throughout
-      proficient: The program is submitted according to the directions, including a readme writeup describing the solution, and thoughtful answers to the bolded questions throughout
+      description: "Circuit diagram for the 4-bit ALU"
+      preemerging: "No schematic is included"
+      beginning: "The schematic shows the slices but not how they connect"
+      progressing: "The schematic is correct but one connection (for example, carry chain or shared Op) is missing"
+      proficient: "The schematic shows four chained 1-bit ALUs, the 4-bit a and b inputs, the shared Op and bInvert, and the carry chain from each carryout to the next carryin"
+    - weight: 18
+      description: "Structural ALU4 with four slices"
+      preemerging: "There is no ALU4"
+      beginning: "The design compiles but the carries or a bits are mis-wired"
+      progressing: "The slices are wired, but one slice or one operation gives wrong results"
+      proficient: "Four alu1bit instances (written out or in a for...generate loop) take a(i), b(i), and the shared control inputs, and write results(i), and the 4-bit result is correct for and, or, and add"
+    - weight: 10
+      description: "Carry chain"
+      preemerging: "There is no carry chain"
+      beginning: "The chain is partial, so results are wrong when a carry crosses a slice"
+      progressing: "The chain works except for the first or last slice"
+      proficient: "The carries vector links slice i's carryout to slice i+1's carryin, and carry(0) is wired to the carry-in or bInvert as the lab says"
+    - weight: 10
+      description: "Subtraction modification"
+      preemerging: "Subtraction is not implemented"
+      beginning: "bInvert is wired but carry(0) is not, so results are off by one"
+      progressing: "Subtraction works except for one input pair"
+      proficient: "bInvert is wired to all slices and to carry(0), and a - b gives the right answer for several pairs"
+    - weight: 10
+      description: "Overflow detection"
+      preemerging: "Overflow is not implemented"
+      beginning: "overflow is wired to the wrong carries"
+      progressing: "The formula is right but one example gives the wrong value"
+      proficient: "ovf is carry(3) xor carry(4), is exposed on an overflow pin, and is correct for the 7 + 1 and 1111 + 0001 examples"
+    - weight: 8
+      description: "Less-than flag"
+      preemerging: "The less flag is missing"
+      beginning: "less is the sign bit only, so it is wrong when overflow happens"
+      progressing: "The formula is right but tested on only one case"
+      proficient: "less is the most significant result bit xor ovf, and is correct for 3 - 5 and for a case with overflow"
+    - weight: 8
+      description: "Testbench with 4-bit vectors"
+      preemerging: "There is no testbench"
+      beginning: "The testbench has stimulus but few asserts"
+      progressing: "The testbench covers most operations or asserts only the result"
+      proficient: "The testbench drives 4-bit vectors for every operation and asserts the result and flags, and all asserts pass"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
+      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
+      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
+      proficient: "Submitted on or before the due date and time, with no late penalty"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
+      beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
+      progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
+      proficient: "Submitted as a single submission in Canvas, using the .vhd files and a readme (text, PDF, or Markdown); every link and attachment opens without asking for permission"
+    - weight: 6
+      description: "Documentation"
+      preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
+      beginning: "Documentation is thin: the diagram labels, comments, and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
+      progressing: "Documentation covers most of what the assignment asks (the diagram labels, comments, and the readme), but one expected item is missing or a step needed to build and run the work is left out"
+      proficient: "The diagram is labeled, each entity and generate loop is commented, and the readme explains the design and answers the lab's questions; a reader can build and run (or reproduce) your work from this documentation alone"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required items are missing; only part of the work was submitted"
+      beginning: "Two required items are missing, empty, or will not open"
+      progressing: "One required item is missing, empty, or will not open"
+      proficient: "Every required item is present, opens, and is the final version: the diagram, the .vhd files for the 1-bit ALU and the 4-bit ALU, the testbench, and the readme"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is mostly clutter (compiled output, IDE folders, large data, many old copies), or it includes secrets or credentials"
+      beginning: "Several stray items are included, or an old or duplicate copy of the work makes it unclear which version to grade"
+      progressing: "One or two stray items are included (for example, one build artifact, an editor file, or an old copy)"
+      proficient: "The submission contains only what was asked for: no ghdl work libraries (work-obj93.cf), compiled executables, .vcd waveform dumps, editor or OS files, or old copies of the VHDL, and no secrets, passwords, or personal data"
+    - weight: 3
+      description: "Organization"
+      preemerging: "No discernible organization: everything is in one place or one block, so the grader cannot tell what is what"
+      beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
+      progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
+      proficient: "The diagram, the 1-bit ALU, the 4-bit ALU, and the testbench are separate files, and the readme explains how they connect"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
+      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
+      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Entity, component, signal, and file names say what they are (for example, and2, and2_tb, alu1bit), each file is named for its entity, and testbench files end in _tb"
 
   readings:
     - rlink: ../Labs/ALU1Bit

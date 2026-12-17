@@ -21,6 +21,91 @@ info:
       rlink: https://www.youtube.com/watch?v=eStPV_ehAXw
     - rlink: https://www.gsnetwork.com/and-gate/
       rtitle: AND gate tutorial
+  rubric:
+    - weight: 14
+      description: "NOT gate built on the breadboard"
+      preemerging: "No working NOT gate is shown"
+      beginning: "The circuit is built but only partly works"
+      progressing: "The circuit works but a part (such as polarity) is off and needed fixing"
+      proficient: "The NPN transistor, push button, base resistor, LED, and current-limiting resistor are wired so the LED is on when the button is released and off when pressed, shown in a photo"
+    - weight: 10
+      description: "Schematic and component values"
+      preemerging: "No schematic is included"
+      beginning: "The schematic is incomplete or does not match the build"
+      progressing: "The schematic is correct but one value or connection is unlabeled"
+      proficient: "The schematic shows each part with its value (330 ohm, 1k, 10k) and each connection, and it matches the breadboard photo"
+    - weight: 14
+      description: "NAND gate from two transistors"
+      preemerging: "No NAND is built"
+      beginning: "The circuit is built but fails to switch correctly"
+      progressing: "The NAND works for three of four input combinations"
+      proficient: "Two transistors are in series with the LED on the first collector, pull-down resistors on the bases, and the LED turns off only when both buttons are pressed"
+    - weight: 10
+      description: "Truth table, predicted and observed"
+      preemerging: "No truth table is included"
+      beginning: "The table has fewer than four rows or the observed values are wrong"
+      progressing: "The table is complete but the prediction column is missing"
+      proficient: "The table lists all four input combinations with predicted and observed LED states, and the observed column is the complement of AND"
+    - weight: 8
+      description: "LED logic probe"
+      preemerging: "No probe is built"
+      beginning: "The probe is described but not shown"
+      progressing: "The probe is built but its readings are not recorded"
+      proficient: "The probe uses a 330 ohm resistor and LED with the cathode to ground, and shows high and low levels at the circuit nodes"
+    - weight: 10
+      description: "Arduino bridge and sketch"
+      preemerging: "The Arduino step is not done"
+      beginning: "The sketch is uploaded but the output is not shown"
+      progressing: "The sketch runs but one row shows FAIL or wiring is partly noted"
+      proficient: "The Arduino drives inputs on pins 2 and 3, reads the output on pin 4 through a 10k resistor with a shared ground, and the serial monitor shows PASS for all four rows"
+    - weight: 8
+      description: "Testbench question"
+      preemerging: "The question is not answered"
+      beginning: "The answer only restates the sketch"
+      progressing: "The answer is correct but brief"
+      proficient: "The writeup explains how the sketch is like a VHDL testbench and what the expected variable does"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
+      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
+      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
+      proficient: "Submitted on or before the due date and time, with no late penalty"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
+      beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
+      progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
+      proficient: "Submitted as a single submission in Canvas, using images and a readme or report (PDF or Markdown); every link and attachment opens without asking for permission"
+    - weight: 6
+      description: "Documentation"
+      preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
+      beginning: "Documentation is thin: the labels and the writeup mostly restate the code or the task, and a reader would have to guess how to build and run the work"
+      progressing: "Documentation covers most of what the assignment asks (the labels and the writeup), but one expected item is missing or a step needed to build and run the work is left out"
+      proficient: "Photos and the schematic are labeled with part values, the truth table records each test, and the writeup answers the lab's question; a reader can build and run (or reproduce) your work from this documentation alone"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required items are missing; only part of the work was submitted"
+      beginning: "Two required items are missing, empty, or will not open"
+      progressing: "One required item is missing, empty, or will not open"
+      proficient: "Every required item is present, opens, and is the final version: the schematic, labeled photos of each working circuit, the truth table, the Arduino sketch and serial output, and the written answers"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is mostly clutter (compiled output, IDE folders, large data, many old copies), or it includes secrets or credentials"
+      beginning: "Several stray items are included, or an old or duplicate copy of the work makes it unclear which version to grade"
+      progressing: "One or two stray items are included (for example, one build artifact, an editor file, or an old copy)"
+      proficient: "The submission contains only what was asked for: no unlabeled or blurry photos, duplicate photos, unrelated files, or old copies, and no secrets, passwords, or personal data"
+    - weight: 3
+      description: "Organization"
+      preemerging: "No discernible organization: everything is in one place or one block, so the grader cannot tell what is what"
+      beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
+      progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
+      proficient: "Items appear in build order (NOT gate, NAND gate, probe, Arduino), each with its photo, schematic, and result together"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
+      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
+      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Photos and files are named for their content (for example, not-gate-photo, nand-truth-table, nand-test.ino)"
       
 tags:
   - breadboard

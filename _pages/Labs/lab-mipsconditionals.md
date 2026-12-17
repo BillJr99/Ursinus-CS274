@@ -11,24 +11,78 @@ info:
     - To implement conditionals using MIPS assembly language
 
   rubric:
-    - weight: 60
-      description: Algorithm Implementation
-      preemerging: The algorithm fails on the test inputs due to major issues, or the program fails to compile and/or run
-      beginning: The algorithm fails on the test inputs due to one or more minor issues
-      progressing: The algorithm is implemented to solve the problem correctly according to given test inputs, but would fail if executed in a general case due to a minor issue or omission in the algorithm design or implementation
-      proficient: A reasonable algorithm is implemented to solve the problem which correctly solves the problem according to the given test inputs, and would be reasonably expected to solve the problem in the general case
+    - weight: 12
+      description: "Prompt for and read a number from 1 to 12"
+      preemerging: "No input is read; the month is hard-coded"
+      beginning: "The number is read but never used in the tests"
+      progressing: "The number is read but the prompt is unclear or missing"
+      proficient: "The program prompts with syscall 4 and reads the integer with syscall 5, saving it in its own register"
     - weight: 30
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, or code structure departs significantly from best practice, and/or the code departs significantly from the style guide
-      beginning: Code commenting and structure is limited in ways that reduce the readability of the program, and/or there are minor departures from the style guide
-      progressing: Code documentation is present that re-states the explicit code definitions, and/or code is written that mostly adheres to the style guide
-      proficient: Code is documented at non-trivial points in a manner that enhances the readability of the program, and code is written according to the style guide
+      description: "Conditional lookup of all twelve months"
+      preemerging: "Five or fewer months are correct, or there are no conditionals"
+      beginning: "Six to nine months are correct, or the cases run into each other"
+      progressing: "Ten or eleven months are correct"
+      proficient: "Branches compare the input to each value from 1 to 12, and each case prints its own month name (January through December) with correct spelling"
+    - weight: 12
+      description: "Month strings in the data section"
+      preemerging: "No month names are in .data"
+      beginning: "Strings are repeated inline or share one buffer incorrectly"
+      progressing: "Most strings are in .data but a few are printed another way"
+      proficient: "All twelve month names are stored as .asciiz labels in .data and printed with la and syscall 4"
     - weight: 10
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, because it is lacking a readme writeup)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed, and with at least superficial responses to the bolded questions throughout
-      proficient: The program is submitted according to the directions, including a readme writeup describing the solution, and thoughtful answers to the bolded questions throughout
+      description: "Out-of-range input"
+      preemerging: "Bad input crashes or falls through into a month"
+      beginning: "Bad input prints a wrong month"
+      progressing: "The program does not crash on bad input but prints nothing helpful"
+      proficient: "Input below 1 or above 12 prints a clear message and the program ends cleanly"
+    - weight: 10
+      description: "Control flow and exit"
+      preemerging: "The program has no exit syscall and runs off the end"
+      beginning: "Several cases fall through"
+      progressing: "One case falls through and prints a second month"
+      proficient: "Each case jumps to a common exit after printing, so only one month prints, and syscall 10 ends the program"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
+      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
+      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
+      proficient: "Submitted on or before the due date and time, with no late penalty"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
+      beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
+      progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
+      proficient: "Submitted as a single submission in Canvas, using an .asm file and a readme; every link and attachment opens without asking for permission"
+    - weight: 6
+      description: "Documentation"
+      preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
+      beginning: "Documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
+      progressing: "Documentation covers most of what the assignment asks (the comments and the readme), but one expected item is missing or a step needed to build and run the work is left out"
+      proficient: "Comments mark the prompt, the comparison chain, each month case, and the exit, and the readme lists the inputs you tested (including 1, 12, 0, and 13); a reader can build and run (or reproduce) your work from this documentation alone"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required items are missing; only part of the work was submitted"
+      beginning: "Two required items are missing, empty, or will not open"
+      progressing: "One required item is missing, empty, or will not open"
+      proficient: "Every required item is present, opens, and is the final version: the .asm source file and the readme"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is mostly clutter (compiled output, IDE folders, large data, many old copies), or it includes secrets or credentials"
+      beginning: "Several stray items are included, or an old or duplicate copy of the work makes it unclear which version to grade"
+      progressing: "One or two stray items are included (for example, one build artifact, an editor file, or an old copy)"
+      proficient: "The submission contains only what was asked for: no simulator output files, IDE or OS files, or old copies of the program, and no secrets, passwords, or personal data"
+    - weight: 3
+      description: "Organization"
+      preemerging: "No discernible organization: everything is in one place or one block, so the grader cannot tell what is what"
+      beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
+      progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
+      proficient: "The data section holds the strings in month order, and the code tests cases in a consistent order (1 through 12) with one exit label"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
+      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
+      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Labels name the months or cases they print (for example, jan, feb, or case1) and the string labels match them"
 
   readings:
     - rlink: ../Activities/MIPSConditionals

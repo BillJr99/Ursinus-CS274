@@ -12,6 +12,97 @@ info:
   chatname: "Microsoft Teams"
   submission: "Submit this assignment in Canvas: your survey answers, your answers to the syllabus questions, and the Syllabus Quiz. There is no need to write up any documentation. You may also message me on Microsoft Teams if you have a question or want to say hello, but that is optional."
   points: 10
+  rubric:
+    - weight: 14
+      description: "Personal survey answers 1 to 9"
+      preemerging: "Three or fewer are answered"
+      beginning: "Four to six questions are answered"
+      progressing: "Seven or eight questions are answered, or answers are one word"
+      proficient: "All nine survey questions are answered in full sentences with real detail (including reasons and worries)"
+    - weight: 6
+      description: "Headshot attached"
+      preemerging: "No headshot is attached"
+      beginning: "A headshot is described but not attached"
+      progressing: "A headshot is attached but unclear or cropped"
+      proficient: "A clear headshot is attached to the Canvas submission"
+    - weight: 8
+      description: "Introduction posted to the Canvas Introductions forum"
+      preemerging: "No post is made"
+      beginning: "A post is made in the wrong forum"
+      progressing: "A post is made but it is one line with no content"
+      proficient: "A short introduction and hello is posted to the Introductions discussion"
+    - weight: 4
+      description: "Pseudonym preference stated"
+      preemerging: "Not addressed"
+      beginning: "The question is mentioned but not answered"
+      progressing: "The preference is stated without the name"
+      proficient: "The submission says whether you want a pseudonym and, if so, what name"
+    - weight: 5
+      description: "Class notebook set up"
+      preemerging: "The notebook is not set up"
+      beginning: "The notebook link is opened only"
+      progressing: "The notebook is opened but one setup step is missing"
+      proficient: "The class notebook is opened and the setup steps in the page are done, and the submission says so"
+    - weight: 12
+      description: "Syllabus questions 1 to 5 (true or false)"
+      preemerging: "One or none are correct"
+      beginning: "Two or three are correct"
+      progressing: "Four are correct"
+      proficient: "All five true or false answers are correct"
+    - weight: 12
+      description: "Syllabus questions 6 to 10"
+      preemerging: "One or none are correct"
+      beginning: "Two or three are correct"
+      progressing: "Four are correct"
+      proficient: "Each answer (help room, office hours, tutoring link, late reduction, flexible submission) is correct and specific"
+    - weight: 13
+      description: "Syllabus Quiz in Canvas"
+      preemerging: "The quiz is not taken or is mostly wrong"
+      beginning: "The quiz is taken with three or four wrong"
+      progressing: "The quiz is taken with one or two questions wrong"
+      proficient: "The quiz is taken by its deadline with all questions answered, and the score reflects the late, closing, and finals week policies"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
+      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
+      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
+      proficient: "Submitted on or before the due date and time, with no late penalty"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
+      beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
+      progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
+      proficient: "Submitted as one submission in Canvas with the survey answers, the syllabus answers, the headshot, and the Syllabus Quiz taken in Canvas, using the Canvas submission and the quiz in Canvas; every link and attachment opens without asking for permission"
+    - weight: 6
+      description: "Documentation"
+      preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
+      beginning: "Documentation is thin: the numbered answers mostly restate the code or the task, and a reader would have to guess how to build and run the work"
+      progressing: "Documentation covers most of what the assignment asks (the numbered answers), but one expected item is missing or a step needed to build and run the work is left out"
+      proficient: "There is no write-up to submit: your answers are numbered to match the questions and are written clearly enough to be graded without guessing; a reader can build and run (or reproduce) your work from this documentation alone"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required items are missing; only part of the work was submitted"
+      beginning: "Two required items are missing, empty, or will not open"
+      progressing: "One required item is missing, empty, or will not open"
+      proficient: "Every required item is present, opens, and is the final version: the survey answers, the headshot, the syllabus answers, the forum post, and the completed quiz"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is mostly clutter (compiled output, IDE folders, large data, many old copies), or it includes secrets or credentials"
+      beginning: "Several stray items are included, or an old or duplicate copy of the work makes it unclear which version to grade"
+      progressing: "One or two stray items are included (for example, one build artifact, an editor file, or an old copy)"
+      proficient: "The submission contains only what was asked for: no unrelated attachments, duplicate headshots, or copies of the syllabus, and no secrets, passwords, or personal data"
+    - weight: 3
+      description: "Organization"
+      preemerging: "No discernible organization: everything is in one place or one block, so the grader cannot tell what is what"
+      beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
+      progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
+      proficient: "Answers appear in the order of the page (survey, syllabus questions) and each is numbered to match its question"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
+      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
+      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "The headshot file is named with your name or pseudonym, and the Canvas entry is your own"
   
 tags:
   - introduction

@@ -13,24 +13,132 @@ info:
     - To reason about how signed vs. unsigned integer types (int vs. size_t) affect memory safety
 
   rubric:
-    - weight: 60
-      description: Algorithm Implementation
-      preemerging: The programs do not compile or run via the Makefile, crash (for example, from dereferencing an unchecked or freed pointer), or fewer than four of the six required parts are attempted
-      beginning: The six parts compile and run, but one or more produces incorrect behavior due to a minor issue (for example, a missing null terminator in the strncpy part, an off-by-one in the malloc'd array bounds, or the sort using x[i] indexing instead of pointer arithmetic)
-      progressing: All six parts work on the tested inputs -- the malloc'd int array, the char** of strncpy'd strings, the pointer-arithmetic sort, the linked list sort, the realloc-based growable array with add/remove/get, and the signed/unsigned size-safeguard replication -- but a general case would fail (for example, malloc return values are not checked for NULL, some allocations are never freed, the linked list sort swaps values rather than nodes, or the timing comparison of +1 vs. doubling growth is missing), or the Makefile does not both compile and run the programs
-      proficient: All six parts work in the general case with every malloc/realloc checked for NULL and every allocation freed; the sort operates through pointer arithmetic (*(a+i), not a[i]); the linked list sort relinks the actual nodes; the growable array supports add, remove, and get, grows by both +1 and doubling, and the timing of both strategies for 100000+ adds is reported; the size-safeguard replication reproduces the out-of-bounds copy with a negative length and is then fixed by using an unsigned size; and a Makefile compiles and runs everything
-    - weight: 30
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, the five parts are an undifferentiated block of code, and/or the code departs significantly from the style guide
-      beginning: Comments are sparse or restate the code (for example, "call malloc"), and/or there are minor departures from the style guide that reduce readability
-      progressing: Each part is organized into its own function or program with comments describing what it does, and the code mostly adheres to the style guide, but comments restate definitions rather than explaining the pointer and memory reasoning
-      proficient: Each part is cleanly separated, comments explain the memory behavior at non-trivial points (what is allocated, who owns it, when it is freed, and how the pointer arithmetic or node relinking works), and the code follows the style guide
-    - weight: 10
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided; the readme is missing
-      beginning: The programs are submitted, but not according to the directions in one or more ways (for example, the readme is missing, or the Makefile is not included)
-      progressing: The programs are submitted according to the directions with a minor omission or correction needed, and the readme describes the solution and reports the part 5 timing observations at least superficially
-      proficient: The programs are submitted according to the directions, including a readme that describes each part, explains how to build and run everything via the Makefile, reports the measured times for the +1 versus doubling growth strategies in part 5, gives a thoughtful answer to why the two strategies differ (the bolded "What do you observe?" question), and gives a thoughtful answer to why declaring a size as int instead of size_t is unsafe (the bolded question in part 6)
+    - weight: 6
+      description: "Part 1: malloc an int array, assign, print, free"
+      preemerging: "The array is not created with malloc"
+      beginning: "The array is allocated but not assigned or printed"
+      progressing: "The array works but the NULL check or free is missing"
+      proficient: "Ten ints are allocated with malloc, assigned, printed, and freed, with a check for NULL"
+    - weight: 8
+      description: "Part 2: char** of 10 strings with strncpy"
+      preemerging: "The structure is not built"
+      beginning: "Only some strings are initialized"
+      progressing: "The strings print but one is not terminated or freed"
+      proficient: "A char** holds 10 char* of size 15, each set with strncpy and a null terminator, printed with printf and freed"
+    - weight: 8
+      description: "Part 3: sort using pointer arithmetic"
+      preemerging: "The sort is missing or wrong"
+      beginning: "The sort is correct for some inputs only"
+      progressing: "The sort works but uses [] in places"
+      proficient: "sort(int* a, int size) sorts a malloc'd array using *(x+3) style access, with no [] indexing, and gives correct results"
+    - weight: 8
+      description: "Part 4: sort a linked list by swapping nodes"
+      preemerging: "The sort is missing or wrong"
+      beginning: "The list sorts only for some inputs"
+      progressing: "The list sorts but by swapping values"
+      proficient: "The linked list of ListNode structs is sorted by relinking nodes, not by swapping the data, and is freed"
+    - weight: 8
+      description: "Part 5: realloc array with add, remove, and get"
+      preemerging: "The array functions are missing"
+      beginning: "One function works"
+      progressing: "Two of three functions work"
+      proficient: "add, remove, and get work on an array that grows by one with realloc, with a NULL check on realloc"
+    - weight: 4
+      description: "Part 5: timing growth by one"
+      preemerging: "No timing is done"
+      beginning: "The timing is described but not shown"
+      progressing: "The timing is done but with fewer elements"
+      proficient: "Adding 100,000 or more elements is timed with grow-by-one and the time is recorded"
+    - weight: 4
+      description: "Part 5: timing doubling"
+      preemerging: "No doubling is done"
+      beginning: "Doubling is added but not timed"
+      progressing: "Doubling works but the comparison is thin"
+      proficient: "An if statement selects doubling or growth by one, the doubling version is timed, and the times are compared"
+    - weight: 4
+      description: "Part 5: observation"
+      preemerging: "No observation is given"
+      beginning: "The observation restates the numbers"
+      progressing: "The explanation is correct but vague"
+      proficient: "The readme explains why doubling is faster in terms of how often realloc copies the array"
+    - weight: 4
+      description: "Part 6: program around copy_from_kernel"
+      preemerging: "The program is missing"
+      beginning: "The function is called but not set up to show a leak"
+      progressing: "The program works but the patterns are the same"
+      proficient: "The program fills kbuf and a secret array with different patterns and calls copy_from_kernel with len 64"
+    - weight: 4
+      description: "Part 6: demonstrate the negative len bug"
+      preemerging: "The bug is not demonstrated"
+      beginning: "The negative call is made but not observed"
+      progressing: "The bug is shown but the evidence is not recorded"
+      proficient: "Calling with len = -1 passes the check and shows the over-read (leaked secret bytes, a crash, or a sanitizer report)"
+    - weight: 4
+      description: "Part 6: trace and explanation"
+      preemerging: "No explanation is given"
+      beginning: "The explanation is partly wrong"
+      progressing: "The explanation is right but omits the bit pattern"
+      proficient: "The readme traces len > max for negative len, what memcpy receives, and why -1 as int becomes a huge size_t in two's complement"
+    - weight: 4
+      description: "Part 6: fix the function"
+      preemerging: "The bug is not fixed"
+      beginning: "The fix works for some inputs only"
+      progressing: "The fix works but the explanation is thin"
+      proficient: "The function is fixed (for example, size_t types and a check for negative values) and the fix is tested and explained"
+    - weight: 4
+      description: "Makefile builds and runs"
+      preemerging: "There is no Makefile"
+      beginning: "The Makefile is incomplete"
+      progressing: "The Makefile needs a manual step"
+      proficient: "The Makefile compiles and runs the program(s) and works on a clean copy"
+    - weight: 4
+      description: "Unit tests"
+      preemerging: "There are no tests"
+      beginning: "One test exists"
+      progressing: "Tests exist for some functions"
+      proficient: "Each function has an assert test (for sort: sorted, reverse-sorted, and one element), and a make test target runs them"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
+      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
+      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
+      proficient: "Submitted on or before the due date and time, with no late penalty"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
+      beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
+      progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
+      proficient: "Submitted as a single submission in Canvas, using C source files, a Makefile, and a readme; every link and attachment opens without asking for permission"
+    - weight: 6
+      description: "Documentation"
+      preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
+      beginning: "Documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
+      progressing: "Documentation covers most of what the assignment asks (the comments and the readme), but one expected item is missing or a step needed to build and run the work is left out"
+      proficient: "Each function has a comment on its inputs, outputs, and memory ownership, and the readme describes your solution, how to build and run it, the timing results, and the signed versus unsigned explanation; a reader can build and run (or reproduce) your work from this documentation alone"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required items are missing; only part of the work was submitted"
+      beginning: "Two required items are missing, empty, or will not open"
+      progressing: "One required item is missing, empty, or will not open"
+      proficient: "Every required item is present, opens, and is the final version: the source file(s) for all six parts, the Makefile, the tests, and the readme with the timing results and the bug explanation"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is mostly clutter (compiled output, IDE folders, large data, many old copies), or it includes secrets or credentials"
+      beginning: "Several stray items are included, or an old or duplicate copy of the work makes it unclear which version to grade"
+      progressing: "One or two stray items are included (for example, one build artifact, an editor file, or an old copy)"
+      proficient: "The submission contains only what was asked for: no compiled binaries, object files, sanitizer or valgrind logs, IDE or OS files, or old copies, and no secrets, passwords, or personal data"
+    - weight: 3
+      description: "Organization"
+      preemerging: "No discernible organization: everything is in one place or one block, so the grader cannot tell what is what"
+      beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
+      progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
+      proficient: "Each of the six parts is its own function or file, in order, with allocation and free kept close together"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
+      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
+      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Functions (sort, add, remove, get), variables, and types follow the style guide and the page, and the Makefile is named Makefile"
 
   readings:
     - rlink: https://www.cs.colby.edu/maxwell/courses/tutorials/maketutor/

@@ -11,24 +11,90 @@ info:
     - To synthesize an adder and classic logic gates into a 1-bit ALU
 
   rubric:
-    - weight: 60
-      description: Algorithm Implementation
-      preemerging: The algorithm fails on the test inputs due to major issues, or the program fails to compile and/or run
-      beginning: The algorithm fails on the test inputs due to one or more minor issues
-      progressing: The algorithm is implemented to solve the problem correctly according to given test inputs, but would fail if executed in a general case due to a minor issue or omission in the algorithm design or implementation
-      proficient: A reasonable algorithm is implemented to solve the problem which correctly solves the problem according to the given test inputs, and would be reasonably expected to solve the problem in the general case
-    - weight: 30
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, or code structure departs significantly from best practice, and/or the code departs significantly from the style guide
-      beginning: Code commenting and structure is limited in ways that reduce the readability of the program, and/or there are minor departures from the style guide
-      progressing: Code documentation is present that re-states the explicit code definitions, and/or code is written that mostly adheres to the style guide
-      proficient: Code is documented at non-trivial points in a manner that enhances the readability of the program, and code is written according to the style guide
+    - weight: 8
+      description: "3-input and gate and 4-input or gate"
+      preemerging: "Neither gate is correct or tested"
+      beginning: "One gate is correct and the other is wrong or missing"
+      progressing: "Both gates are correct but one lacks complete tests"
+      proficient: "Both gates compile and are tested for all input combinations with passing asserts"
+    - weight: 12
+      description: "4-to-1 multiplexor"
+      preemerging: "There is no mux"
+      beginning: "The mux works only for some inputs, or has no internal signals"
+      progressing: "The mux is correct for three of four select values"
+      proficient: "The mux has I0 to I3, a 2-bit select s, four internal signals, and an output, and passes the right input for each select value, with tests"
+    - weight: 14
+      description: "Structural 1-bit ALU"
+      preemerging: "There is no ALU"
+      beginning: "The ALU compiles but the mux wiring gives wrong results for most operations"
+      progressing: "The ALU works for two of the three operations"
+      proficient: "The ALU wires an and gate, an or gate, and the full adder into the mux selected by ALUOp, and gives the correct result for and, or, and add"
     - weight: 10
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, because it is lacking a readme writeup)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed, and with at least superficial responses to the bolded questions throughout
-      proficient: The program is submitted according to the directions, including a readme writeup describing the solution, and thoughtful answers to the bolded questions throughout
+      description: "Subtraction with bInvert and a 2-to-1 mux"
+      preemerging: "Subtraction is not implemented"
+      beginning: "bInvert is added but is not wired to the b input"
+      progressing: "The mux works but subtraction is wrong because carryIn is not set"
+      proficient: "A 2-to-1 mux selects b or not b by bInvert, and with carryIn = 1 the ALU subtracts correctly"
+    - weight: 12
+      description: "Status flags: overflow, zero, less, carryout"
+      preemerging: "No flags are provided"
+      beginning: "Two flags are correct, or flags are defined but never tested"
+      progressing: "Three of the four flags are correct"
+      proficient: "overflow is carryIn xor carryOut, zero is the inverted or of the result, less is derived from the result and overflow, and carryout is passed through, each correct in tests"
+    - weight: 10
+      description: "Testbench with assertions on result and flags"
+      preemerging: "There is no testbench"
+      beginning: "The testbench has stimulus but few asserts, or asserts that fail"
+      progressing: "The testbench asserts the result but only some flags"
+      proficient: "The testbench drives all operations and asserts both the result and the flags, and all asserts pass in ghdl"
+    - weight: 8
+      description: "Bolded questions and flag explanations"
+      preemerging: "The questions are not answered"
+      beginning: "Answers are present but mostly restate the lab"
+      progressing: "Answers are correct but brief for one flag"
+      proficient: "The readme answers the bolded questions, including why overflow is carryIn xor carryOut and how zero and less work"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
+      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
+      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
+      proficient: "Submitted on or before the due date and time, with no late penalty"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
+      beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
+      progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
+      proficient: "Submitted as a single submission in Canvas, using the .vhd files and a readme (text, PDF, or Markdown); every link and attachment opens without asking for permission"
+    - weight: 6
+      description: "Documentation"
+      preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
+      beginning: "Documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
+      progressing: "Documentation covers most of what the assignment asks (the comments and the readme), but one expected item is missing or a step needed to build and run the work is left out"
+      proficient: "Each entity has a comment describing its ports and behavior, the readme shows how to compile and run the testbench, and it answers the bolded questions; a reader can build and run (or reproduce) your work from this documentation alone"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required items are missing; only part of the work was submitted"
+      beginning: "Two required items are missing, empty, or will not open"
+      progressing: "One required item is missing, empty, or will not open"
+      proficient: "Every required item is present, opens, and is the final version: a .vhd file and testbench for each gate, the 4-to-1 mux, the 2-to-1 mux, and the 1-bit ALU, and the readme"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is mostly clutter (compiled output, IDE folders, large data, many old copies), or it includes secrets or credentials"
+      beginning: "Several stray items are included, or an old or duplicate copy of the work makes it unclear which version to grade"
+      progressing: "One or two stray items are included (for example, one build artifact, an editor file, or an old copy)"
+      proficient: "The submission contains only what was asked for: no ghdl work libraries (work-obj93.cf), compiled executables, .vcd waveform dumps, editor or OS files, or old copies of the VHDL, and no secrets, passwords, or personal data"
+    - weight: 3
+      description: "Organization"
+      preemerging: "No discernible organization: everything is in one place or one block, so the grader cannot tell what is what"
+      beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
+      progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
+      proficient: "Gates, muxes, adder, and ALU are in separate files with testbenches, and the ALU's port map follows the order of the design diagram"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
+      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
+      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Entity, component, signal, and file names say what they are (for example, and2, and2_tb, alu1bit), each file is named for its entity, and testbench files end in _tb"
 
   readings:
     - rlink: ../Labs/AdderDesign

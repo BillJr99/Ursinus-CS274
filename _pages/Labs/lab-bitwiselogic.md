@@ -12,24 +12,96 @@ info:
     - To write and use a Makefile    
 
   rubric:
-    - weight: 60
-      description: Algorithm Implementation
-      preemerging: The algorithm fails on the test inputs due to major issues, or the program fails to compile and/or run
-      beginning: The algorithm fails on the test inputs due to one or more minor issues
-      progressing: The algorithm is implemented to solve the problem correctly according to given test inputs, but would fail if executed in a general case due to a minor issue or omission in the algorithm design or implementation
-      proficient: A reasonable algorithm is implemented to solve the problem which correctly solves the problem according to the given test inputs, and would be reasonably expected to solve the problem in the general case
-    - weight: 30
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, or code structure departs significantly from best practice, and/or the code departs significantly from the style guide
-      beginning: Code commenting and structure is limited in ways that reduce the readability of the program, and/or there are minor departures from the style guide
-      progressing: Code documentation is present that re-states the explicit code definitions, and/or code is written that mostly adheres to the style guide
-      proficient: Code is documented at non-trivial points in a manner that enhances the readability of the program, and code is written according to the style guide
     - weight: 10
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, because it is lacking a readme writeup)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed, and with at least superficial responses to the bolded questions throughout
-      proficient: The program is submitted according to the directions, including a readme writeup describing the solution, and thoughtful answers to the bolded questions throughout
+      description: "Equality using xor"
+      preemerging: "No equality test is written"
+      beginning: "The code compares with == instead of the xor method"
+      progressing: "The test works for most pairs but mishandles one case (for example, negative numbers)"
+      proficient: "A function compares two integers by xor-ing them and inverting the result, and reports equal exactly when the result is zero, for equal and unequal pairs"
+    - weight: 10
+      description: "Sign test using the sign bit"
+      preemerging: "No sign test is written"
+      beginning: "The sign is found by comparing with < 0 instead of by bit extraction"
+      progressing: "The sign is right except for 0 or the most negative value"
+      proficient: "The program extracts the sign bit by shifting right 31 and ANDing with 1, and reports negative or non-negative correctly, including 0"
+    - weight: 10
+      description: "AND from OR and NOT (DeMorgan)"
+      preemerging: "No DeMorgan version is written"
+      beginning: "The DeMorgan form uses an extra operator, or gives wrong results for some inputs"
+      progressing: "The DeMorgan form is correct but the match is not shown"
+      proficient: "a & b is computed as ~(~a | ~b), and the program shows both results match"
+    - weight: 8
+      description: "IP address and netmask input"
+      preemerging: "The address and mask are hard-coded"
+      beginning: "Input works only for a fixed address or mask"
+      progressing: "Input works but a bad octet or mask is not rejected"
+      proficient: "The program reads the four octets and a netmask from 1 to 31 and rejects out-of-range input"
+    - weight: 10
+      description: "Packing the octets and building the mask"
+      preemerging: "The program does not build a mask"
+      beginning: "The mask is correct only for multiples of 8"
+      progressing: "The mask is right for most masks but wrong for one value of n"
+      proficient: "The octets are combined with shifts and ORs into a 32-bit unsigned value, and the mask is built from the netmask (0xFFFFFFFF << (32 - n) or a shift-in loop)"
+    - weight: 10
+      description: "Network and host addresses"
+      preemerging: "The network or host address is not computed"
+      beginning: "The program works octet by octet and fails when the mask splits an octet"
+      progressing: "The /24 example is correct but the mask inside an octet (/20) is wrong"
+      proficient: "The network address is value & mask and the host part is value & ~mask, both correct for 192.168.1.12/24 and for 172.16.44.9/20"
+    - weight: 8
+      description: "Dotted output using shifts and masks"
+      preemerging: "Nothing is printed"
+      beginning: "The output prints raw integers instead of dotted form"
+      progressing: "The output is correct for the examples but an octet prints larger than 255 in another case"
+      proficient: "The network address is printed in dotted form using (x >> n) & 0xFF for each octet, and the host address is printed as a decimal integer"
+    - weight: 8
+      description: "Unsigned types and operator precedence"
+      preemerging: "The program fails for large addresses"
+      beginning: "Signed types cause wrong results for addresses over 127.x.x.x"
+      progressing: "Types and precedence are correct except for one expression"
+      proficient: "unsigned int is used for the address and mask, and comparisons such as (x & mask) == 0 are parenthesized, so addresses with a first octet of 128 or more work"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
+      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
+      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
+      proficient: "Submitted on or before the due date and time, with no late penalty"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
+      beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
+      progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
+      proficient: "Submitted as a single submission in Canvas, using C source, a Makefile, and a readme; every link and attachment opens without asking for permission"
+    - weight: 6
+      description: "Documentation"
+      preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
+      beginning: "Documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
+      progressing: "Documentation covers most of what the assignment asks (the comments and the readme), but one expected item is missing or a step needed to build and run the work is left out"
+      proficient: "Each task has a comment naming its method (xor, sign bit, DeMorgan, mask), and the readme explains how to build and run it and shows sample runs for the two worked examples; a reader can build and run (or reproduce) your work from this documentation alone"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required items are missing; only part of the work was submitted"
+      beginning: "Two required items are missing, empty, or will not open"
+      progressing: "One required item is missing, empty, or will not open"
+      proficient: "Every required item is present, opens, and is the final version: the C source file, the Makefile, and the readme"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is mostly clutter (compiled output, IDE folders, large data, many old copies), or it includes secrets or credentials"
+      beginning: "Several stray items are included, or an old or duplicate copy of the work makes it unclear which version to grade"
+      progressing: "One or two stray items are included (for example, one build artifact, an editor file, or an old copy)"
+      proficient: "The submission contains only what was asked for: no the compiled executable, object files, editor or OS files, or old copies of the program, and no secrets, passwords, or personal data"
+    - weight: 3
+      description: "Organization"
+      preemerging: "No discernible organization: everything is in one place or one block, so the grader cannot tell what is what"
+      beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
+      progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
+      proficient: "The four tasks appear in order in the file (or in functions called from main), each in its own function with a clear header"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
+      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
+      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Functions and variables are named for their roles (for example, networkAddress, hostAddress, mask) and the Makefile is named Makefile"
 
   readings:
     - rlink: ../Activities/Circuits

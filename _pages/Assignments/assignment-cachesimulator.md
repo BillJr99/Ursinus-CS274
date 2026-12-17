@@ -11,24 +11,132 @@ info:
     - To simulate the effects of a computer cache
     
   rubric:
-    - weight: 60
-      description: Algorithm Implementation
-      preemerging: The program does not compile or run via the Makefile, cannot parse the read/write trace file format, or does not model at least an L1 cache with tag and index lookup
-      beginning: The program reads the trace file and simulates an L1/L2/main-memory hierarchy, but hits and misses are misclassified on the test traces due to a minor issue (for example, tag and index bits split incorrectly, or the block offset not accounted for)
-      progressing: Reads correctly probe L1, then L2, then main memory, and hits and misses are classified correctly for the tested traces, but a general case fails -- for example, LRU replacement does not update on every access, fills on a miss are not copied into both L2 and L1, write-back on eviction happens even when the block is not dirty (or dirty blocks are silently dropped), or one of the size/associativity/words-per-block user configurations is ignored
-      proficient: The simulator reads the trace file, probes L1 then L2 then main memory on each access, copies missed blocks into both cache levels, evicts using true LRU, writes back an evicted block to the next lower level if and only if its dirty bit is set, and behaves correctly for user-supplied combinations of overall size, set associativity, and words per block; a Makefile compiles and runs it
-    - weight: 20
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, the cache logic is a single monolithic block, and/or the code departs significantly from the style guide
-      beginning: Comments are sparse or restate the code (for example, "loop over the sets"), and/or there are minor departures from the style guide that reduce readability
-      progressing: The lookup, replacement, and write-back logic are organized into functions with comments describing what each does, and the code mostly adheres to the style guide, but the comments restate definitions rather than explaining the tag/index/offset and LRU reasoning
-      proficient: The address decomposition (tag, index, block offset), LRU bookkeeping, and dirty-bit/write-back logic are each documented in terms of the cache concepts they implement, cache levels are represented by a common structure or class rather than duplicated code, and the code follows the style guide
-    - weight: 20
-      description: Writeup, Textbook Questions, and Submission
-      preemerging: An incomplete submission is provided; the readme and the answers to the assigned Chapter 5 textbook questions are missing
-      beginning: The program is submitted, but the readme is missing the solution description or answers to one or more of the assigned questions (5.1, 5.2, 5.5, 5.6.2-5.6.3, 5.10.1/5.10.2/5.10.4, and 5.11)
-      progressing: The readme describes the solution and answers every assigned question, but one or more answers are superficial or give a result without showing the address breakdowns, hit/miss classifications, or arithmetic used to reach it
-      proficient: The readme describes the solution (including how the cache is configured and an example run), and each assigned question is answered correctly with work shown -- address bit breakdowns, hit/miss labeling per reference, and the miss-rate or timing arithmetic -- for 5.1, 5.2, 5.5, 5.6.2-5.6.3, 5.10.1/5.10.2/5.10.4, and 5.11
+    - weight: 5
+      description: "Reads and parses the trace file"
+      preemerging: "The trace file is not read"
+      beginning: "The program reads only a fixed file or only reads"
+      progressing: "Parsing works for the sample file but fails on one format"
+      proficient: "The program reads read and write lines with addresses and handles blank lines and a missing file with a clear message"
+    - weight: 8
+      description: "Address decomposition into tag, index, and offset"
+      preemerging: "The address is not decomposed"
+      beginning: "The fields are right only for the default configuration"
+      progressing: "The fields are right except for one case (for example, the offset)"
+      proficient: "The tag, set index, and block offset are computed from the configured sizes and are correct for several addresses"
+    - weight: 8
+      description: "L1, L2, and main memory probed in order"
+      preemerging: "There is no hierarchy"
+      beginning: "Only L1 is modeled well"
+      progressing: "The order is right but one classification is wrong on the test traces"
+      proficient: "Each access probes L1, then L2, then main memory, and hits and misses are classified correctly on the test traces"
+    - weight: 6
+      description: "Fill on miss into both levels"
+      preemerging: "No fill is done"
+      beginning: "The fill happens but into the wrong set"
+      progressing: "The block is copied into only one level"
+      proficient: "A missed block is copied into both L2 and L1"
+    - weight: 8
+      description: "True LRU replacement"
+      preemerging: "There is no replacement policy"
+      beginning: "Replacement is FIFO or random"
+      progressing: "LRU updates on a miss only"
+      proficient: "LRU is updated on every access (hit or miss) and the least recently used way is evicted"
+    - weight: 8
+      description: "Write-back with a dirty bit"
+      preemerging: "Writes are not modeled"
+      beginning: "Writes are handled but dirty blocks are dropped"
+      progressing: "Dirty bits are tracked but clean blocks are also written"
+      proficient: "A write sets the dirty bit, and an evicted block is written to the next level if and only if it is dirty"
+    - weight: 8
+      description: "User-supplied configuration"
+      preemerging: "The configuration is hard-coded"
+      beginning: "One parameter works"
+      progressing: "Two of three parameters work"
+      proficient: "Overall size, set associativity, and words per block come from the user and change the results correctly"
+    - weight: 3
+      description: "Makefile builds and runs"
+      preemerging: "There is no Makefile"
+      beginning: "The Makefile is incomplete"
+      progressing: "The Makefile builds but needs a manual step"
+      proficient: "The Makefile compiles and runs the simulator with a sample trace on a clean copy"
+    - weight: 3
+      description: "Unit tests or trace tests"
+      preemerging: "There are no tests"
+      beginning: "Tests cover one"
+      progressing: "Tests cover two of the three"
+      proficient: "Tests check address decomposition, LRU, and write-back, with expected hits and misses, and they pass"
+    - weight: 4
+      description: "Textbook questions 5.1 and 5.2"
+      preemerging: "Not answered"
+      beginning: "Both have errors"
+      progressing: "One is correct, or both are correct but work is missing"
+      proficient: "Both are answered with the address breakdown and hit and miss labels per reference shown"
+    - weight: 4
+      description: "Textbook questions 5.5, 5.6.2, and 5.6.3"
+      preemerging: "Not answered"
+      beginning: "One is correct"
+      progressing: "Two of three are correct"
+      proficient: "All are answered with the arithmetic shown"
+    - weight: 3
+      description: "Textbook questions 5.10.1, 5.10.2, and 5.10.4"
+      preemerging: "Not answered"
+      beginning: "One part is correct"
+      progressing: "Two parts are correct"
+      proficient: "All three parts are answered with the work shown"
+    - weight: 3
+      description: "Textbook question 5.11, with the miss rate or timing arithmetic"
+      preemerging: "Not answered"
+      beginning: "The answer has an error"
+      progressing: "The answer is correct but work is missing"
+      proficient: "Answered with the miss rate or timing arithmetic shown"
+    - weight: 3
+      description: "Example run with the cache configuration"
+      preemerging: "No example run is shown"
+      beginning: "The run is described without its output"
+      progressing: "An example run is shown without its configuration"
+      proficient: "The readme shows one example run with its configuration and its output explained"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
+      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
+      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
+      proficient: "Submitted on or before the due date and time, with no late penalty"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
+      beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
+      progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
+      proficient: "Submitted as a single submission in Canvas, using source files, a Makefile, and a readme; every link and attachment opens without asking for permission"
+    - weight: 6
+      description: "Documentation"
+      preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
+      beginning: "Documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
+      progressing: "Documentation covers most of what the assignment asks (the comments and the readme), but one expected item is missing or a step needed to build and run the work is left out"
+      proficient: "The address decomposition, LRU bookkeeping, and dirty bit logic are commented in terms of cache concepts, and the readme describes your design, how to build and run it with make, an example run, and the textbook answers; a reader can build and run (or reproduce) your work from this documentation alone"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required items are missing; only part of the work was submitted"
+      beginning: "Two required items are missing, empty, or will not open"
+      progressing: "One required item is missing, empty, or will not open"
+      proficient: "Every required item is present, opens, and is the final version: the source file(s), the Makefile, the tests, a sample trace, and the readme with the textbook answers"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is mostly clutter (compiled output, IDE folders, large data, many old copies), or it includes secrets or credentials"
+      beginning: "Several stray items are included, or an old or duplicate copy of the work makes it unclear which version to grade"
+      progressing: "One or two stray items are included (for example, one build artifact, an editor file, or an old copy)"
+      proficient: "The submission contains only what was asked for: no compiled binaries, object files, the build directory, IDE or OS files (such as .DS_Store or .vscode), virtual environments, or old copies, and no secrets, passwords, or personal data"
+    - weight: 3
+      description: "Organization"
+      preemerging: "No discernible organization: everything is in one place or one block, so the grader cannot tell what is what"
+      beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
+      progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
+      proficient: "Cache levels share a common structure or class rather than duplicate code, and files are ordered trace parser, cache, main"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
+      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
+      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Functions and variables use cache terms (tag, index, offset, set, way, dirty, lru), and the Makefile is named Makefile"
 
   readings:
     - rlink: ../Activities/Cache

@@ -12,25 +12,102 @@ info:
     - To determine the control signal values that execute each MIPS instruction
     - To begin a software simulation of the single cycle datapath
   rubric:
-    - weight: 60
-      description: Algorithm Implementation
-      preemerging: The algorithm fails on the test inputs due to major issues, or the program fails to compile and/or run
-      beginning: The algorithm fails on the test inputs due to one or more minor issues
-      progressing: The algorithm is implemented to solve the problem correctly according to given test inputs, but would fail if executed in a general case due to a minor issue or omission in the algorithm design or implementation, including a Makefile
-      proficient: A reasonable algorithm is implemented to solve the problem which correctly solves the problem according to the given test inputs, and would be reasonably expected to solve the problem in the general case   
-    - weight: 20
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, or code structure departs significantly from best practice, and/or the code departs significantly from the style guide
-      beginning: Code commenting and structure is limited in ways that reduce the readability of the program, and/or there are minor departures from the style guide
-      progressing: Code documentation is present that re-states the explicit code definitions, and/or code is written that mostly adheres to the style guide
-      proficient: Code is documented at non-trivial points in a manner that enhances the readability of the program, and code is written according to the style guide
-    - weight: 20
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, because it is lacking a readme writeup)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed, and with at least superficial responses to the bolded questions throughout
-      proficient: The program is submitted according to the directions, including a readme writeup describing the solution, and thoughtful answers to the bolded questions throughout
-      
+    - weight: 8
+      description: "Part 1: trace of add"
+      preemerging: "No trace is included"
+      beginning: "The trace has several wrong values or no reasons"
+      progressing: "The trace is correct but one signal lacks a reason"
+      proficient: "The trace labels the PC, register file reads, ALU inputs and output, write-back value, and each control signal for add $t0, $t1, $t2, with a sentence per control signal"
+    - weight: 8
+      description: "Part 1: trace of lw"
+      preemerging: "No trace is included"
+      beginning: "The trace has several wrong values or no reasons"
+      progressing: "The trace is correct but one signal lacks a reason"
+      proficient: "The trace for lw $t3, 4($sp) shows the address computation, the memory read, and the write-back, with control signals explained"
+    - weight: 8
+      description: "Part 1: trace of sw"
+      preemerging: "No trace is included"
+      beginning: "The trace has several wrong values or no reasons"
+      progressing: "The trace is correct but one signal lacks a reason"
+      proficient: "The trace for sw $t1, 4($sp) shows the address computation and memory write with RegWrite off and control signals explained"
+    - weight: 10
+      description: "Part 1: trace of beq with offset arithmetic"
+      preemerging: "No trace is included"
+      beginning: "Only one of the two outcomes is traced"
+      progressing: "The trace is correct but the offset arithmetic is incomplete"
+      proficient: "The trace shows where the PC goes when the branch is taken and not taken, with the offset arithmetic worked out"
+    - weight: 10
+      description: "Part 2: register file and memory arrays"
+      preemerging: "Neither array exists"
+      beginning: "Only one array is created"
+      progressing: "Both exist but initialization is missing"
+      proficient: "The simulator creates a 32-element register array and a memory array and initializes them"
+    - weight: 10
+      description: "Part 2: decode the add instruction"
+      preemerging: "No decoding is done"
+      beginning: "Fields are hard-coded and not decoded"
+      progressing: "Most fields are decoded, with one wrong"
+      proficient: "The instruction is decoded into opcode, rs, rt, rd, shamt, and funct (from text or machine code)"
+    - weight: 10
+      description: "Part 2: control signals and execution"
+      preemerging: "The instruction does not execute"
+      beginning: "The result is correct but computed without the control variables"
+      progressing: "Execution works but the control signals are not set from the trace"
+      proficient: "Control signal variables are set as in your paper trace, add executes by moving values between arrays, and the destination register is printed before and after"
+    - weight: 6
+      description: "Comparison with the paper trace"
+      preemerging: "No comparison is included"
+      beginning: "The values are shown but not compared"
+      progressing: "A comparison is given but incomplete"
+      proficient: "The readme compares the simulator's register values with the paper trace and says they match (or explains any difference)"
+    - weight: 4
+      description: "Questions 4.1, 4.2, and the sub question"
+      preemerging: "None are answered"
+      beginning: "One of three is answered, or answers lack reasoning"
+      progressing: "Two of three are answered with reasoning"
+      proficient: "Textbook questions 4.1 and 4.2 and the question on why sub changes only the ALU operation are answered with reasoning"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
+      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
+      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
+      proficient: "Submitted on or before the due date and time, with no late penalty"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
+      beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
+      progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
+      proficient: "Submitted as a single submission in Canvas, using source files, images or ASCII sketches, and a readme; every link and attachment opens without asking for permission"
+    - weight: 6
+      description: "Documentation"
+      preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
+      beginning: "Documentation is thin: the readme and the comments mostly restate the code or the task, and a reader would have to guess how to build and run the work"
+      progressing: "Documentation covers most of what the assignment asks (the readme and the comments), but one expected item is missing or a step needed to build and run the work is left out"
+      proficient: "The readme includes the paper traces, the comparison with the simulator, and the textbook answers, and the code is commented by field and control signal; a reader can build and run (or reproduce) your work from this documentation alone"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required items are missing; only part of the work was submitted"
+      beginning: "Two required items are missing, empty, or will not open"
+      progressing: "One required item is missing, empty, or will not open"
+      proficient: "Every required item is present, opens, and is the final version: the simulator source, the paper traces (photos or ASCII sketches), and the readme with the comparison and the textbook answers"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is mostly clutter (compiled output, IDE folders, large data, many old copies), or it includes secrets or credentials"
+      beginning: "Several stray items are included, or an old or duplicate copy of the work makes it unclear which version to grade"
+      progressing: "One or two stray items are included (for example, one build artifact, an editor file, or an old copy)"
+      proficient: "The submission contains only what was asked for: no compiled output, IDE or OS files, duplicate photos, or old copies, and no secrets, passwords, or personal data"
+    - weight: 3
+      description: "Organization"
+      preemerging: "No discernible organization: everything is in one place or one block, so the grader cannot tell what is what"
+      beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
+      progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
+      proficient: "The paper traces, the simulator, and the readme are separate and ordered Part 1 then Part 2"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
+      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
+      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Traces and files are named for their instruction (for example, trace-add, trace-lw) and variables use the datapath's signal names"
   readings:
     - rlink: ../Activities/MIPSSingleCycle
       rtitle: MIPS Single Cycle Activity

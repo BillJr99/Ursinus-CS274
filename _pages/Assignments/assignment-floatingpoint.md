@@ -15,35 +15,133 @@ info:
     rubric:
       - description: "Plan"
         one: "No plan yet."
-        two: "A plan with gaps: some steps, but not how you will test them."
-        three: "A clear plan: the steps, the data you need, and how you will check it works."
+        two: "A plan lists some steps but not how you will test them."
+        three: "A plan covers the fields, bias, and implicit 1, the data you need, and how you will test it."
       - description: "Working start"
-        one: "Little or no code runs yet."
-        two: "Part of the program runs, or it runs only on the simplest case."
-        three: "The core of the program runs on a simple case, and you can show it."
+        one: "Little or no code runs."
+        two: "Part of the decoder runs, for example only the sign or the exponent."
+        three: "A single precision value decodes on a simple pattern and you can show it."
       - description: "Questions for feedback"
         one: "No questions or notes."
-        two: "A question or a blocker is described, but not what you tried."
+        two: "A question or blocker is described, but not what you tried."
         three: "Specific questions about what is hard, with what you already tried."
+      - description: "Submitted on time and documented"
+        one: "Late, or no notes on the code."
+        two: "On time, with some comments or a short readme that is incomplete."
+        three: "On time, with comments and a short readme on how to build and run."
+      - description: "Files, organization, and naming"
+        one: "Files are missing, disorganized, or unnamed."
+        two: "The files are present, but names or layout are unclear."
+        three: "The needed files are present, clearly named, and in a clean folder with no extras."
   rubric:
-    - weight: 54
-      description: Algorithm Implementation
-      preemerging: The program does not compile or run via the Makefile, or the decimal value is obtained by casting or by a library conversion rather than by applying the IEEE 754 formula to the user-entered fields
-      beginning: The program builds, prompts for the sign, exponent, and mantissa bits, and applies the IEEE 754 formula, but produces an incorrect decimal value due to a minor issue (for example, the wrong exponent bias, a missing implicit leading 1, or mantissa bits weighted from the wrong end)
-      progressing: The single precision case is decoded correctly for the tested inputs (sign, biased exponent of 127, implicit 1 plus fractional place values), but the double precision case is missing or incorrect (for example, the 1023 bias or long int mantissa storage is not handled), or a general input such as a negative value fails, or the Makefile does not both compile and run the program
-      proficient: The program prompts for the sign, exponent, and mantissa in binary and correctly computes the decimal value for both single precision (bias 127, 23 mantissa bits) and double precision (bias 1023, 52 mantissa bits in a long int), including the implicit leading 1 and negative values, and includes a Makefile that compiles and runs it
-    - weight: 27
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, the decoding is one uncommented block, and/or the code departs significantly from the style guide
-      beginning: Comments are sparse or restate the code, and/or there are minor departures from the style guide that reduce the readability of the bit manipulation logic
-      progressing: The decoding steps are commented and organized into functions, and the code mostly adheres to the style guide, but the comments restate operations rather than tying them to the IEEE 754 fields (sign, biased exponent, mantissa)
-      proficient: Bit extraction and reconstruction steps are commented in terms of the IEEE 754 standard (which bits form the sign, exponent, and mantissa, and how bias and the implicit 1 are applied), single and double precision logic is cleanly separated or parameterized, and the code follows the style guide
-    - weight: 9
-      description: Writeup, Textbook Questions, and Submission
-      preemerging: An incomplete submission is provided; the readme and the answers to the assigned textbook questions are missing
-      beginning: The program is submitted, but the readme is missing the solution description or answers to one or more of the assigned questions (3.9, 3.13, 3.18, 3.21, 3.23, and the 0.1 representation question)
-      progressing: The readme describes the solution and answers every assigned question, but one or more answers are superficial or state a result without showing the conversion or arithmetic work
-      proficient: The readme describes the solution and answers each assigned question (3.9, 3.13, 3.18, 3.21, 3.23, and the 0.1 representation question) correctly with work shown, including the intermediate bit patterns, biased exponents, and rounding steps used to reach each answer
+    - weight: 6
+      description: "Prompt for sign, exponent, and mantissa bits (single precision)"
+      preemerging: "The program does not prompt for the fields"
+      beginning: "The program reads the fields but takes a combined value"
+      progressing: "The prompts work but lengths are not checked"
+      proficient: "The program prompts for the sign, exponent, and mantissa as binary strings and checks their lengths (1, 8, and 23 bits)"
+    - weight: 12
+      description: "Decode a single precision value"
+      preemerging: "The decoding is wrong or missing"
+      beginning: "The decoding is correct only for simple patterns such as 1.0"
+      progressing: "The decoding is correct except for one step (for example, the bias or the implicit 1)"
+      proficient: "The program removes the bias, adds the implicit leading 1, applies fractional place values, and prints the correct decimal for several test patterns"
+    - weight: 4
+      description: "Prompt for double precision fields"
+      preemerging: "There is no double precision input"
+      beginning: "The prompts read only part of the fields"
+      progressing: "The prompts work but the mantissa overflows an int"
+      proficient: "The program prompts for the sign, 11-bit exponent, and 52-bit mantissa, with the mantissa stored in a long int"
+    - weight: 12
+      description: "Decode a double precision value"
+      preemerging: "The decoding is wrong or missing"
+      beginning: "The decoding is correct only for simple patterns"
+      progressing: "The decoding is correct except for one step (for example, using 127 as the bias)"
+      proficient: "The program uses the double bias of 1023 and the 52-bit fraction, and prints correct decimals for several patterns"
+    - weight: 4
+      description: "Special values"
+      preemerging: "None are addressed"
+      beginning: "One is handled or documented"
+      progressing: "Two of these are handled or documented"
+      proficient: "Zero, denormals, infinity, and NaN are handled or clearly documented as unsupported"
+    - weight: 6
+      description: "Makefile builds and runs"
+      preemerging: "There is no Makefile"
+      beginning: "The Makefile is incomplete"
+      progressing: "The Makefile works but needs one manual step"
+      proficient: "The Makefile compiles and runs the program(s) on a clean copy"
+    - weight: 4
+      description: "Textbook question 3.9"
+      preemerging: "Not answered"
+      beginning: "The work is shown but the result is wrong"
+      progressing: "The result is correct but steps are missing"
+      proficient: "The arithmetic is done in the requested representation, with intermediate values and any overflow noted"
+    - weight: 4
+      description: "Textbook question 3.13"
+      preemerging: "Not answered"
+      beginning: "The work is shown but the result is wrong"
+      progressing: "The result is correct but steps are missing"
+      proficient: "Each step of the computation is shown, not just the final value"
+    - weight: 4
+      description: "Textbook question 3.18"
+      preemerging: "Not answered"
+      beginning: "The fields are shown but wrong"
+      progressing: "The result is correct but a field is not identified"
+      proficient: "The value is converted to the requested IEEE format with the sign, biased exponent, and mantissa identified"
+    - weight: 4
+      description: "Textbook question 3.21"
+      preemerging: "Not answered"
+      beginning: "One reading is correct"
+      progressing: "Two of three readings are correct"
+      proficient: "The pattern is interpreted under each requested reading, with work for each"
+    - weight: 4
+      description: "Textbook question 3.23"
+      preemerging: "Not answered"
+      beginning: "The conversion is partly wrong"
+      progressing: "The conversion is correct but the accuracy statement is missing"
+      proficient: "The conversion is shown with a statement of rounding and accuracy consequences"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
+      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
+      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
+      proficient: "Submitted on or before the due date and time, with no late penalty"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
+      beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
+      progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
+      proficient: "Submitted as a single submission in Canvas, using source files, a Makefile, and a readme; every link and attachment opens without asking for permission"
+    - weight: 6
+      description: "Documentation"
+      preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
+      beginning: "Documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
+      progressing: "Documentation covers most of what the assignment asks (the comments and the readme), but one expected item is missing or a step needed to build and run the work is left out"
+      proficient: "Each decoding step is commented (bias, implicit 1, fraction), and the readme describes your approach, how to build and run with make, the textbook answers, and the 0.1 question; a reader can build and run (or reproduce) your work from this documentation alone"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required items are missing; only part of the work was submitted"
+      beginning: "Two required items are missing, empty, or will not open"
+      progressing: "One required item is missing, empty, or will not open"
+      proficient: "Every required item is present, opens, and is the final version: the source file(s) for single and double precision, the Makefile, and the readme with the textbook answers and the 0.1 answer"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is mostly clutter (compiled output, IDE folders, large data, many old copies), or it includes secrets or credentials"
+      beginning: "Several stray items are included, or an old or duplicate copy of the work makes it unclear which version to grade"
+      progressing: "One or two stray items are included (for example, one build artifact, an editor file, or an old copy)"
+      proficient: "The submission contains only what was asked for: no compiled binaries, object files, the build directory, IDE or OS files (such as .DS_Store or .vscode), virtual environments, or old copies, and no secrets, passwords, or personal data"
+    - weight: 3
+      description: "Organization"
+      preemerging: "No discernible organization: everything is in one place or one block, so the grader cannot tell what is what"
+      beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
+      progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
+      proficient: "Single and double precision code are separate functions or files, in order, with the readme sections in the order of the page"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
+      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
+      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Functions and variables name the fields (sign, exponent, mantissa, bias), and the Makefile is named Makefile"
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."

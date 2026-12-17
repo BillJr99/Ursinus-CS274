@@ -13,6 +13,55 @@ info:
   readings:
     - rlink: ../../Activities/MIPSSingleCycle
       rtitle: MIPS Single Cycle Activity
+  rubric:
+    - weight: 22
+      description: "Path of each instruction highlighted"
+      preemerging: "No paths are shown"
+      beginning: "Only one instruction's path is shown, or the paths include several wrong components"
+      progressing: "The paths are mostly right with one component wrong"
+      proficient: "The path through the datapath is highlighted for each instruction (an R-type and a memory or branch instruction), and unused components are left alone"
+    - weight: 22
+      description: "Control signal table"
+      preemerging: "The table is missing"
+      beginning: "Several values are wrong or one row is missing"
+      progressing: "One or two values are wrong"
+      proficient: "The table gives RegDst, RegWrite, ALUSrc, ALUOp, MemRead, MemWrite, MemtoReg, and Branch correctly for each instruction"
+    - weight: 12
+      description: "Brief justification of control values"
+      preemerging: "No reasons are given"
+      beginning: "Few values have a reason"
+      progressing: "Most values have a reason"
+      proficient: "Each value has a short reason (for example, ALUSrc picks a register or the immediate)"
+    - weight: 18
+      description: "Branch target arithmetic"
+      preemerging: "The arithmetic is missing"
+      beginning: "The arithmetic is shown but with a slip"
+      progressing: "The target is right but a step is missing"
+      proficient: "The branch target is computed from PC + 4 and the offset with each step shown"
+    - weight: 6
+      description: "Completed during the class period"
+      preemerging: "Not completed in class"
+      beginning: "Only part was done"
+      progressing: "Finished slightly after the period"
+      proficient: "Finished within the class period"
+    - weight: 12
+      description: "Work shown, legible, and organized"
+      preemerging: "Illegible or unordered"
+      beginning: "Hard to follow in places"
+      progressing: "Mostly legible and ordered"
+      proficient: "Work is legible and ordered, so a grader can follow each step"
+    - weight: 4
+      description: "Every required part present"
+      preemerging: "Only one part is present"
+      beginning: "Two parts are missing"
+      progressing: "One part is missing"
+      proficient: "Paths, control table, and branch arithmetic are all present"
+    - weight: 4
+      description: "Name and instruction labeled"
+      preemerging: "Nothing is labeled"
+      beginning: "Both are missing for part of the work"
+      progressing: "One is missing"
+      proficient: "Your name and each instruction are labeled on the page"
 
 tags:
   - participation

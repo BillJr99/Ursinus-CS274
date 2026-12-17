@@ -17,41 +17,125 @@ info:
     rubric:
       - description: "Plan"
         one: "No plan yet."
-        two: "A plan with gaps: some steps, but not how you will test them."
-        three: "A clear plan: the steps, the data you need, and how you will check it works."
+        two: "A plan lists some steps for the conversions but not how you will test them."
+        three: "A plan lists the steps for all six base pairs, the data you need, and how you will test each function."
       - description: "Working start"
-        one: "Little or no code runs yet."
-        two: "Part of the program runs, or it runs only on the simplest case."
-        three: "The core of the program runs on a simple case, and you can show it."
+        one: "Little or no code runs."
+        two: "Part of the program runs, for example one base pair or only simple values."
+        three: "The core conversion runs for at least one base pair and you can show it working on a simple case."
+      - description: "Tests and Makefile started"
+        one: "No tests and no Makefile."
+        two: "Either a test or a Makefile exists, but it does not run."
+        three: "At least one unit test passes, and a Makefile compiles and runs the program."
       - description: "Questions for feedback"
         one: "No questions or notes."
-        two: "A question or a blocker is described, but not what you tried."
+        two: "A question or blocker is described, but not what you tried."
         three: "Specific questions about what is hard, with what you already tried."
+      - description: "Submitted on time and documented"
+        one: "Late, or no notes on the code."
+        two: "On time, with some comments or a short readme that is incomplete."
+        three: "On time, with comments and a short readme on how to build and run."
+      - description: "Files, organization, and naming"
+        one: "Files are missing, disorganized, or unnamed."
+        two: "The files are present, but names or layout are unclear."
+        three: "The needed files are present, clearly named, and in a clean folder with no extras."
   rubric:
-    - weight: 45
-      description: Algorithm Implementation
-      preemerging: The program does not compile or run via the Makefile, or the conversions are performed by a library call (for example, parseInt with a radix, or int(s, base)) rather than by your own digit-by-digit algorithm
-      beginning: The program builds and runs, prompting for the source base, target base, and input value, but produces incorrect conversions on one or more of the base-2, base-10, or base-16 test inputs due to a minor issue (for example, digits processed in the wrong order or an incorrect hex letter mapping)
-      progressing: The program correctly converts between base 2, 10, and 16 by looping over the digits of the input string for the tested values, but would fail in a general case (for example, uppercase vs. lowercase hex digits, a value of 0, or one direction of conversion is hard-coded), or the Makefile does not both compile and run the program
-      proficient: The program prompts for the source base, target base, and value as a string, correctly converts between any pair of bases 2, 10, and 16 by iterating over digits without using a base-conversion library, handles general cases such as 0 and hex letter digits, and includes a Makefile that compiles and runs it
-    - weight: 18
-      description: Test Cases
-      preemerging: Testing was performed by hand outside of a unit test framework, or not performed at all
-      beginning: A unit test framework is used, but only one or two trivial cases are checked (for example, a single one-digit conversion), and not every conversion function has a test
-      progressing: Each conversion function has unit tests covering typical values, but some boundary cases or branches are untested (for example, 0, single-digit values, hex values containing letter digits, or one of the six base-pair directions)
-      proficient: Each conversion function has unit tests covering all six base-pair directions and the boundary cases, including 0, single-digit values, multi-digit values, and hex values with letter digits, and all tests can be run from the Makefile
-    - weight: 18
-      description: Code Quality and Documentation
-      preemerging: Code commenting and structure are absent, the conversion logic is a single monolithic block rather than functions, and/or the code departs significantly from the style guide
-      beginning: Comments are sparse or restate the code (for example, "loop over the string"), and/or there are minor departures from the style guide that reduce readability
-      progressing: The conversion logic is organized into functions with comments describing what each does, and the code mostly adheres to the style guide, but comments restate definitions rather than explaining the place-value reasoning
-      proficient: Each conversion function is documented in terms of the algorithm (for example, how place values are accumulated or how remainders produce digits), variable names reflect their roles (base, digit, accumulator), and the code follows the style guide
-    - weight: 9
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided; the readme is missing
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, the readme is missing, or the Makefile and tests are not included in the submission)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed, and the readme describes the solution and how to build, run, and test it at least superficially
-      proficient: The program is submitted according to the directions, including a readme that describes your conversion approach for each base pair, explains how to build and run the program and its unit tests via the Makefile, and gives thoughtful answers to any bolded questions throughout
+    - weight: 4
+      description: "Prompts for the source base, target base, and value string"
+      preemerging: "The program does not prompt; values are hard-coded"
+      beginning: "The program reads some inputs but fixes one (for example, the target base)"
+      progressing: "The prompts work but invalid input is not rejected"
+      proficient: "The program asks for the source base (2, 10, or 16), the target base, and the value as a string, and rejects an invalid base or digit"
+    - weight: 10
+      description: "Conversion between decimal and binary, both directions"
+      preemerging: "Neither direction works"
+      beginning: "Both directions work only for simple values"
+      progressing: "One direction is correct and the other fails for some values"
+      proficient: "Decimal to binary and binary to decimal are computed digit by digit and are correct for small, large, and multi-digit values"
+    - weight: 10
+      description: "Conversion between decimal and hexadecimal, both directions"
+      preemerging: "Neither direction works"
+      beginning: "Both directions work only for values without letter digits"
+      progressing: "One direction is correct and the other fails for some values"
+      proficient: "Decimal to hex and hex to decimal are computed digit by digit and handle letter digits A to F"
+    - weight: 10
+      description: "Conversion between binary and hexadecimal, both directions"
+      preemerging: "Neither direction works"
+      beginning: "Both directions work only for lengths that are a multiple of four"
+      progressing: "One direction is correct and the other fails for some values"
+      proficient: "Binary to hex and hex to binary are correct, including grouping bits in fours and padding leading zeros"
+    - weight: 6
+      description: "Own algorithm, no base-conversion library call"
+      preemerging: "The program is built on library conversion"
+      beginning: "Most conversions call a library function"
+      progressing: "One conversion calls a library function"
+      proficient: "Every conversion iterates over the digits with place values or remainders and uses no library such as int(s, base) or parseInt with a radix"
+    - weight: 6
+      description: "Edge cases"
+      preemerging: "It fails on all of these cases"
+      beginning: "It handles one or two"
+      progressing: "It handles three of these cases"
+      proficient: "The program handles 0, single-digit values, uppercase and lowercase hex digits, and long values"
+    - weight: 8
+      description: "Unit tests for each conversion function"
+      preemerging: "There are no unit tests"
+      beginning: "Tests exist for only one or two functions"
+      progressing: "Tests cover five of the six pairs, or some functions have no tests"
+      proficient: "Each conversion function has tests for all six base pairs with typical values, and all tests pass"
+    - weight: 4
+      description: "Boundary cases in the tests"
+      preemerging: "The tests include none of these"
+      beginning: "Tests include one or two"
+      progressing: "Tests include three of these"
+      proficient: "Tests include 0, single-digit values, letter-digit hex values, and a long value"
+    - weight: 6
+      description: "Makefile builds, runs, and tests"
+      preemerging: "There is no Makefile"
+      beginning: "The Makefile is incomplete or needs manual edits to run"
+      progressing: "The Makefile builds and runs but has no test target"
+      proficient: "The Makefile compiles (if needed), runs the program, and has a target that runs the tests, and make works on a clean copy"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
+      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
+      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
+      proficient: "Submitted on or before the due date and time, with no late penalty"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
+      beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
+      progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
+      proficient: "Submitted as a single submission in Canvas, using source files, a Makefile, and a readme; every link and attachment opens without asking for permission"
+    - weight: 6
+      description: "Documentation"
+      preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
+      beginning: "Documentation is thin: the function comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
+      progressing: "Documentation covers most of what the assignment asks (the function comments and the readme), but one expected item is missing or a step needed to build and run the work is left out"
+      proficient: "Each conversion function has a comment on its algorithm (how place values or remainders produce digits), and the readme describes the approach for each base pair, how to build, run, and test with make, and answers the page's questions; a reader can build and run (or reproduce) your work from this documentation alone"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required items are missing; only part of the work was submitted"
+      beginning: "Two required items are missing, empty, or will not open"
+      progressing: "One required item is missing, empty, or will not open"
+      proficient: "Every required item is present, opens, and is the final version: the source file(s), the unit test file(s), the Makefile, and the readme"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is mostly clutter (compiled output, IDE folders, large data, many old copies), or it includes secrets or credentials"
+      beginning: "Several stray items are included, or an old or duplicate copy of the work makes it unclear which version to grade"
+      progressing: "One or two stray items are included (for example, one build artifact, an editor file, or an old copy)"
+      proficient: "The submission contains only what was asked for: no compiled binaries, object files, the build directory, IDE or OS files (such as .DS_Store or .vscode), virtual environments, or old copies, and no secrets, passwords, or personal data"
+    - weight: 3
+      description: "Organization"
+      preemerging: "No discernible organization: everything is in one place or one block, so the grader cannot tell what is what"
+      beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
+      progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
+      proficient: "Conversion functions, the main program, and the tests are in separate, logically ordered files or sections, with consistent formatting"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
+      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
+      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Functions and variables name their roles (base, digit, accumulator, toDecimal, fromDecimal), tests are named for what they check, and the Makefile is named Makefile"
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."

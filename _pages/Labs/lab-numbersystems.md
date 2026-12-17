@@ -11,18 +11,84 @@ info:
     - To convert between decimal, hexadecimal, and binary number representations
 
   rubric:
-    - weight: 90
-      description: Correctness
-      preemerging: 5 or fewer values were converted correctly
-      beginning: 6 to 10 values were converted correctly
-      progressing: 11 to 13 values were converted correctly
-      proficient: 13 or more values were converted correctly
+    - weight: 14
+      description: "Five decimal values generated and converted to binary and hexadecimal"
+      preemerging: "Fewer than two decimal values are converted, or the decimal set was not done"
+      beginning: "Two or three of five are correct, or only one target base is converted"
+      progressing: "Four of five decimal values are converted correctly to both bases"
+      proficient: "All five generated decimal values are converted correctly to binary and to hexadecimal, and the tool reports Correct for each"
+    - weight: 14
+      description: "Five binary values generated and converted to decimal and hexadecimal"
+      preemerging: "Fewer than two binary values are converted, or the binary set was not done"
+      beginning: "Two or three of five are correct, or only one target base is converted"
+      progressing: "Four of five binary values are converted correctly to both bases"
+      proficient: "All five generated binary values are converted correctly to decimal and to hexadecimal, and the tool reports Correct for each"
+    - weight: 14
+      description: "Five hexadecimal values generated and converted to decimal and binary"
+      preemerging: "Fewer than two hexadecimal values are converted, or the hexadecimal set was not done"
+      beginning: "Two or three of five are correct, or only one target base is converted"
+      progressing: "Four of five hexadecimal values are converted correctly to both bases"
+      proficient: "All five generated hexadecimal values are converted correctly to decimal and to binary, and the tool reports Correct for each"
     - weight: 10
-      description: Writeup and Submission
-      preemerging: An incomplete submission is provided
-      beginning: The program is submitted, but not according to the directions in one or more ways (for example, because it is lacking a readme writeup)
-      progressing: The program is submitted according to the directions with a minor omission or correction needed, and with at least superficial responses to the bolded questions throughout
-      proficient: The program is submitted according to the directions, including a readme writeup describing the solution, and thoughtful answers to the bolded questions throughout
+      description: "Console log copied into the class notebook"
+      preemerging: "No console log is in the notebook, or it is a screenshot too small to read"
+      beginning: "The log is in the notebook but covers only some of the three sets, or only shows final answers"
+      progressing: "The log is in the notebook but a few entries are missing or cut off"
+      proficient: "The developer console log for all 15 conversions is pasted into the class notebook, and every entry shows the value and the Correct or Incorrect check"
+    - weight: 8
+      description: "Incorrect checks revisited"
+      preemerging: "Incorrect entries were deleted or ignored, or the log shows no checks"
+      beginning: "Incorrect entries are noted but not corrected"
+      progressing: "Most Incorrect entries were revisited, with one left unresolved"
+      proficient: "Every entry the tool marked Incorrect has a later corrected attempt that is marked Correct, or the notebook explains the slip"
+    - weight: 14
+      description: "Written approach for each pair of number systems"
+      preemerging: "The answer is missing, or describes only one pair"
+      beginning: "The answer covers two or three pairs, or only restates the tool's behavior"
+      progressing: "The answer covers four or five of the six pairs, or covers all six without saying how you would do it in code"
+      proficient: "The answer describes your approach for all six pairs (decimal to binary, binary to decimal, decimal to hex, hex to decimal, binary to hex, hex to binary) in a way that could be turned into a program"
+    - weight: 4
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
+      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
+      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
+      proficient: "Submitted on or before the due date and time, with no late penalty"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
+      beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
+      progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
+      proficient: "Submitted as the Canvas submission, with the console log pasted into your class notebook, using a notebook page and the Canvas entry the lab names; every link and attachment opens without asking for permission"
+    - weight: 6
+      description: "Documentation"
+      preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
+      beginning: "Documentation is thin: the log labels and the written approach mostly restate the code or the task, and a reader would have to guess how to build and run the work"
+      progressing: "Documentation covers most of what the assignment asks (the log labels and the written approach), but one expected item is missing or a step needed to build and run the work is left out"
+      proficient: "The log is labeled by set (decimal, binary, hexadecimal), and the written approach explains each conversion step in your own words; a reader can build and run (or reproduce) your work from this documentation alone"
+    - weight: 4
+      description: "All required files included"
+      preemerging: "Most required items are missing; only part of the work was submitted"
+      beginning: "Two required items are missing, empty, or will not open"
+      progressing: "One required item is missing, empty, or will not open"
+      proficient: "Every required item is present, opens, and is the final version: the console log for all 15 conversions and your written answer about your approach"
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission is mostly clutter (compiled output, IDE folders, large data, many old copies), or it includes secrets or credentials"
+      beginning: "Several stray items are included, or an old or duplicate copy of the work makes it unclear which version to grade"
+      progressing: "One or two stray items are included (for example, one build artifact, an editor file, or an old copy)"
+      proficient: "The submission contains only what was asked for: no unrelated screenshots, duplicate logs, or notes from other classes, and no secrets, passwords, or personal data"
+    - weight: 3
+      description: "Organization"
+      preemerging: "No discernible organization: everything is in one place or one block, so the grader cannot tell what is what"
+      beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
+      progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
+      proficient: "The log is grouped as decimal, binary, then hexadecimal with each generated value beside its conversion, and the written approach sits in its own labeled section"
+    - weight: 3
+      description: "Naming"
+      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
+      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
+      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "The notebook page and any attached file carry a clear title (for example, Number Systems Lab) and your name or pseudonym"
 
   readings:
     - rlink: ../Activities/NumberSystems
