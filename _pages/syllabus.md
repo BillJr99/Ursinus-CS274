@@ -64,9 +64,9 @@ info:
       fstarttime: "1:00 PM"
       fendtime: "4:00 PM"
       froom: "Regular Class Period"
-  flexible_submission_policy: "In the absence of <a href=\"#accommodations\">accommodations</a> arranged in advance with the instructor or college, all assignments are due at 11:59 PM Eastern Time on the date(s) stated on the schedule.  With prior permission and a reasonable first draft submission by the deliverable deadline, any student may request a three day extension on any deliverable, as often as needed.  Assignments will be accepted without prior permission following the original deadline, or, if requested, following the three-day extension deadline, with a points deduction of 10% per day if submitted before 11:59 PM Eastern Time on the day submitted.  If a student adds the course late, deliverables due prior to or on the day of that student's registration will be due twice the number of days following the first day of the semester that they registered (for example, a student who registers on the third day of the semester shall receive six days to submit assignments from the first three days, and then the remainder of this policy takes effect for those and for all other deliverables).  Under no circumstances (including accommodations) can late work be accepted after the final class meeting, nor during final exams week, nor after the exam." 
   late_penalty_per_period: 10
   late_penalty_period: "day"
+  deliverable_lock_days: 10
   banner: |
     <div style="width: 100%; display: table; border-collapse:separate; border-spacing:5px;">
     <div style="width: 100%; display: table-row;">
@@ -144,17 +144,19 @@ goals:
 
 grade_breakdown:
 - category: "Programming Assignments"
-  weight: "20%"
+  weight: "18%"
 - category: "Labs"
-  weight: "30%"
+  weight: "27%"
 - category: "Written Assignments"
-  weight: "10%"
+  weight: "9%"
 - category: "Participation and Quizzes"
-  weight: "5%"
+  weight: "4.5%"
 - category: "Midterm Exam"
-  weight: "15%"
+  weight: "13.5%"
 - category: "Final Project"
-  weight: "20%"
+  weight: "18%"
+- category: "On-Time Submissions"
+  weight: "10%"
 
 letter_grades:
 - letter: "A+"
