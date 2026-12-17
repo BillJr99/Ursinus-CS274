@@ -11,26 +11,46 @@ info:
     - To read, write, and execute a MIPS Assembly Language Program
     - To implement an algorithm in MIPS assembly
 
+  first_draft:
+    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
+    rubric:
+      - description: "Plan"
+        one: "No plan yet."
+        two: "A plan with gaps: some steps, but not how you will test them."
+        three: "A clear plan: the steps, the data you need, and how you will check it works."
+      - description: "Working start"
+        one: "Little or no code runs yet."
+        two: "Part of the program runs, or it runs only on the simplest case."
+        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Questions for feedback"
+        one: "No questions or notes."
+        two: "A question or a blocker is described, but not what you tried."
+        three: "Specific questions about what is hard, with what you already tried."
   rubric:
-    - weight: 50
+    - weight: 45
       description: Algorithm Implementation
       preemerging: The program does not assemble in the MIPS simulator, crashes at runtime, or does not implement the iterative power algorithm (for example, it prints a hard-coded value or uses a pseudoinstruction to do the whole computation)
       beginning: The program assembles and runs, prompting for x and y via syscalls, but computes an incorrect result on one or more of the provided test inputs due to a minor issue (for example, an off-by-one loop bound, an uninitialized result register, or reversed operands)
       progressing: The program assembles, prompts for x and y via syscalls, computes x^y iteratively with a loop and the mul instruction, and prints the correct result via a syscall for the provided test inputs, but would fail in a general small-input case (for example, y = 0 or x = 1 is not handled, or a register is clobbered between iterations)
       proficient: The program assembles and runs in the MIPS simulator, prompts the user for x and y using syscalls, computes x^y with an iterative loop using mul, correctly handles small general inputs including the y = 0 case, and prints the correct result to the console via a syscall
-    - weight: 30
+    - weight: 27
       description: Code Quality and Documentation
       preemerging: The assembly source has no comments and no register-use documentation, and/or labels and structure make the loop impossible to follow
       beginning: Comments are sparse or restate the instruction mnemonics (for example, "add one to t0"), and register usage is not documented, reducing the readability of the program
       progressing: Most lines or blocks are commented in terms of the algorithm (for example, "multiply result by x"), and register usage is mostly consistent, but a register-usage summary or meaningful label names are missing in places
       proficient: Each logical block of the program is commented in terms of the power algorithm rather than the mnemonics, a header comment documents which registers hold x, y, the loop counter, and the result, labels are meaningfully named, and register conventions (temporaries vs. saved) are respected
-    - weight: 20
+    - weight: 18
       description: Writeup, Textbook Questions, and Submission
       preemerging: An incomplete submission is provided; the readme, memory layout sketch, and answers to Textbook Questions 2.1-2.3 are missing
       beginning: The program is submitted, but the readme is missing one or more required elements (the solution description, the memory layout sketch, or answers to one or more of Textbook Questions 2.1-2.3 and the two address conversion questions)
       progressing: The readme describes the solution and includes the memory layout sketch and an answer to each of Textbook Questions 2.1-2.3 and the two address conversion questions, but the sketch omits one of the required segments or addresses, or one or more question answers are superficial or lack shown work
       proficient: The readme describes the solution, includes a memory layout sketch labeling the text segment, data segment, heap, and stack with their approximate addresses and the locations of the program's own labels, and answers each of Textbook Questions 2.1-2.3 and the two address conversion questions correctly with work shown (each MIPS line commented, register choices explained, and each address conversion step written out)
-
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
   questions:
     - Patterson and Hennessy Textbook Question 2.1
     - Patterson and Hennessy Textbook Question 2.2

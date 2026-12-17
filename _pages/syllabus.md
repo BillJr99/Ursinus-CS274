@@ -289,6 +289,11 @@ schedule:
         dlink: "./Labs/MIPSIntro"
         points: 100
         rubricpath: "_pages/Labs/lab-mipsintro.md"
+      - dtitle: "Programming Assignment: Number System Conversions First Draft Due"
+        dlink: "./Assignments/Programming/NumberSystemConversion"
+        points: 9
+        rubricpath: "_pages/Assignments/assignment-numbersystemconversion.md"
+        rubricsection: first_draft
   - week: "3"
     date: "2"
     title: "MIPS Conditionals"
@@ -371,6 +376,11 @@ schedule:
         dlink: "./Assignments/Participation/SelfAssessment"
         points: 10
         submission_types: "written"
+      - dtitle: "Programming Assignment: MIPS Programming First Draft Due"
+        dlink: "./Assignments/MIPSProgramming"
+        points: 9
+        rubricpath: "_pages/Assignments/assignment-mipsprogramming.md"
+        rubricsection: first_draft
   - week: "5"
     date: "3"
     title: "Data Structures"
@@ -548,6 +558,11 @@ schedule:
         dlink: "./Labs/SingleCycle"
         points: 100
         rubricpath: "_pages/Labs/lab-singlecycle.md"
+      - dtitle: "Programming Assignment: Floating Point Bit Fields First Draft Due"
+        dlink: "./Assignments/FloatingPoint"
+        points: 9
+        rubricpath: "_pages/Assignments/assignment-floatingpoint.md"
+        rubricsection: first_draft
   - week: "12"
     date: "2"
     title: "The MIPS Single Cycle Design"
@@ -608,6 +623,11 @@ schedule:
         dlink: "./Assignments/SingleCycle"
         points: 100
         rubricpath: "_pages/Assignments/assignment-singlecycle.md"          
+      - dtitle: "Final Project: Project and Presentation First Draft Due"
+        dlink: "Projects/Final"
+        points: 9
+        rubricpath: "_pages/Projects/proj-final.md"
+        rubricsection: first_draft
   - week: "14"
     date: "0"
     title: "The Memory Hierarchy: Cache Design"
@@ -627,6 +647,11 @@ schedule:
         dlink: "./Labs/ALU4Bit"
         points: 100
         rubricpath: "_pages/Labs/lab-alu4bit.md"    
+      - dtitle: "Assignment: Single Cycle Datapath and Control First Draft Due"
+        dlink: "./Assignments/SingleCycle"
+        points: 9
+        rubricpath: "_pages/Assignments/assignment-singlecycle.md"
+        rubricsection: first_draft
   - week: "14"
     date: "3"
     title: "MIPS Pipeline Hazards"

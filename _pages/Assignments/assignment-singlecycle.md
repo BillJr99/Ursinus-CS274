@@ -9,26 +9,47 @@ info:
   points: 100
   goals:
     - To manipulate the single cycle datapath and control signals of the MIPS architecture
+  first_draft:
+    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
+    rubric:
+      - description: "Plan"
+        one: "No plan yet."
+        two: "A plan with gaps: some steps, but not how you will test them."
+        three: "A clear plan: the steps, the data you need, and how you will check it works."
+      - description: "Working start"
+        one: "Little or no code runs yet."
+        two: "Part of the program runs, or it runs only on the simplest case."
+        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Questions for feedback"
+        one: "No questions or notes."
+        two: "A question or a blocker is described, but not what you tried."
+        three: "Specific questions about what is hard, with what you already tried."
   rubric:
-    - weight: 60
+    - weight: 54
       description: Algorithm Implementation
       preemerging: The program does not compile or run via the Makefile, cannot parse the assembly text file format, or executes instructions directly (for example, via string matching straight to a result) without modeling the datapath stages and control signals
       beginning: The program parses the input file and models the datapath, but one or more of the five required instructions (add, sub, beq, lw, sw) produces incorrect register or memory state due to a minor issue (for example, a control signal such as RegDst or ALUSrc set incorrectly, or a branch target miscomputed)
       progressing: All five instructions execute correctly for the tested programs, with simulated register and memory arrays and per-instruction control signals, but a general case fails -- for example, labels like "Label:" on the same line as an instruction are not parsed, beq's sign-extended and PC-relative offset is wrong for backward branches, or lw/sw offsets off $sp are mishandled
       proficient: The simulator reads a MIPS assembly file, resolves labels, and for each of add, sub, beq, lw, and sw models the single cycle datapath -- setting the control signals (RegDst, ALUSrc, MemtoReg, RegWrite, MemRead, MemWrite, Branch, ALUOp), reading the register array, computing through the ALU, and updating registers, memory, and the PC (including taken and not-taken branches) -- correctly in the general case; a Makefile compiles and runs it
-    - weight: 20
+    - weight: 18
       description: Code Quality and Documentation
       preemerging: Code commenting and structure are absent, the fetch/decode/execute logic is one monolithic block, and/or the code departs significantly from the style guide
       beginning: Comments are sparse or restate the code, and/or there are minor departures from the style guide that reduce the readability of the datapath logic
       progressing: The stages (fetch, decode, execute, memory, write-back) or units are organized into functions with comments describing what each does, and the code mostly adheres to the style guide, but comments restate definitions rather than naming the datapath elements and control lines being modeled
       proficient: The code is structured to mirror the datapath -- with separately identifiable register file, ALU, control, and memory components -- comments name the control signals and datapath elements each section models, and the code follows the style guide
-    - weight: 20
+    - weight: 18
       description: Writeup, Textbook Questions, and Submission
       preemerging: An incomplete submission is provided; the readme and the answers to Textbook Questions 4.1, 4.2, 4.4, 4.5, and 4.6 are missing
       beginning: The program is submitted, but the readme is missing the solution description or answers to one or more of Textbook Questions 4.1, 4.2, 4.4, 4.5, and 4.6
       progressing: The readme describes the solution and answers each of the five assigned questions, but one or more answers are superficial or state control signal values or latencies without showing which datapath elements and paths produced them
       proficient: The readme describes the solution (including an example input program and its resulting register/memory state), and each of Textbook Questions 4.1, 4.2, 4.4, 4.5, and 4.6 is answered correctly with work shown -- identifying the datapath blocks and control signal values involved and, where asked, the latency arithmetic along each path
       
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
   readings:
     - rlink: ../Activities/MIPSSingleCycle
       rtitle: MIPS Single Cycle Activity
