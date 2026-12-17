@@ -85,10 +85,10 @@ info:
       proficient: "Multiplication and division are in clearly separated files or functions, and each follows the flowchart's state order"
     - weight: 3
       description: "Naming"
-      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
-      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
-      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
-      proficient: "Registers and labels carry the circuit names (multiplicand, multiplier, product, quotient, remainder) and the two programs are named for what they do"
+      preemerging: "Names ignore what the assignment specifies and follow no consistent convention, so files cannot be told apart by name"
+      beginning: "Several names ignore what the assignment specifies, or the convention changes from file to file, or names are vague (x, temp, file1, final2)"
+      progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Files follow the names the assignment specifies; where it specifies none, names follow a reasonable convention of your choosing, applied consistently"
   readings:
     - rlink: ../Activities/ComputerArithmeticMultiplyDivide
       rtitle: "Computer Arithmetic: Multiplication and Division Algorithms"
@@ -112,5 +112,5 @@ Note that you may not use the `mul` or `div` instructions on this lab; rather, y
 
 - **Files:** your MIPS source for the multiplier and the divider (two `.asm` files, or two clearly labeled functions in one file) and a readme that answers the lab questions and lists the inputs you tested.
 - **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, Markdown, or PDF.
-- **Naming:** Name the files `multiplier-<lastname>.asm` and `divider-<lastname>.asm`. The page does not set names, so use the `<assignment>-<lastname>` pattern.
+- **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
 - **Leave out:** simulator output files, IDE or OS files, and old copies of your program, and no secrets, passwords, or personal data.

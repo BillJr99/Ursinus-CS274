@@ -92,10 +92,10 @@ info:
       proficient: "Each component and its testbench are in separate files, built in order from the gates up to the full adder, and the readme follows the same order"
     - weight: 3
       description: "Naming"
-      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
-      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
-      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
-      proficient: "Entity, component, signal, and file names say what they are (for example, and2, and2_tb, alu1bit), each file is named for its entity, and testbench files end in _tb"
+      preemerging: "Names ignore what the assignment specifies and follow no consistent convention, so files cannot be told apart by name"
+      beginning: "Several names ignore what the assignment specifies, or the convention changes from file to file, or names are vague (x, temp, file1, final2)"
+      progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Files follow the names the assignment specifies; where it specifies none, names follow a reasonable convention of your choosing, applied consistently"
 
   readings:
     - rlink: https://lauri.xn--vsandi-pxa.com/hdl/ghdl.html
@@ -513,5 +513,5 @@ end;
 
 - **Files:** a `.vhd` file and a testbench file for each gate, the half adder, and the full adder, and a readme that shows your `ghdl` commands and a waveform and answers the bolded questions in the lab.
 - **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, PDF, or Markdown.
-- **Naming:** Name the file `adderdesign-<lastname>.zip`. The page does not set a name, so use the `<assignment>-<lastname>` pattern (for example, `adderdesign-smith.zip`). Name each `.vhd` file for its entity (for example, `and2.vhd`), and end each testbench file name with `_tb` (for example, `and2_tb.vhd`).
+- **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
 - **Leave out:** ghdl work libraries (`work-obj93.cf`), compiled executables, `.vcd` waveform dumps, editor or OS files, and old copies of your VHDL, and no secrets, passwords, or personal data.

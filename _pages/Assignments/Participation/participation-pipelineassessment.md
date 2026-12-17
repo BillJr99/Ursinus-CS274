@@ -92,7 +92,7 @@ You will be given a short MIPS code sequence (3-5 instructions).  In roughly 15 
 
 - **What you hand in:** your completed paper sheet(s) from the assessment: the pipeline diagram table, the circled data dependences with a note on which are hazards, how each hazard is resolved (forwarding, stall, or reordering), and the cycle counts with and without forwarding.
 - **Where and format:** hand in the paper before you leave class. There is nothing to upload to Canvas and no files to name.
-- **Naming:** write your name at the top of every sheet.
+- **Naming:** Write your name at the top of every sheet.
 - **Leave out:** loose scratch paper and notes. Show your work on the sheet itself so it can earn partial credit.
 
 ## Grading

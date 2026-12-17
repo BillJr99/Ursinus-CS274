@@ -102,10 +102,10 @@ info:
       proficient: "Items appear in build order (NOT gate, NAND gate, probe, Arduino), each with its photo, schematic, and result together"
     - weight: 3
       description: "Naming"
-      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
-      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
-      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
-      proficient: "Photos and files are named for their content (for example, not-gate-photo, nand-truth-table, nand-test.ino)"
+      preemerging: "Names ignore what the assignment specifies and follow no consistent convention, so files cannot be told apart by name"
+      beginning: "Several names ignore what the assignment specifies, or the convention changes from file to file, or names are vague (x, temp, file1, final2)"
+      progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Files follow the names the assignment specifies; where it specifies none, names follow a reasonable convention of your choosing, applied consistently"
       
 tags:
   - breadboard
@@ -308,7 +308,7 @@ Answer these questions in your writeup:
 
 - **Files:** your circuit schematic, a labeled photo of each working circuit (the NOT gate, the NAND gate, and the logic probe), your truth table, the Arduino sketch (for example, `nand-test.ino`) with its serial output, and your written answers.
 - **Where and format:** Upload one submission in Canvas: images plus a readme or report as a PDF or Markdown file, or a single zip of those files.
-- **Naming:** Name each file for its content (for example, `not-gate-photo.jpg`, `nand-truth-table.pdf`), and name the report `breadboard-<lastname>`. The page does not set a name, so use the `<assignment>-<lastname>` pattern.
+- **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
 - **Leave out:** unlabeled or blurry photos, duplicate photos, unrelated files, and old copies, and no secrets, passwords, or personal data.
 
 ---

@@ -104,10 +104,10 @@ info:
       proficient: "The paper traces, the simulator, and the readme are separate and ordered Part 1 then Part 2"
     - weight: 3
       description: "Naming"
-      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
-      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
-      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
-      proficient: "Traces and files are named for their instruction (for example, trace-add, trace-lw) and variables use the datapath's signal names"
+      preemerging: "Names ignore what the assignment specifies and follow no consistent convention, so files cannot be told apart by name"
+      beginning: "Several names ignore what the assignment specifies, or the convention changes from file to file, or names are vague (x, temp, file1, final2)"
+      progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Files follow the names the assignment specifies; where it specifies none, names follow a reasonable convention of your choosing, applied consistently"
   readings:
     - rlink: ../Activities/MIPSSingleCycle
       rtitle: MIPS Single Cycle Activity
@@ -162,5 +162,5 @@ If you finish early, add `sub` - you should find that only the ALU operation cha
 
 - **Files:** your simulator source, your Part 1 paper traces (photos or ASCII sketches), and a readme with the comparison of your traces to the simulator and your textbook answers.
 - **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, Markdown, or PDF.
-- **Naming:** Name each trace for its instruction (for example, `trace-add`, `trace-lw`) and the archive `singlecycle-lab-<lastname>.zip`. The page does not set names, so use the `<assignment>-<lastname>` pattern.
+- **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
 - **Leave out:** compiled output, IDE or OS files, duplicate photos, and old copies, and no secrets, passwords, or personal data.

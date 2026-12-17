@@ -85,10 +85,10 @@ info:
       proficient: "The code runs top to bottom as prompt, loop, prime message, composite message, exit, with labels set apart from the instructions"
     - weight: 3
       description: "Naming"
-      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
-      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
-      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
-      proficient: "Labels such as loop, notPrime, and done say what they do, and the registers for n and k are named in comments and used consistently"
+      preemerging: "Names ignore what the assignment specifies and follow no consistent convention, so files cannot be told apart by name"
+      beginning: "Several names ignore what the assignment specifies, or the convention changes from file to file, or names are vague (x, temp, file1, final2)"
+      progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Files follow the names the assignment specifies; where it specifies none, names follow a reasonable convention of your choosing, applied consistently"
 
   readings:
     - rlink: ../Activities/MIPSIteration
@@ -113,5 +113,5 @@ If the remainder of any of these divisions is 0, stop the loop and print that th
 
 - **Files:** your `.asm` source file and a readme that says how to run the program and lists the inputs you tested.
 - **Where and format:** Upload one submission in Canvas, as a single zip file. You may instead upload the two files separately in the same submission.
-- **Naming:** Name the program `mipsiteration-<lastname>.asm`. The page does not set a name, so use the `<assignment>-<lastname>` pattern.
+- **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
 - **Leave out:** simulator output files, IDE or OS files, and old copies of your program, and no secrets, passwords, or personal data.

@@ -92,7 +92,7 @@ Please refer to the [Self-Assessment](./SelfAssessment) that you will complete l
 
 - **Files:** one reflection of about a page that names the ways you are comfortable contributing, at least two areas you plan to emphasize, and one area you want to develop with the instructor. No grade is needed at this stage.
 - **Where and format:** Submit it as one entry in Canvas, as typed text or a short PDF.
-- **Naming:** Give it a clear title, such as `Pre-Assessment`, and put your name on it (for example, `preassessment-<lastname>.pdf` if you upload a file).
+- **Naming:** Give it a clear title, such as `Pre-Assessment`, and put your name on it.
 - **Leave out:** everything except the reflection, and no secrets, passwords, or personal data.
 
 [^1]: This evaluation is adapted heavily from materials provided courtesy of Dr. Abby Kluchin

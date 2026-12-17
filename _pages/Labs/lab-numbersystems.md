@@ -85,10 +85,10 @@ info:
       proficient: "The log is grouped as decimal, binary, then hexadecimal with each generated value beside its conversion, and the written approach sits in its own labeled section"
     - weight: 3
       description: "Naming"
-      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
-      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
-      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
-      proficient: "The notebook page and any attached file carry a clear title (for example, Number Systems Lab) and your name or pseudonym"
+      preemerging: "Names ignore what the assignment specifies and follow no consistent convention, so files cannot be told apart by name"
+      beginning: "Several names ignore what the assignment specifies, or the convention changes from file to file, or names are vague (x, temp, file1, final2)"
+      progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Files follow the names the assignment specifies; where it specifies none, names follow a reasonable convention of your choosing, applied consistently"
 
   readings:
     - rlink: ../Activities/NumberSystems
@@ -181,5 +181,5 @@ Hexadecimal Value: <input id="hexadecimal" name="hexadecimal" /><br>
 
 - **Files:** the console log for all 15 conversions (5 decimal, 5 binary, and 5 hexadecimal), grouped by set, and your written answer describing your approach to converting between each pair of number systems.
 - **Where and format:** Paste the console log into a page of your class notebook, as the lab asks, and submit the Canvas entry for this lab with your written answer.
-- **Naming:** Title the notebook page `Number Systems Lab` and put your name or pseudonym on it and on anything you attach.
+- **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
 - **Leave out:** unrelated screenshots, duplicate logs, and notes from other classes, and no secrets, passwords, or personal data.

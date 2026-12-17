@@ -79,10 +79,10 @@ info:
       proficient: "The data section holds the strings in month order, and the code tests cases in a consistent order (1 through 12) with one exit label"
     - weight: 3
       description: "Naming"
-      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
-      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
-      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
-      proficient: "Labels name the months or cases they print (for example, jan, feb, or case1) and the string labels match them"
+      preemerging: "Names ignore what the assignment specifies and follow no consistent convention, so files cannot be told apart by name"
+      beginning: "Several names ignore what the assignment specifies, or the convention changes from file to file, or names are vague (x, temp, file1, final2)"
+      progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Files follow the names the assignment specifies; where it specifies none, names follow a reasonable convention of your choosing, applied consistently"
 
   readings:
     - rlink: ../Activities/MIPSConditionals
@@ -105,5 +105,5 @@ Prompt the user for a number from 1 to 12, and print the corresponding month.  F
 
 - **Files:** your `.asm` source file and a readme that lists the inputs you tested, including 1, 12, 0, and 13.
 - **Where and format:** Upload one submission in Canvas, as a single zip file. You may instead upload the two files separately in the same submission.
-- **Naming:** Name the program `mipsconditionals-<lastname>.asm`. The page does not set a name, so use the `<assignment>-<lastname>` pattern.
+- **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
 - **Leave out:** simulator output files, IDE or OS files, and old copies of your program, and no secrets, passwords, or personal data.

@@ -31,8 +31,8 @@ info:
         three: "On time, with comments and a short readme on how to build and run."
       - description: "Files, organization, and naming"
         one: "Files are missing, disorganized, or unnamed."
-        two: "The files are present, but names or layout are unclear."
-        three: "The needed files are present, clearly named, and in a clean folder with no extras."
+        two: "The files are present, but names (against the assignment, or a consistent convention of your choosing) or layout are unclear."
+        three: "The needed files are present, named as the assignment specifies (or with a clear, consistent convention of your choosing), and in a clean folder with no extras."
   rubric:
     - weight: 6
       description: "Prompt for sign, exponent, and mantissa bits (single precision)"
@@ -138,10 +138,10 @@ info:
       proficient: "Single and double precision code are separate functions or files, in order, with the readme sections in the order of the page"
     - weight: 3
       description: "Naming"
-      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
-      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
-      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
-      proficient: "Functions and variables name the fields (sign, exponent, mantissa, bias), and the Makefile is named Makefile"
+      preemerging: "Names ignore what the assignment specifies and follow no consistent convention, so files cannot be told apart by name"
+      beginning: "Several names ignore what the assignment specifies, or the convention changes from file to file, or names are vague (x, temp, file1, final2)"
+      progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Files follow the names the assignment specifies; where it specifies none, names follow a reasonable convention of your choosing, applied consistently (including a file named Makefile where the assignment calls for one)"
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
@@ -187,7 +187,7 @@ You may use C, C++, Java, or Python for your solution, but be sure to include a 
 
 - **Files:** the source file(s) for single and double precision, a `Makefile`, and a readme with your approach, how to build and run it with `make`, your textbook answers, and your answer to the 0.1 question.
 - **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, Markdown, or PDF.
-- **Naming:** Name the file `floatingpoint-<lastname>.zip`. The page does not set a name, so use the `<assignment>-<lastname>` pattern (for example, `floatingpoint-smith.zip`). The `Makefile` must be named `Makefile`.
+- **Naming:** Name the build file `Makefile`. Name your other files clearly and use the same convention throughout. The page does not specify other file names.
 - **Leave out:** compiled programs, object files, the build directory, IDE or OS files such as `.DS_Store` or `.vscode`, virtual environments, and old copies of your work, and no secrets, passwords, or personal data.
 - The first draft is turned in the same way, with whatever you have working by its due date.
 

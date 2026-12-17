@@ -98,10 +98,10 @@ info:
       proficient: "The four tasks appear in order in the file (or in functions called from main), each in its own function with a clear header"
     - weight: 3
       description: "Naming"
-      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
-      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
-      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
-      proficient: "Functions and variables are named for their roles (for example, networkAddress, hostAddress, mask) and the Makefile is named Makefile"
+      preemerging: "Names ignore what the assignment specifies and follow no consistent convention, so files cannot be told apart by name"
+      beginning: "Several names ignore what the assignment specifies, or the convention changes from file to file, or names are vague (x, temp, file1, final2)"
+      progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Files follow the names the assignment specifies; where it specifies none, names follow a reasonable convention of your choosing, applied consistently (including a file named Makefile where the assignment calls for one)"
 
   readings:
     - rlink: ../Activities/Circuits
@@ -272,5 +272,5 @@ Here is a plan for your program (guidance only -- the code is up to you):
 
 - **Files:** your C source file with all four tasks, a `Makefile`, and a readme that explains how to build and run the program and shows sample runs for the two worked examples.
 - **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, Markdown, or PDF.
-- **Naming:** Name the file `bitwiselogic-<lastname>.zip`. The page does not set a name, so use the `<assignment>-<lastname>` pattern (for example, `bitwiselogic-smith.zip`). The `Makefile` must be named `Makefile`.
+- **Naming:** Name the build file `Makefile`. Name your other files clearly and use the same convention throughout. The page does not specify other file names.
 - **Leave out:** the compiled executable, object files, editor or OS files, and old copies of your program, and no secrets, passwords, or personal data.

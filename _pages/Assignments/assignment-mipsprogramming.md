@@ -32,8 +32,8 @@ info:
         three: "On time, with comments and a short readme on how to run it."
       - description: "Files, organization, and naming"
         one: "Files are missing, disorganized, or unnamed."
-        two: "The files are present, but names or layout are unclear."
-        three: "The needed files are present, clearly named, and in a clean folder with no extras."
+        two: "The files are present, but names (against the assignment, or a consistent convention of your choosing) or layout are unclear."
+        three: "The needed files are present, named as the assignment specifies (or with a clear, consistent convention of your choosing), and in a clean folder with no extras."
   rubric:
     - weight: 6
       description: "Prompt for and read x and y"
@@ -139,10 +139,10 @@ info:
       proficient: "The program runs in order prompt, read, loop, print, exit, and the readme sections follow the order of the page"
     - weight: 3
       description: "Naming"
-      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
-      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
-      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
-      proficient: "The source file ends in .asm, labels (loop, done) and registers are named for their role, and the readme sections are labeled by question"
+      preemerging: "Names ignore what the assignment specifies and follow no consistent convention, so files cannot be told apart by name"
+      beginning: "Several names ignore what the assignment specifies, or the convention changes from file to file, or names are vague (x, temp, file1, final2)"
+      progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Files follow the names the assignment specifies; where it specifies none, names follow a reasonable convention of your choosing, applied consistently"
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
@@ -233,7 +233,7 @@ Your sketch should do the same for *your* program: same segments and addresses, 
 
 - **Files:** your `.asm` source file and a readme with a description of your solution, the memory layout sketch, your textbook answers, and your two address conversion answers.
 - **Where and format:** Upload one submission in Canvas, as a single zip file. You may instead upload the `.asm` file and the readme as two separate files in the same submission. The sketch can be a photo or an ASCII drawing placed in the readme.
-- **Naming:** Name the program `mipsprogramming-<lastname>.asm` and the readme `readme.md` (or `.txt` or `.pdf`). The page does not set a name, so use the `<assignment>-<lastname>` pattern.
+- **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
 - **Leave out:** simulator output files, IDE or OS files, and old copies of your program, and no secrets, passwords, or personal data.
 - The first draft is turned in the same way, with whatever you have working by its due date.
 

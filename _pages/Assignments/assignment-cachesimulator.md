@@ -133,10 +133,10 @@ info:
       proficient: "Cache levels share a common structure or class rather than duplicate code, and files are ordered trace parser, cache, main"
     - weight: 3
       description: "Naming"
-      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
-      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
-      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
-      proficient: "Functions and variables use cache terms (tag, index, offset, set, way, dirty, lru), and the Makefile is named Makefile"
+      preemerging: "Names ignore what the assignment specifies and follow no consistent convention, so files cannot be told apart by name"
+      beginning: "Several names ignore what the assignment specifies, or the convention changes from file to file, or names are vague (x, temp, file1, final2)"
+      progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Files follow the names the assignment specifies; where it specifies none, names follow a reasonable convention of your choosing, applied consistently (including a file named Makefile where the assignment calls for one)"
 
   readings:
     - rlink: ../Activities/Cache
@@ -195,7 +195,7 @@ Write small unit tests for the pieces you can check by hand: a function that spl
 
 - **Files:** your simulator source file(s) (a trace parser, the cache, and a main program), a `Makefile` that builds and runs it (a `make test` target is encouraged), your unit tests, a sample trace file, and a readme describing your design, how to build and run it with `make`, an example run with its cache configuration, and your answers to the textbook questions (5.1, 5.2, 5.5, 5.6.2 through 5.6.3, 5.10.1, 5.10.2, 5.10.4, and 5.11).
 - **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, Markdown, or PDF.
-- **Naming:** Name the file `cachesimulator-<lastname>.zip`. The page does not set a name, so use the `<assignment>-<lastname>` pattern (for example, `cachesimulator-smith.zip`). The `Makefile` must be named `Makefile`.
+- **Naming:** Name the build file `Makefile`. Name your other files clearly and use the same convention throughout. The page does not specify other file names.
 - **Leave out:** compiled programs, object files, the build directory, IDE or OS files such as `.DS_Store` or `.vscode`, virtual environments, and old copies of your work, and no secrets, passwords, or personal data.
 
 ### Written Questions: Points and Hints

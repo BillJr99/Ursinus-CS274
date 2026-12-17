@@ -89,7 +89,7 @@ You will be given a copy of the single cycle datapath diagram and one or two MIP
 
 - **What you hand in:** your completed paper sheet(s) from the assessment: the datapath diagram with each instruction's path highlighted, the control signal table, and the branch target arithmetic with every step shown.
 - **Where and format:** hand in the paper before you leave class. There is nothing to upload to Canvas and no files to name.
-- **Naming:** write your name at the top of every sheet.
+- **Naming:** Write your name at the top of every sheet.
 - **Leave out:** loose scratch paper and notes. Show your work on the sheet itself so it can earn partial credit.
 
 ## Grading

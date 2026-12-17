@@ -31,8 +31,8 @@ info:
         three: "On time, with a short readme or notes naming the team, roles, and what exists so far."
       - description: "Files, organization, and naming"
         one: "Files are missing, disorganized, or unnamed."
-        two: "The files are present, but names or layout are unclear."
-        three: "The needed files are present, clearly named, and in a clean folder with no extras."
+        two: "The files are present, but names (against the assignment, or a consistent convention of your choosing) or layout are unclear."
+        three: "The needed files are present, named as the assignment specifies (or with a clear, consistent convention of your choosing), and in a clean folder with no extras."
   rubric:
     - weight: 6
       description: "Approved proposal and group document"
@@ -132,10 +132,10 @@ info:
       proficient: "The repository or archive has clear folders (design, docs, slides), the tutorial runs in build order, and the slides follow the same story"
     - weight: 3
       description: "Naming"
-      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
-      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
-      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
-      proficient: "Files, entities, signals, and modules are named for their roles, and the repository, documents, and slides carry the project name and team"
+      preemerging: "Names ignore what the assignment specifies and follow no consistent convention, so files cannot be told apart by name"
+      beginning: "Several names ignore what the assignment specifies, or the convention changes from file to file, or names are vague (x, temp, file1, final2)"
+      progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Files follow the names the assignment specifies; where it specifies none, names follow a reasonable convention of your choosing, applied consistently"
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
@@ -180,6 +180,6 @@ Should a member of the team fail to participate to the standards set in the prop
 
 - **Files:** your proposal document (the group names, a summary of the project, and each member's responsibilities), your design files (schematic, VHDL, or microcontroller code), your tutorial writeup with its diagram, a readme that names the team and the roles, and your presentation slides. Each student must also have a speaking role in the live presentation.
 - **Where and format:** Make one team submission in Canvas with a link to your repository (or a zip archive). One team member submits, and the submission lists every team member. Per the Group Formation section, each student also e-mails the proposal document to the instructor for approval. Use clear folders such as `design`, `docs`, and `slides`.
-- **Naming:** Name the repository or archive, the documents, and the slides with your project name and team (for example, `<projectname>-<lastname1>-<lastname2>`). The page does not set a name, so use this pattern.
+- **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names; put the project name and team on the repository, documents, and slides.
 - **Leave out:** compiled output, simulator work libraries, IDE or OS files, large videos or data you do not need, old copies of the design, and credentials. If you submit a repository, add a `.gitignore` so these files are never committed, and no secrets, passwords, or personal data.
 - The first draft is turned in the same way, with whatever you have working by its due date.

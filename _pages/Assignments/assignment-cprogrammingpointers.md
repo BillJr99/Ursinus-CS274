@@ -135,10 +135,10 @@ info:
       proficient: "Each of the six parts is its own function or file, in order, with allocation and free kept close together"
     - weight: 3
       description: "Naming"
-      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
-      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
-      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
-      proficient: "Functions (sort, add, remove, get), variables, and types follow the style guide and the page, and the Makefile is named Makefile"
+      preemerging: "Names ignore what the assignment specifies and follow no consistent convention, so files cannot be told apart by name"
+      beginning: "Several names ignore what the assignment specifies, or the convention changes from file to file, or names are vague (x, temp, file1, final2)"
+      progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Files follow the names the assignment specifies; where it specifies none, names follow a reasonable convention of your choosing, applied consistently (including a file named Makefile where the assignment calls for one)"
 
   readings:
     - rlink: https://www.cs.colby.edu/maxwell/courses/tutorials/maketutor/
@@ -278,5 +278,5 @@ Write a small unit test for each function as you go -- a `sort()` test with an a
 
 - **Files:** the C source file(s) for all six parts, a `Makefile`, your tests, and a readme with your solution description, how to build and run it, your timing results, and your explanation of the signed versus unsigned bug.
 - **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, Markdown, or PDF.
-- **Naming:** Name the file `cpointers-<lastname>.zip`. The page does not set a name, so use the `<assignment>-<lastname>` pattern (for example, `cpointers-smith.zip`). The `Makefile` must be named `Makefile`.
+- **Naming:** Name the build file `Makefile`. Name your other files clearly and use the same convention throughout. The page does not specify other file names.
 - **Leave out:** compiled binaries, object files, sanitizer or valgrind logs, IDE or OS files, and old copies of your work, and no secrets, passwords, or personal data.

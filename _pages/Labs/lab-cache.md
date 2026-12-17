@@ -88,10 +88,10 @@ info:
       proficient: "Each cache has its sketch followed by its address table, in the order given in the lab"
     - weight: 3
       description: "Naming"
-      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
-      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
-      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
-      proficient: "Files and sections are named for the cache they show (for example, direct-mapped, 4-way, 8-way)"
+      preemerging: "Names ignore what the assignment specifies and follow no consistent convention, so files cannot be told apart by name"
+      beginning: "Several names ignore what the assignment specifies, or the convention changes from file to file, or names are vague (x, temp, file1, final2)"
+      progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Files follow the names the assignment specifies; where it specifies none, names follow a reasonable convention of your choosing, applied consistently"
 
 tags:
   - cache
@@ -118,5 +118,5 @@ For each of these caches, map the following addresses.  Indicate whether it is a
 
 - **Files:** your three cache sketches (direct-mapped, 4-way, and 8-way), each labeled with block size, number of sets, and the tag, index, and offset fields, and the address mapping table for each cache showing your arithmetic.
 - **Where and format:** Upload one submission in Canvas, as an image, PDF, or document that opens without extra software.
-- **Naming:** Name the file `cache-<lastname>` and label each section for its cache. The page does not set a name, so use the `<assignment>-<lastname>` pattern.
+- **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
 - **Leave out:** scratch work, duplicate sketches, unrelated files, and old copies, and no secrets, passwords, or personal data.

@@ -98,10 +98,10 @@ info:
       proficient: "The program runs in the order prompt, read, compute, print, exit with the .data section before .text, and the readme puts the sketch before the two answers"
     - weight: 3
       description: "Naming"
-      preemerging: "Names do not follow the assignment or the style guide, and files cannot be told apart by name"
-      beginning: "Many names are vague (x, temp, file1, final2) or ignore a convention the assignment or style guide sets"
-      progressing: "Names are mostly meaningful and follow the required conventions, with a few exceptions (for example, one file or a few variables with throwaway names)"
-      proficient: "The source file has a clear name ending in .asm, labels such as main and prompt strings are named for their role, and registers holding wps and spw are used consistently"
+      preemerging: "Names ignore what the assignment specifies and follow no consistent convention, so files cannot be told apart by name"
+      beginning: "Several names ignore what the assignment specifies, or the convention changes from file to file, or names are vague (x, temp, file1, final2)"
+      progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
+      proficient: "Files follow the names the assignment specifies; where it specifies none, names follow a reasonable convention of your choosing, applied consistently"
 
   readings:
     - rlink: ../Activities/MIPSInstructions
@@ -267,5 +267,5 @@ This sketch and your answers are assessed as part of the **Writeup and Submissio
 
 - **Files:** your `.asm` source file and a readme that holds your memory layout sketch and your answers to the two address questions.
 - **Where and format:** Upload one submission in Canvas: the `.asm` file and the readme (text, PDF, or Markdown). A photo or ASCII drawing of the sketch is fine.
-- **Naming:** Name the program `mipsintro-<lastname>.asm`. The page does not set a name, so use the `<assignment>-<lastname>` pattern.
+- **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
 - **Leave out:** simulator output files, IDE or OS files, and old copies of your program, and no secrets, passwords, or personal data.

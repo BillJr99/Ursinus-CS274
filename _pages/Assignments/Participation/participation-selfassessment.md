@@ -124,7 +124,7 @@ The grade you assign should be based on your ability to speak to the considerati
 
 - **Files:** one self-assessment of about a page (more if you need it) that works through the considerations listed above, refers back to your pre-assessment, and ends with the grade you give yourself out of 10 points.
 - **Where and format:** Submit it as one entry in Canvas, as typed text or a short PDF.
-- **Naming:** Give it a clear title, such as `Self-Assessment`, and put your name on it (for example, `selfassessment-<lastname>.pdf` if you upload a file).
+- **Naming:** Give it a clear title, such as `Self-Assessment`, and put your name on it.
 - **Leave out:** everything except the self-assessment, and no secrets, passwords, or personal data.
 
 [^1]: This evaluation is adapted heavily from materials provided courtesy of Dr. Abby Kluchin
