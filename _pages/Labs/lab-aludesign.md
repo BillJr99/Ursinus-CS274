@@ -255,3 +255,10 @@ You may need to zoom in and out of the gtk window to see the whole waveform.
 <img src="https://www.tutorialspoint.com/digital_circuits/images/4_1_multiplexer_circuit_diagram.jpg" alt="Circuit design for the 4-1 multiplexor">
 6. Create a structural ALU component that wires together a 2-bit and gate, a 2-bit or gate, and a full adder, and then multiplexes them together according to a select input, as shown in this design:
 <img src="https://max.cs.kzoo.edu/cs230/Resources/ALU/SimpleALU.png" alt="1 bit ALU">
+
+## What to Turn In
+
+- **Files:** a `.vhd` file and a testbench file for each component and for the ALU, and a readme that shows how to compile, run, and view the waveform and answers the lab's questions.
+- **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, PDF, or Markdown.
+- **Naming:** Name the file `aludesign-<lastname>.zip`. The page does not set a name, so use the `<assignment>-<lastname>` pattern (for example, `aludesign-smith.zip`). Name each `.vhd` file for its entity (for example, `and2.vhd`), and end each testbench file name with `_tb` (for example, `and2_tb.vhd`).
+- **Leave out:** ghdl work libraries (`work-obj93.cf`), compiled executables, `.vcd` waveform dumps, editor or OS files, and old copies of your VHDL, and no secrets, passwords, or personal data.

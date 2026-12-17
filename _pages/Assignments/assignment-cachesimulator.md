@@ -191,6 +191,13 @@ Allow the user to configure your cache using user inputs for the overall size, s
 
 Write small unit tests for the pieces you can check by hand: a function that splits an address into tag, index, and offset for a given configuration is easy to assert against worked examples from the Cache Activity, as is your LRU update logic on a short access sequence.  Automate your build and test runs with a Makefile (see the readings above) -- a `make test` target that runs your simulator against a small trace with a known hit/miss sequence will save you a great deal of debugging time.
 
+## What to Turn In
+
+- **Files:** your simulator source file(s) (a trace parser, the cache, and a main program), a `Makefile` that builds and runs it (a `make test` target is encouraged), your unit tests, a sample trace file, and a readme describing your design, how to build and run it with `make`, an example run with its cache configuration, and your answers to the textbook questions (5.1, 5.2, 5.5, 5.6.2 through 5.6.3, 5.10.1, 5.10.2, 5.10.4, and 5.11).
+- **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, Markdown, or PDF.
+- **Naming:** Name the file `cachesimulator-<lastname>.zip`. The page does not set a name, so use the `<assignment>-<lastname>` pattern (for example, `cachesimulator-smith.zip`). The `Makefile` must be named `Makefile`.
+- **Leave out:** compiled programs, object files, the build directory, IDE or OS files such as `.DS_Store` or `.vscode`, virtual environments, and old copies of your work, and no secrets, passwords, or personal data.
+
 ### Written Questions: Points and Hints
 
 The Writeup, Textbook Questions, and Submission criterion is worth 20 points, allocated as follows:

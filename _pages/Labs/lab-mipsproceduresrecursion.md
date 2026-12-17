@@ -136,3 +136,10 @@ int gcd(int a, int b) {
 ```
 
 Don't forget to save and restore registers, including the return address register, from your procedure calls!
+
+## What to Turn In
+
+- **Files:** the `.asm` source file(s) for Part 1 and Part 2 (separate files or clearly marked sections) and a readme that explains both parts and how you tested them.
+- **Where and format:** Upload one submission in Canvas, as a single zip file. You may instead upload the files separately in the same submission.
+- **Naming:** Name the files `procedures-<lastname>.asm` and `recursion-<lastname>.asm`. The page does not set names, so use the `<assignment>-<lastname>` pattern.
+- **Leave out:** simulator output files, IDE or OS files, and old copies of your program, and no secrets, passwords, or personal data.

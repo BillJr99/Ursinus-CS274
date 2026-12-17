@@ -305,3 +305,10 @@ assert tzero = '1'      report "SUB 5-5 should set the zero flag";
 ```
 
 (Adjust the `ALUOp` codes and signal names to match your own design — for instance, if your mux passes the adder on `"10"` as shown here, or on a different code, use yours.  As always, allow the full `wait for 30 ns` so the carry has time to ripple through all four slices' gate delays before you assert.)
+
+## What to Turn In
+
+- **Files:** your labeled circuit diagram, the `.vhd` files for the 1-bit ALU and the 4-bit ALU, a testbench, and a readme that explains your design and answers the lab's questions. If you do the extra credit zero flag, include it in the 4-bit ALU and say so in the readme; it is optional.
+- **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, PDF, or Markdown.
+- **Naming:** Name the file `alu4bit-<lastname>.zip`. The page does not set a name, so use the `<assignment>-<lastname>` pattern (for example, `alu4bit-smith.zip`). Name each `.vhd` file for its entity (for example, `and2.vhd`), and end each testbench file name with `_tb` (for example, `and2_tb.vhd`).
+- **Leave out:** ghdl work libraries (`work-obj93.cf`), compiled executables, `.vcd` waveform dumps, editor or OS files, and old copies of your VHDL, and no secrets, passwords, or personal data.

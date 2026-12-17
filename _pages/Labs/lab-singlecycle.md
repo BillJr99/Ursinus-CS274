@@ -157,3 +157,10 @@ In a programming language of your choice, begin the simulator you will complete 
 Verify that your simulator's register values match your Part 1 paper trace exactly.  **Include the paper traces from Part 1 (photos or ASCII sketches are fine) and this comparison in your readme writeup.**
 
 If you finish early, add `sub` - you should find that only the ALU operation changes, and none of the control wiring; **why is that the case?**
+
+## What to Turn In
+
+- **Files:** your simulator source, your Part 1 paper traces (photos or ASCII sketches), and a readme with the comparison of your traces to the simulator and your textbook answers.
+- **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, Markdown, or PDF.
+- **Naming:** Name each trace for its instruction (for example, `trace-add`, `trace-lw`) and the archive `singlecycle-lab-<lastname>.zip`. The page does not set names, so use the `<assignment>-<lastname>` pattern.
+- **Leave out:** compiled output, IDE or OS files, duplicate photos, and old copies, and no secrets, passwords, or personal data.

@@ -88,6 +88,13 @@ You will be given a short MIPS code sequence (3-5 instructions).  In roughly 15 
 * Remember the two classic cases: an ALU result needed by the next instruction can be forwarded with no stall, but a `lw` result needed by the very next instruction always costs one bubble (the load-use hazard).
 * Be able to explain, in one sentence each, what forwarding hardware does and why a branch creates a control hazard.
 
+## What to Turn In
+
+- **What you hand in:** your completed paper sheet(s) from the assessment: the pipeline diagram table, the circled data dependences with a note on which are hazards, how each hazard is resolved (forwarding, stall, or reordering), and the cycle counts with and without forwarding.
+- **Where and format:** hand in the paper before you leave class. There is nothing to upload to Canvas and no files to name.
+- **Naming:** write your name at the top of every sheet.
+- **Leave out:** loose scratch paper and notes. Show your work on the sheet itself so it can earn partial credit.
+
 ## Grading
 
 Full credit requires a correct pipeline table, all dependences identified, correct stall/forwarding decisions with one-line justifications, and correct cycle counts.  Partial credit is given for tables and hazard analyses that demonstrate understanding of the pipeline's operation even if a cycle is misplaced.

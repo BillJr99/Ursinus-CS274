@@ -200,6 +200,7 @@ schedule:
       - dtitle: "Programming Assignment: Warmup Handed Out"
         dlink: "./Assignments/Warmup"
         points: 10
+        rubricpath: "_pages/Assignments/asmt-warmup.md"
   - week: "0"
     date: "2"
     title: "From Circuits to Systems: the 555 Timer"
@@ -208,6 +209,7 @@ schedule:
       - dtitle: "Participation: Pre-Assessment Handed Out"
         dlink: "./Assignments/Participation/PreAssessment"
         points: 10
+        rubricpath: "_pages/Assignments/Participation/participation-preassessment.md"
         submission_types: "written"
     readings:
       - rtitle: "COD Chapter 1"
@@ -231,6 +233,7 @@ schedule:
       - dtitle: "Programming Assignment: Warmup Due"
         dlink: "./Assignments/Warmup"
         points: 10
+        rubricpath: "_pages/Assignments/asmt-warmup.md"
   - week: "1"
     date: "1"
     title: "Lab: Number Systems"
@@ -247,6 +250,7 @@ schedule:
       - dtitle: "Participation: Pre-Assessment Due"
         dlink: "./Assignments/Participation/PreAssessment"
         points: 10
+        rubricpath: "_pages/Assignments/Participation/participation-preassessment.md"
         submission_types: "written"
     readings:
       - rtitle: "COD Chapter 2.1-2.3"
@@ -375,6 +379,7 @@ schedule:
       - dtitle: "Participation: Self-Assessment Handed Out"
         dlink: "./Assignments/Participation/SelfAssessment"
         points: 10
+        rubricpath: "_pages/Assignments/Participation/participation-selfassessment.md"
         submission_types: "written"
       - dtitle: "Programming Assignment: MIPS Programming First Draft Due"
         dlink: "./Assignments/MIPSProgramming"
@@ -466,6 +471,7 @@ schedule:
       - dtitle: "Participation: Self-Assessment Due"
         dlink: "./Assignments/Participation/SelfAssessment"
         points: 10
+        rubricpath: "_pages/Assignments/Participation/participation-selfassessment.md"
         submission_types: "written"
     readings:
       - rtitle: "COD Chapter 3.5"
@@ -587,6 +593,7 @@ schedule:
       - dtitle: "In-Class Assessment: The Single Cycle Datapath"
         dlink: "./Assignments/Participation/SingleCycleAssessment"
         points: 10
+        rubricpath: "_pages/Assignments/Participation/participation-singlecycleassessment.md"
         submission_types: "written"
   - week: "13"
     date: "2"
@@ -670,6 +677,7 @@ schedule:
       - dtitle: "In-Class Assessment: Pipelining"
         dlink: "./Assignments/Participation/PipelineAssessment"
         points: 10
+        rubricpath: "_pages/Assignments/Participation/participation-pipelineassessment.md"
         submission_types: "written"
       - dtitle: "Final Project: Project and Presentation Due"
         dlink: "Projects/Final"

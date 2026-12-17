@@ -107,3 +107,10 @@ In this lab, you will write two programs (or two functions): one to multiply two
 You will write this program in MIPS assembly, storing the multiplicand and multiplier values in 32-bit registers, and storing the result in a pair of 32-bit registers for the result of the multiplication or division.  For the quotient, one register will represent the quotient and the other will represent the remainder.  For simplicity, you may assume that the values are 16-bit in size, and use a 32-bit register to store the product (or quotient).  For division, you can store the quotient in the upper half of the register and the remainder in the lower half, or use two different registers, if you choose.
 
 Note that you may not use the `mul` or `div` instructions on this lab; rather, you will use the arithmetic instructions `sll`, `add` and others as you may need.
+
+## What to Turn In
+
+- **Files:** your MIPS source for the multiplier and the divider (two `.asm` files, or two clearly labeled functions in one file) and a readme that answers the lab questions and lists the inputs you tested.
+- **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, Markdown, or PDF.
+- **Naming:** Name the files `multiplier-<lastname>.asm` and `divider-<lastname>.asm`. The page does not set names, so use the `<assignment>-<lastname>` pattern.
+- **Leave out:** simulator output files, IDE or OS files, and old copies of your program, and no secrets, passwords, or personal data.

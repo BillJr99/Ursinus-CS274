@@ -113,3 +113,10 @@ Sketch the following cache designs:
 For each of these caches, map the following addresses.  Indicate whether it is a hit or a miss, which (if any) block is replaced, and what words are moved into that block.
 
 317, 67, 25, 8, 64, 256, 512, 78
+
+## What to Turn In
+
+- **Files:** your three cache sketches (direct-mapped, 4-way, and 8-way), each labeled with block size, number of sets, and the tag, index, and offset fields, and the address mapping table for each cache showing your arithmetic.
+- **Where and format:** Upload one submission in Canvas, as an image, PDF, or document that opens without extra software.
+- **Naming:** Name the file `cache-<lastname>` and label each section for its cache. The page does not set a name, so use the `<assignment>-<lastname>` pattern.
+- **Leave out:** scratch work, duplicate sketches, unrelated files, and old copies, and no secrets, passwords, or personal data.

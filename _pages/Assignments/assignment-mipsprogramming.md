@@ -229,6 +229,14 @@ Low addresses
 
 Your sketch should do the same for *your* program: same segments and addresses, but with your own labels marked where they actually live (you can confirm the addresses in the simulator's data and text segment windows).  This sketch is assessed as part of the Writeup, Textbook Questions, and Submission rubric criterion.
 
+## What to Turn In
+
+- **Files:** your `.asm` source file and a readme with a description of your solution, the memory layout sketch, your textbook answers, and your two address conversion answers.
+- **Where and format:** Upload one submission in Canvas, as a single zip file. You may instead upload the `.asm` file and the readme as two separate files in the same submission. The sketch can be a photo or an ASCII drawing placed in the readme.
+- **Naming:** Name the program `mipsprogramming-<lastname>.asm` and the readme `readme.md` (or `.txt` or `.pdf`). The page does not set a name, so use the `<assignment>-<lastname>` pattern.
+- **Leave out:** simulator output files, IDE or OS files, and old copies of your program, and no secrets, passwords, or personal data.
+- The first draft is turned in the same way, with whatever you have working by its due date.
+
 ### Written Questions: Points and Hints
 
 The Writeup, Textbook Questions, and Submission criterion is worth 20 points, allocated as follows:

@@ -100,3 +100,10 @@ tags:
 In this lab, you will use conditionals to lookup a value based on a numeric input.  
 
 Prompt the user for a number from 1 to 12, and print the corresponding month.  For example, print "January" to the screen if the user enters the number 1, and print "December" to the screen if they enter the number 12.
+
+## What to Turn In
+
+- **Files:** your `.asm` source file and a readme that lists the inputs you tested, including 1, 12, 0, and 13.
+- **Where and format:** Upload one submission in Canvas, as a single zip file. You may instead upload the two files separately in the same submission.
+- **Naming:** Name the program `mipsconditionals-<lastname>.asm`. The page does not set a name, so use the `<assignment>-<lastname>` pattern.
+- **Leave out:** simulator output files, IDE or OS files, and old copies of your program, and no secrets, passwords, or personal data.

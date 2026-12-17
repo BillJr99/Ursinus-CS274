@@ -85,6 +85,13 @@ You will be given a copy of the single cycle datapath diagram and one or two MIP
 * For each control signal, be able to say in one sentence what question it answers (for example, `ALUSrc` answers: "does the ALU's second input come from a register, or from the sign-extended immediate?").
 * Practice the branch offset arithmetic: offset = (target − (PC + 4)) / 4, and target = PC + 4 + (offset × 4).
 
+## What to Turn In
+
+- **What you hand in:** your completed paper sheet(s) from the assessment: the datapath diagram with each instruction's path highlighted, the control signal table, and the branch target arithmetic with every step shown.
+- **Where and format:** hand in the paper before you leave class. There is nothing to upload to Canvas and no files to name.
+- **Naming:** write your name at the top of every sheet.
+- **Leave out:** loose scratch paper and notes. Show your work on the sheet itself so it can earn partial credit.
+
 ## Grading
 
 Full credit requires a legible trace, a complete control signal table with a brief justification for each value, and branch arithmetic with the steps shown.  Partial credit is given for partially correct tables and traces that demonstrate understanding of the datapath's structure.

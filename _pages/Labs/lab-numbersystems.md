@@ -176,3 +176,10 @@ Hexadecimal Value: <input id="hexadecimal" name="hexadecimal" /><br>
 <textarea rows="5" cols="50" id="responses"></textarea>
 </div>
 </div>
+
+## What to Turn In
+
+- **Files:** the console log for all 15 conversions (5 decimal, 5 binary, and 5 hexadecimal), grouped by set, and your written answer describing your approach to converting between each pair of number systems.
+- **Where and format:** Paste the console log into a page of your class notebook, as the lab asks, and submit the Canvas entry for this lab with your written answer.
+- **Naming:** Title the notebook page `Number Systems Lab` and put your name or pseudonym on it and on anything you attach.
+- **Leave out:** unrelated screenshots, duplicate logs, and notes from other classes, and no secrets, passwords, or personal data.

@@ -183,6 +183,14 @@ Repeat this process for an IEEE 754 double precision floating point value.  Inst
 
 You may use C, C++, Java, or Python for your solution, but be sure to include a Makefile that compiles and runs the program(s).
 
+## What to Turn In
+
+- **Files:** the source file(s) for single and double precision, a `Makefile`, and a readme with your approach, how to build and run it with `make`, your textbook answers, and your answer to the 0.1 question.
+- **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, Markdown, or PDF.
+- **Naming:** Name the file `floatingpoint-<lastname>.zip`. The page does not set a name, so use the `<assignment>-<lastname>` pattern (for example, `floatingpoint-smith.zip`). The `Makefile` must be named `Makefile`.
+- **Leave out:** compiled programs, object files, the build directory, IDE or OS files such as `.DS_Store` or `.vscode`, virtual environments, and old copies of your work, and no secrets, passwords, or personal data.
+- The first draft is turned in the same way, with whatever you have working by its due date.
+
 ### Written Questions: Points and Hints
 
 The Writeup, Textbook Questions, and Submission criterion is worth 10 points, allocated as follows:

@@ -508,3 +508,10 @@ begin
 end;
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS274/viz/#cs274-lab-adderdesign-4) <!-- code-viz link -->
+
+## What to Turn In
+
+- **Files:** a `.vhd` file and a testbench file for each gate, the half adder, and the full adder, and a readme that shows your `ghdl` commands and a waveform and answers the bolded questions in the lab.
+- **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, PDF, or Markdown.
+- **Naming:** Name the file `adderdesign-<lastname>.zip`. The page does not set a name, so use the `<assignment>-<lastname>` pattern (for example, `adderdesign-smith.zip`). Name each `.vhd` file for its entity (for example, `and2.vhd`), and end each testbench file name with `_tb` (for example, `and2_tb.vhd`).
+- **Leave out:** ghdl work libraries (`work-obj93.cf`), compiled executables, `.vcd` waveform dumps, editor or OS files, and old copies of your VHDL, and no secrets, passwords, or personal data.

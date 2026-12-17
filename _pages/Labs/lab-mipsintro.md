@@ -262,3 +262,10 @@ Answer these questions in your readme along with your sketch:
 **At what address does your second string begin?  Explain how the length of the first string (don't forget the `\0` terminator!) determines this address.**
 
 This sketch and your answers are assessed as part of the **Writeup and Submission** portion of the rubric.
+
+## What to Turn In
+
+- **Files:** your `.asm` source file and a readme that holds your memory layout sketch and your answers to the two address questions.
+- **Where and format:** Upload one submission in Canvas: the `.asm` file and the readme (text, PDF, or Markdown). A photo or ASCII drawing of the sketch is fine.
+- **Naming:** Name the program `mipsintro-<lastname>.asm`. The page does not set a name, so use the `<assignment>-<lastname>` pattern.
+- **Leave out:** simulator output files, IDE or OS files, and old copies of your program, and no secrets, passwords, or personal data.

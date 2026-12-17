@@ -304,6 +304,13 @@ Answer these questions in your writeup:
 > - **LED polarity:** The short leg (cathode) of the LED must face ground.  A backwards LED simply will not light, which is easy to mistake for a logic error.
 > - **Resistor values:** Always use the 330 Ohm resistor in series with any LED, and the 10 kOhm resistor into each transistor base.  Too small a base resistor can damage the transistor or the Arduino pin; skipping the LED resistor can burn out the LED.
 
+## What to Turn In
+
+- **Files:** your circuit schematic, a labeled photo of each working circuit (the NOT gate, the NAND gate, and the logic probe), your truth table, the Arduino sketch (for example, `nand-test.ino`) with its serial output, and your written answers.
+- **Where and format:** Upload one submission in Canvas: images plus a readme or report as a PDF or Markdown file, or a single zip of those files.
+- **Naming:** Name each file for its content (for example, `not-gate-photo.jpg`, `nand-truth-table.pdf`), and name the report `breadboard-<lastname>`. The page does not set a name, so use the `<assignment>-<lastname>` pattern.
+- **Leave out:** unlabeled or blurry photos, duplicate photos, unrelated files, and old copies, and no secrets, passwords, or personal data.
+
 ---
 
 ## Appendix: Converting Logic Expressions to NAND Gates Using DeMorgan's Laws

@@ -267,3 +267,10 @@ Here is a plan for your program (guidance only -- the code is up to you):
 > - **Signed shifts and the high bit:** In C, right-shifting a *signed* `int` whose top bit is 1 (like `0xFFFFFFFF`, or any address starting with an octet of 128 or more) may shift in copies of the sign bit rather than zeros.  Declare your address and mask variables as `unsigned int` to get the behavior you expect.
 > - **Operator precedence:** In C, `==` binds *tighter* than `&`, so `x & mask == 0` actually means `x & (mask == 0)`!  Always parenthesize: `(x & mask) == 0`.
 > - **Printing octets:** After shifting an octet down (for example, `value >> 16`), the bits of the *higher* octets are still there to its left.  Always mask with `0xFF` after the shift -- `(value >> 16) & 0xFF` -- or your "octet" can print as a number larger than 255.
+
+## What to Turn In
+
+- **Files:** your C source file with all four tasks, a `Makefile`, and a readme that explains how to build and run the program and shows sample runs for the two worked examples.
+- **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, Markdown, or PDF.
+- **Naming:** Name the file `bitwiselogic-<lastname>.zip`. The page does not set a name, so use the `<assignment>-<lastname>` pattern (for example, `bitwiselogic-smith.zip`). The `Makefile` must be named `Makefile`.
+- **Leave out:** the compiled executable, object files, editor or OS files, and old copies of your program, and no secrets, passwords, or personal data.

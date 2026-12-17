@@ -175,3 +175,11 @@ To form a group, students should draft a text document including the names of al
 Students who do not submit the proposal document described above (even if they are named in another group's proposal) within 3 days of the project hand-out date will be assigned to a group and notified via e-mail.
 
 Should a member of the team fail to participate to the standards set in the proposal document described above, one or more members of the group shall notify that student via e-mail of specific tasks from the proposal document that have been agreed to, along with a deadline to communicate with the group (copy me on the e-mail message).  If the student does not respond within 2 days of that message, the group should notify me via e-mail, and I will investigate and, if appropriate, I may re-organize the team by moving one or more members to other groups (whom I will notify via e-mail), or by removing the student from the group (whom I will notify via e-mail).  
+
+## What to Turn In
+
+- **Files:** your proposal document (the group names, a summary of the project, and each member's responsibilities), your design files (schematic, VHDL, or microcontroller code), your tutorial writeup with its diagram, a readme that names the team and the roles, and your presentation slides. Each student must also have a speaking role in the live presentation.
+- **Where and format:** Make one team submission in Canvas with a link to your repository (or a zip archive). One team member submits, and the submission lists every team member. Per the Group Formation section, each student also e-mails the proposal document to the instructor for approval. Use clear folders such as `design`, `docs`, and `slides`.
+- **Naming:** Name the repository or archive, the documents, and the slides with your project name and team (for example, `<projectname>-<lastname1>-<lastname2>`). The page does not set a name, so use this pattern.
+- **Leave out:** compiled output, simulator work libraries, IDE or OS files, large videos or data you do not need, old copies of the design, and credentials. If you submit a repository, add a `.gitignore` so these files are never committed, and no secrets, passwords, or personal data.
+- The first draft is turned in the same way, with whatever you have working by its due date.

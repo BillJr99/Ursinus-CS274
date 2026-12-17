@@ -273,3 +273,10 @@ Write a program with 6 functions, or 6 different programs, to accomplish each of
 ### Testing Your Work
 
 Write a small unit test for each function as you go -- a `sort()` test with an already-sorted array, a reverse-sorted array, and a one-element array will catch most pointer arithmetic bugs, and `assert` from `assert.h` is all you need (see the readings above).  Automate the build with your Makefile, and consider adding a `make test` target that compiles and runs your tests so that one command verifies everything before you submit.  Part 6's test is a *negative* one: your fixed `copy_from_kernel` should refuse (or safely clamp) a negative length instead of copying `SIZE_MAX` bytes.
+
+## What to Turn In
+
+- **Files:** the C source file(s) for all six parts, a `Makefile`, your tests, and a readme with your solution description, how to build and run it, your timing results, and your explanation of the signed versus unsigned bug.
+- **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, Markdown, or PDF.
+- **Naming:** Name the file `cpointers-<lastname>.zip`. The page does not set a name, so use the `<assignment>-<lastname>` pattern (for example, `cpointers-smith.zip`). The `Makefile` must be named `Makefile`.
+- **Leave out:** compiled binaries, object files, sanitizer or valgrind logs, IDE or OS files, and old copies of your work, and no secrets, passwords, or personal data.

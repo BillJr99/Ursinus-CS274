@@ -179,3 +179,11 @@ In this assignment, you will write a program (or a series of programs) that:
 The input value should be a string that represents the numeric value; this will facilitate your looping over each digit.  If desired, you may convert it to an integer data type.  However, you may not use a library to convert between the bases themselves: you should do that yourself!
 
 You may use any of several programming languages: C, C++, Java, Python, or another language if pre-approved by the instructor.  You must, however, include a Makefile that compiles and runs the program.  In addition, you must provide appropriate unit tests for each of your functions.
+
+## What to Turn In
+
+- **Files:** your source file(s) in C, C++, Java, Python, or another language the instructor has approved, a unit test file for your conversion functions, a `Makefile` that compiles and runs the program, and a readme with your approach for each pair of bases, how to build, run, and test with `make`, and your answers to the page's questions.
+- **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, Markdown, or PDF.
+- **Naming:** Name the file `numbersystems-<lastname>.zip`. The page does not set a name, so use the `<assignment>-<lastname>` pattern (for example, `numbersystems-smith.zip`). The `Makefile` must be named `Makefile`.
+- **Leave out:** compiled programs, object files, the build directory, IDE or OS files such as `.DS_Store` or `.vscode`, virtual environments, and old copies of your work, and no secrets, passwords, or personal data.
+- The first draft is turned in the same way, with whatever you have working by its due date.

@@ -306,3 +306,10 @@ ta <= '1'; tb <= '1'; tcarryin <= '0'; tbInvert <= '0'; tselect <= "00";
 wait for 30 ns;
 assert toverflow = '1' report "overflow flag not set for 1+1";
 ```
+
+## What to Turn In
+
+- **Files:** a `.vhd` file and a testbench file for each gate, the 4-to-1 mux, the 2-to-1 mux, and the 1-bit ALU, and a readme that explains how to compile and run the testbench and answers the bolded questions.
+- **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, PDF, or Markdown.
+- **Naming:** Name the file `alu1bit-<lastname>.zip`. The page does not set a name, so use the `<assignment>-<lastname>` pattern (for example, `alu1bit-smith.zip`). Name each `.vhd` file for its entity (for example, `and2.vhd`), and end each testbench file name with `_tb` (for example, `and2_tb.vhd`).
+- **Leave out:** ghdl work libraries (`work-obj93.cf`), compiled executables, `.vcd` waveform dumps, editor or OS files, and old copies of your VHDL, and no secrets, passwords, or personal data.

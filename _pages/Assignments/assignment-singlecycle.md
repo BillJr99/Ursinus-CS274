@@ -206,6 +206,14 @@ You should support the `add`, `sub`, `beq`, `lw`, and `sw` instructions.  You ma
 
 Unit test the datapath components in isolation before wiring them together: your ALU, your control unit (given an opcode, assert the expected signal values from the control truth table), and your register file are each a few asserts away from confidence (see the unit testing readings above).  Automate the build and a sample simulation run with a Makefile -- a `make test` target that runs a short assembly file and checks the final register values will catch regressions as you add instructions.
 
+## What to Turn In
+
+- **Files:** your simulator source, your unit tests, a `Makefile`, a sample input program, and a readme with the structure of your design, how to build, run, and test with `make`, an example run showing register and memory state, and your textbook answers.
+- **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, Markdown, or PDF.
+- **Naming:** Name the file `singlecycle-<lastname>.zip`. The page does not set a name, so use the `<assignment>-<lastname>` pattern (for example, `singlecycle-smith.zip`). The `Makefile` must be named `Makefile`.
+- **Leave out:** compiled programs, object files, the build directory, IDE or OS files such as `.DS_Store` or `.vscode`, virtual environments, and old copies of your work, and no secrets, passwords, or personal data.
+- The first draft is turned in the same way, with whatever you have working by its due date.
+
 ### Written Questions: Points and Hints
 
 The Writeup, Textbook Questions, and Submission criterion is worth 20 points, allocated as follows:

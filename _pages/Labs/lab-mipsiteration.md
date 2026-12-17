@@ -108,3 +108,10 @@ In this lab, you will test a value `n` for primality by iteratively checking the
 Begin by prompting the user for an integer value `n`.  Then, start a loop for value `k` of `2` to `n-1`, and calculate the remainder after dividing `n` by `k`.
 
 If the remainder of any of these divisions is 0, stop the loop and print that the number is not prime.  If you get to the end of the loop and no value divided evenly into `n`, print that the number is prime.
+
+## What to Turn In
+
+- **Files:** your `.asm` source file and a readme that says how to run the program and lists the inputs you tested.
+- **Where and format:** Upload one submission in Canvas, as a single zip file. You may instead upload the two files separately in the same submission.
+- **Naming:** Name the program `mipsiteration-<lastname>.asm`. The page does not set a name, so use the `<assignment>-<lastname>` pattern.
+- **Leave out:** simulator output files, IDE or OS files, and old copies of your program, and no secrets, passwords, or personal data.
