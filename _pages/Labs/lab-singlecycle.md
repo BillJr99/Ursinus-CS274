@@ -77,13 +77,13 @@ info:
       preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
       beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
       progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
-      proficient: "Submitted as a single submission in Canvas, using source files, images or ASCII sketches, and a readme; every link and attachment opens without asking for permission"
+      proficient: "Submitted once in Canvas, with source files, images or ASCII sketches, and a readme; every link and attachment opens without asking for permission"
     - weight: 6
       description: "Documentation"
       preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
       beginning: "Documentation is thin: the readme and the comments mostly restate the code or the task, and a reader would have to guess how to build and run the work"
       progressing: "Documentation covers most of what the assignment asks (the readme and the comments), but one expected item is missing or a step needed to build and run the work is left out"
-      proficient: "The readme includes the paper traces, the comparison with the simulator, and the textbook answers, and the code is commented by field and control signal; a reader can build and run (or reproduce) your work from this documentation alone"
+      proficient: "The readme includes the paper traces, the comparison with the simulator, and the textbook answers, and the code is commented by field and control signal; a reader can reproduce your work from the documentation alone"
     - weight: 4
       description: "All required files included"
       preemerging: "Most required items are missing; only part of the work was submitted"
@@ -161,6 +161,6 @@ If you finish early, add `sub` - you should find that only the ALU operation cha
 ## What to Turn In
 
 - **Files:** your simulator source, your Part 1 paper traces (photos or ASCII sketches), and a readme with the comparison of your traces to the simulator and your textbook answers.
-- **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, Markdown, or PDF.
+- **Where and format:** Upload one zip file to Canvas. The readme can be text, Markdown, or PDF.
 - **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
-- **Leave out:** compiled output, IDE or OS files, duplicate photos, and old copies, and no secrets, passwords, or personal data.
+- **Leave out:** compiled output, IDE or OS files, duplicate photos, and old copies. Never include secrets, passwords, or personal data.

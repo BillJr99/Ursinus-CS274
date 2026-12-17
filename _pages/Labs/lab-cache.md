@@ -61,13 +61,13 @@ info:
       preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
       beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
       progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
-      proficient: "Submitted as a single submission in Canvas, using an image, PDF, or document that opens without extra software; every link and attachment opens without asking for permission"
+      proficient: "Submitted once in Canvas, with an image, PDF, or document that opens without extra software; every link and attachment opens without asking for permission"
     - weight: 6
       description: "Documentation"
       preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
       beginning: "Documentation is thin: the sketch labels and the mapping work mostly restate the code or the task, and a reader would have to guess how to build and run the work"
       progressing: "Documentation covers most of what the assignment asks (the sketch labels and the mapping work), but one expected item is missing or a step needed to build and run the work is left out"
-      proficient: "Each sketch is labeled with block size, number of sets, and the tag, index, and offset fields, and each mapping shows the arithmetic you used; a reader can build and run (or reproduce) your work from this documentation alone"
+      proficient: "Each sketch is labeled with block size, number of sets, and the tag, index, and offset fields, and each mapping shows the arithmetic you used; a reader can reproduce your work from the documentation alone"
     - weight: 4
       description: "All required files included"
       preemerging: "Most required items are missing; only part of the work was submitted"
@@ -119,4 +119,4 @@ For each of these caches, map the following addresses.  Indicate whether it is a
 - **Files:** your three cache sketches (direct-mapped, 4-way, and 8-way), each labeled with block size, number of sets, and the tag, index, and offset fields, and the address mapping table for each cache showing your arithmetic.
 - **Where and format:** Upload one submission in Canvas, as an image, PDF, or document that opens without extra software.
 - **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
-- **Leave out:** scratch work, duplicate sketches, unrelated files, and old copies, and no secrets, passwords, or personal data.
+- **Leave out:** scratch work, duplicate sketches, unrelated files, and old copies. Never include secrets, passwords, or personal data.

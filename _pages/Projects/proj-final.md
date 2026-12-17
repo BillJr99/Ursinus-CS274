@@ -111,7 +111,7 @@ info:
       preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
       beginning: "Documentation is thin: the tutorial, comments, and readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
       progressing: "Documentation covers most of what the assignment asks (the tutorial, comments, and readme), but one expected item is missing or a step needed to build and run the work is left out"
-      proficient: "The tutorial writeup explains the design, the build, and the run steps, the code or VHDL is commented, and a readme names the team and the roles; a reader can build and run (or reproduce) your work from this documentation alone"
+      proficient: "The tutorial writeup explains the design, the build, and the run steps, the code or VHDL is commented, and a readme names the team and the roles; a reader can reproduce your work from the documentation alone"
     - weight: 4
       description: "All required files included"
       preemerging: "Most required items are missing; only part of the work was submitted"
@@ -181,5 +181,5 @@ Should a member of the team fail to participate to the standards set in the prop
 - **Files:** your proposal document (the group names, a summary of the project, and each member's responsibilities), your design files (schematic, VHDL, or microcontroller code), your tutorial writeup with its diagram, a readme that names the team and the roles, and your presentation slides. Each student must also have a speaking role in the live presentation.
 - **Where and format:** Make one team submission in Canvas with a link to your repository (or a zip archive). One team member submits, and the submission lists every team member. Per the Group Formation section, each student also e-mails the proposal document to the instructor for approval. Use clear folders such as `design`, `docs`, and `slides`.
 - **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names; put the project name and team on the repository, documents, and slides.
-- **Leave out:** compiled output, simulator work libraries, IDE or OS files, large videos or data you do not need, old copies of the design, and credentials. If you submit a repository, add a `.gitignore` so these files are never committed, and no secrets, passwords, or personal data.
+- **Leave out:** compiled output, simulator work libraries, IDE or OS files, large videos or data you do not need, old copies of the design, and credentials. If you submit a repository, add a `.gitignore` so these files are never committed. Never include secrets, passwords, or personal data.
 - The first draft is turned in the same way, with whatever you have working by its due date.

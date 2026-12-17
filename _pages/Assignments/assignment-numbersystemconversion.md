@@ -105,13 +105,13 @@ info:
       preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
       beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
       progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
-      proficient: "Submitted as a single submission in Canvas, using source files, a Makefile, and a readme; every link and attachment opens without asking for permission"
+      proficient: "Submitted once in Canvas, with source files, a Makefile, and a readme; every link and attachment opens without asking for permission"
     - weight: 6
       description: "Documentation"
       preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
       beginning: "Documentation is thin: the function comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
       progressing: "Documentation covers most of what the assignment asks (the function comments and the readme), but one expected item is missing or a step needed to build and run the work is left out"
-      proficient: "Each conversion function has a comment on its algorithm (how place values or remainders produce digits), and the readme describes the approach for each base pair, how to build, run, and test with make, and answers the page's questions; a reader can build and run (or reproduce) your work from this documentation alone"
+      proficient: "Each conversion function has a comment on its algorithm (how place values or remainders produce digits), and the readme describes the approach for each base pair, how to build, run, and test with make, and answers the page's questions; a reader can reproduce your work from the documentation alone"
     - weight: 4
       description: "All required files included"
       preemerging: "Most required items are missing; only part of the work was submitted"
@@ -183,7 +183,7 @@ You may use any of several programming languages: C, C++, Java, Python, or anoth
 ## What to Turn In
 
 - **Files:** your source file(s) in C, C++, Java, Python, or another language the instructor has approved, a unit test file for your conversion functions, a `Makefile` that compiles and runs the program, and a readme with your approach for each pair of bases, how to build, run, and test with `make`, and your answers to the page's questions.
-- **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, Markdown, or PDF.
+- **Where and format:** Upload one zip file to Canvas. The readme can be text, Markdown, or PDF.
 - **Naming:** Name the build file `Makefile`. Name your other files clearly and use the same convention throughout. The page does not specify other file names.
-- **Leave out:** compiled programs, object files, the build directory, IDE or OS files such as `.DS_Store` or `.vscode`, virtual environments, and old copies of your work, and no secrets, passwords, or personal data.
+- **Leave out:** compiled programs, object files, the build directory, IDE or OS files such as `.DS_Store` or `.vscode`, virtual environments, and old copies of your work. Never include secrets, passwords, or personal data.
 - The first draft is turned in the same way, with whatever you have working by its due date.

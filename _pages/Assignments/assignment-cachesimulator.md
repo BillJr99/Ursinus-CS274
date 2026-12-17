@@ -106,13 +106,13 @@ info:
       preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
       beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
       progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
-      proficient: "Submitted as a single submission in Canvas, using source files, a Makefile, and a readme; every link and attachment opens without asking for permission"
+      proficient: "Submitted once in Canvas, with source files, a Makefile, and a readme; every link and attachment opens without asking for permission"
     - weight: 6
       description: "Documentation"
       preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
       beginning: "Documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
       progressing: "Documentation covers most of what the assignment asks (the comments and the readme), but one expected item is missing or a step needed to build and run the work is left out"
-      proficient: "The address decomposition, LRU bookkeeping, and dirty bit logic are commented in terms of cache concepts, and the readme describes your design, how to build and run it with make, an example run, and the textbook answers; a reader can build and run (or reproduce) your work from this documentation alone"
+      proficient: "The address decomposition, LRU bookkeeping, and dirty bit logic are commented in terms of cache concepts, and the readme describes your design, how to build and run it with make, an example run, and the textbook answers; a reader can reproduce your work from the documentation alone"
     - weight: 4
       description: "All required files included"
       preemerging: "Most required items are missing; only part of the work was submitted"
@@ -194,9 +194,9 @@ Write small unit tests for the pieces you can check by hand: a function that spl
 ## What to Turn In
 
 - **Files:** your simulator source file(s) (a trace parser, the cache, and a main program), a `Makefile` that builds and runs it (a `make test` target is encouraged), your unit tests, a sample trace file, and a readme describing your design, how to build and run it with `make`, an example run with its cache configuration, and your answers to the textbook questions (5.1, 5.2, 5.5, 5.6.2 through 5.6.3, 5.10.1, 5.10.2, 5.10.4, and 5.11).
-- **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, Markdown, or PDF.
+- **Where and format:** Upload one zip file to Canvas. The readme can be text, Markdown, or PDF.
 - **Naming:** Name the build file `Makefile`. Name your other files clearly and use the same convention throughout. The page does not specify other file names.
-- **Leave out:** compiled programs, object files, the build directory, IDE or OS files such as `.DS_Store` or `.vscode`, virtual environments, and old copies of your work, and no secrets, passwords, or personal data.
+- **Leave out:** compiled programs, object files, the build directory, IDE or OS files such as `.DS_Store` or `.vscode`, virtual environments, and old copies of your work. Never include secrets, passwords, or personal data.
 
 ### Written Questions: Points and Hints
 

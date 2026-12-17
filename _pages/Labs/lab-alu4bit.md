@@ -64,13 +64,13 @@ info:
       preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
       beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
       progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
-      proficient: "Submitted as a single submission in Canvas, using the .vhd files and a readme (text, PDF, or Markdown); every link and attachment opens without asking for permission"
+      proficient: "Submitted once in Canvas, with the .vhd files and a readme (text, PDF, or Markdown); every link and attachment opens without asking for permission"
     - weight: 6
       description: "Documentation"
       preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
       beginning: "Documentation is thin: the diagram labels, comments, and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
       progressing: "Documentation covers most of what the assignment asks (the diagram labels, comments, and the readme), but one expected item is missing or a step needed to build and run the work is left out"
-      proficient: "The diagram is labeled, each entity and generate loop is commented, and the readme explains the design and answers the lab's questions; a reader can build and run (or reproduce) your work from this documentation alone"
+      proficient: "The diagram is labeled, each entity and generate loop is commented, and the readme explains the design and answers the lab's questions; a reader can reproduce your work from the documentation alone"
     - weight: 4
       description: "All required files included"
       preemerging: "Most required items are missing; only part of the work was submitted"
@@ -309,6 +309,6 @@ assert tzero = '1'      report "SUB 5-5 should set the zero flag";
 ## What to Turn In
 
 - **Files:** your labeled circuit diagram, the `.vhd` files for the 1-bit ALU and the 4-bit ALU, a testbench, and a readme that explains your design and answers the lab's questions. If you do the extra credit zero flag, include it in the 4-bit ALU and say so in the readme; it is optional.
-- **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, PDF, or Markdown.
+- **Where and format:** Upload one zip file to Canvas. The readme can be text, PDF, or Markdown.
 - **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
-- **Leave out:** ghdl work libraries (`work-obj93.cf`), compiled executables, `.vcd` waveform dumps, editor or OS files, and old copies of your VHDL, and no secrets, passwords, or personal data.
+- **Leave out:** ghdl work libraries (`work-obj93.cf`), compiled executables, `.vcd` waveform dumps, editor or OS files, and old copies of your VHDL. Never include secrets, passwords, or personal data.

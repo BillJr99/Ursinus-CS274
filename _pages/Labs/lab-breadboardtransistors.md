@@ -75,13 +75,13 @@ info:
       preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
       beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
       progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
-      proficient: "Submitted as a single submission in Canvas, using images and a readme or report (PDF or Markdown); every link and attachment opens without asking for permission"
+      proficient: "Submitted once in Canvas, with images and a readme or report (PDF or Markdown); every link and attachment opens without asking for permission"
     - weight: 6
       description: "Documentation"
       preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
       beginning: "Documentation is thin: the labels and the writeup mostly restate the code or the task, and a reader would have to guess how to build and run the work"
       progressing: "Documentation covers most of what the assignment asks (the labels and the writeup), but one expected item is missing or a step needed to build and run the work is left out"
-      proficient: "Photos and the schematic are labeled with part values, the truth table records each test, and the writeup answers the lab's question; a reader can build and run (or reproduce) your work from this documentation alone"
+      proficient: "Photos and the schematic are labeled with part values, the truth table records each test, and the writeup answers the lab's question; a reader can reproduce your work from the documentation alone"
     - weight: 4
       description: "All required files included"
       preemerging: "Most required items are missing; only part of the work was submitted"
@@ -309,7 +309,7 @@ Answer these questions in your writeup:
 - **Files:** your circuit schematic, a labeled photo of each working circuit (the NOT gate, the NAND gate, and the logic probe), your truth table, the Arduino sketch (for example, `nand-test.ino`) with its serial output, and your written answers.
 - **Where and format:** Upload one submission in Canvas: images plus a readme or report as a PDF or Markdown file, or a single zip of those files.
 - **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
-- **Leave out:** unlabeled or blurry photos, duplicate photos, unrelated files, and old copies, and no secrets, passwords, or personal data.
+- **Leave out:** unlabeled or blurry photos, duplicate photos, unrelated files, and old copies. Never include secrets, passwords, or personal data.
 
 ---
 

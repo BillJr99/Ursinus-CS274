@@ -58,13 +58,13 @@ info:
       preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
       beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
       progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
-      proficient: "Submitted as a single submission in Canvas, using the .asm file(s) and a readme; every link and attachment opens without asking for permission"
+      proficient: "Submitted once in Canvas, with the .asm file(s) and a readme; every link and attachment opens without asking for permission"
     - weight: 6
       description: "Documentation"
       preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
       beginning: "Documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
       progressing: "Documentation covers most of what the assignment asks (the comments and the readme), but one expected item is missing or a step needed to build and run the work is left out"
-      proficient: "Comments map each register to its place in the circuit, label each state of the control flow, and the readme answers the lab questions and shows tested inputs; a reader can build and run (or reproduce) your work from this documentation alone"
+      proficient: "Comments map each register to its place in the circuit, label each state of the control flow, and the readme answers the lab questions and shows tested inputs; a reader can reproduce your work from the documentation alone"
     - weight: 4
       description: "All required files included"
       preemerging: "Most required items are missing; only part of the work was submitted"
@@ -111,6 +111,6 @@ Note that you may not use the `mul` or `div` instructions on this lab; rather, y
 ## What to Turn In
 
 - **Files:** your MIPS source for the multiplier and the divider (two `.asm` files, or two clearly labeled functions in one file) and a readme that answers the lab questions and lists the inputs you tested.
-- **Where and format:** Upload one submission in Canvas, as a single zip file. The readme can be text, Markdown, or PDF.
+- **Where and format:** Upload one zip file to Canvas. The readme can be text, Markdown, or PDF.
 - **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
-- **Leave out:** simulator output files, IDE or OS files, and old copies of your program, and no secrets, passwords, or personal data.
+- **Leave out:** simulator output files, IDE or OS files, and old copies of your program. Never include secrets, passwords, or personal data.

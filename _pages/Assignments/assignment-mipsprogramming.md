@@ -112,13 +112,13 @@ info:
       preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
       beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
       progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
-      proficient: "Submitted as a single submission in Canvas, using an .asm file and a readme; every link and attachment opens without asking for permission"
+      proficient: "Submitted once in Canvas, with an .asm file and a readme; every link and attachment opens without asking for permission"
     - weight: 6
       description: "Documentation"
       preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
       beginning: "Documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
       progressing: "Documentation covers most of what the assignment asks (the comments and the readme), but one expected item is missing or a step needed to build and run the work is left out"
-      proficient: "Comments describe each block of the program (prompt, loop, print, exit), and the readme describes your solution and holds the memory layout sketch, textbook answers, and address conversions; a reader can build and run (or reproduce) your work from this documentation alone"
+      proficient: "Comments describe each block of the program (prompt, loop, print, exit), and the readme describes your solution and holds the memory layout sketch, textbook answers, and address conversions; a reader can reproduce your work from the documentation alone"
     - weight: 4
       description: "All required files included"
       preemerging: "Most required items are missing; only part of the work was submitted"
@@ -232,9 +232,9 @@ Your sketch should do the same for *your* program: same segments and addresses, 
 ## What to Turn In
 
 - **Files:** your `.asm` source file and a readme with a description of your solution, the memory layout sketch, your textbook answers, and your two address conversion answers.
-- **Where and format:** Upload one submission in Canvas, as a single zip file. You may instead upload the `.asm` file and the readme as two separate files in the same submission. The sketch can be a photo or an ASCII drawing placed in the readme.
+- **Where and format:** Upload one zip file to Canvas. You may instead upload the `.asm` file and the readme as two separate files in the same submission. The sketch can be a photo or an ASCII drawing placed in the readme.
 - **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
-- **Leave out:** simulator output files, IDE or OS files, and old copies of your program, and no secrets, passwords, or personal data.
+- **Leave out:** simulator output files, IDE or OS files, and old copies of your program. Never include secrets, passwords, or personal data.
 - The first draft is turned in the same way, with whatever you have working by its due date.
 
 ### Written Questions: Points and Hints

@@ -52,13 +52,13 @@ info:
       preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
       beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
       progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
-      proficient: "Submitted as a single submission in Canvas, using an .asm file and a readme; every link and attachment opens without asking for permission"
+      proficient: "Submitted once in Canvas, with an .asm file and a readme; every link and attachment opens without asking for permission"
     - weight: 6
       description: "Documentation"
       preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
       beginning: "Documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
       progressing: "Documentation covers most of what the assignment asks (the comments and the readme), but one expected item is missing or a step needed to build and run the work is left out"
-      proficient: "Comments mark the prompt, the comparison chain, each month case, and the exit, and the readme lists the inputs you tested (including 1, 12, 0, and 13); a reader can build and run (or reproduce) your work from this documentation alone"
+      proficient: "Comments mark the prompt, the comparison chain, each month case, and the exit, and the readme lists the inputs you tested (including 1, 12, 0, and 13); a reader can reproduce your work from the documentation alone"
     - weight: 4
       description: "All required files included"
       preemerging: "Most required items are missing; only part of the work was submitted"
@@ -104,6 +104,6 @@ Prompt the user for a number from 1 to 12, and print the corresponding month.  F
 ## What to Turn In
 
 - **Files:** your `.asm` source file and a readme that lists the inputs you tested, including 1, 12, 0, and 13.
-- **Where and format:** Upload one submission in Canvas, as a single zip file. You may instead upload the two files separately in the same submission.
+- **Where and format:** Upload one zip file to Canvas. You may instead upload the two files separately in the same submission.
 - **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
-- **Leave out:** simulator output files, IDE or OS files, and old copies of your program, and no secrets, passwords, or personal data.
+- **Leave out:** simulator output files, IDE or OS files, and old copies of your program. Never include secrets, passwords, or personal data.

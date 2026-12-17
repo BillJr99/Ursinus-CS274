@@ -64,7 +64,7 @@ info:
       preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
       beginning: "Documentation is thin: the log labels and the written approach mostly restate the code or the task, and a reader would have to guess how to build and run the work"
       progressing: "Documentation covers most of what the assignment asks (the log labels and the written approach), but one expected item is missing or a step needed to build and run the work is left out"
-      proficient: "The log is labeled by set (decimal, binary, hexadecimal), and the written approach explains each conversion step in your own words; a reader can build and run (or reproduce) your work from this documentation alone"
+      proficient: "The log is labeled by set (decimal, binary, hexadecimal), and the written approach explains each conversion step in your own words; a reader can reproduce your work from the documentation alone"
     - weight: 4
       description: "All required files included"
       preemerging: "Most required items are missing; only part of the work was submitted"
@@ -182,4 +182,4 @@ Hexadecimal Value: <input id="hexadecimal" name="hexadecimal" /><br>
 - **Files:** the console log for all 15 conversions (5 decimal, 5 binary, and 5 hexadecimal), grouped by set, and your written answer describing your approach to converting between each pair of number systems.
 - **Where and format:** Paste the console log into a page of your class notebook, as the lab asks, and submit the Canvas entry for this lab with your written answer.
 - **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
-- **Leave out:** unrelated screenshots, duplicate logs, and notes from other classes, and no secrets, passwords, or personal data.
+- **Leave out:** unrelated screenshots, duplicate logs, and notes from other classes. Never include secrets, passwords, or personal data.

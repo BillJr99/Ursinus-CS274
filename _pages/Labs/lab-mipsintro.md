@@ -71,13 +71,13 @@ info:
       preemerging: "Not submitted where the assignment says (for example, emailed or shared through a link nobody can open), or the submission cannot be opened"
       beginning: "Submitted in the right place, but several details are off, or the grader had to ask for a file or a link to be fixed"
       progressing: "Submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a second duplicate submission, or a missing team member name"
-      proficient: "Submitted as a single submission in Canvas, using an .asm file and a readme (text, PDF, or Markdown); every link and attachment opens without asking for permission"
+      proficient: "Submitted once in Canvas, with an .asm file and a readme (text, PDF, or Markdown); every link and attachment opens without asking for permission"
     - weight: 6
       description: "Documentation"
       preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
       beginning: "Documentation is thin: the program comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
       progressing: "Documentation covers most of what the assignment asks (the program comments and the readme), but one expected item is missing or a step needed to build and run the work is left out"
-      proficient: "Each block of the program is commented with what it does (prompt, read, compute, print, exit), and the readme holds the memory layout sketch and the answers to the two address questions; a reader can build and run (or reproduce) your work from this documentation alone"
+      proficient: "Each block of the program is commented with what it does (prompt, read, compute, print, exit), and the readme holds the memory layout sketch and the answers to the two address questions; a reader can reproduce your work from the documentation alone"
     - weight: 4
       description: "All required files included"
       preemerging: "Most required items are missing; only part of the work was submitted"
@@ -268,4 +268,4 @@ This sketch and your answers are assessed as part of the **Writeup and Submissio
 - **Files:** your `.asm` source file and a readme that holds your memory layout sketch and your answers to the two address questions.
 - **Where and format:** Upload one submission in Canvas: the `.asm` file and the readme (text, PDF, or Markdown). A photo or ASCII drawing of the sketch is fine.
 - **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
-- **Leave out:** simulator output files, IDE or OS files, and old copies of your program, and no secrets, passwords, or personal data.
+- **Leave out:** simulator output files, IDE or OS files, and old copies of your program. Never include secrets, passwords, or personal data.

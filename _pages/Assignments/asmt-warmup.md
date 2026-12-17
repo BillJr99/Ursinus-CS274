@@ -78,7 +78,7 @@ info:
       preemerging: "No readme, report, or comments, or they are unrelated to the work submitted"
       beginning: "Documentation is thin: the numbered answers mostly restate the code or the task, and a reader would have to guess how to build and run the work"
       progressing: "Documentation covers most of what the assignment asks (the numbered answers), but one expected item is missing or a step needed to build and run the work is left out"
-      proficient: "There is no write-up to submit: your answers are numbered to match the questions and are written clearly enough to be graded without guessing; a reader can build and run (or reproduce) your work from this documentation alone"
+      proficient: "There is no write-up to submit: your answers are numbered to match the questions and are written clearly enough to be graded without guessing; a reader can reproduce your work from the documentation alone"
     - weight: 4
       description: "All required files included"
       preemerging: "Most required items are missing; only part of the work was submitted"
@@ -192,4 +192,4 @@ Take the Syllabus Quiz in Canvas.  It is built from this course's syllabus, so r
 - **Files:** your answers to the Personal Survey questions (numbered 1 to 12), your headshot picture, your answers to the Syllabus questions (numbered 1 to 10), and your hello post on the Canvas Introductions discussion forum. You also take the Syllabus Quiz in Canvas. The office hours poll and the class notebook setup are not part of the submission. There is no readme or other documentation to write.
 - **Where and format:** Put the survey answers, the syllabus answers, and the headshot in one Canvas submission for this assignment (typed text or a single document is fine), post your introduction on the forum, and take the Syllabus Quiz in Canvas.
 - **Naming:** Number each answer to match its question. Name the headshot file clearly, with your name or pseudonym, and use that name consistently.
-- **Leave out:** unrelated attachments, duplicate headshots, and copies of the syllabus, and no secrets, passwords, or personal data.
+- **Leave out:** unrelated attachments, duplicate headshots, and copies of the syllabus. Never include secrets, passwords, or personal data.
