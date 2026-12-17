@@ -25,8 +25,8 @@ info:
     - weight: 16
       description: "Data dependences identified"
       preemerging: "None are identified"
-      beginning: "Few are identified"
-      progressing: "Most are identified"
+      beginning: "Fewer than half are identified"
+      progressing: "Most are identified, but at least one is missed"
       proficient: "Every data dependence is circled and labeled as hazard or not"
     - weight: 18
       description: "Resolution of each hazard"
@@ -48,9 +48,9 @@ info:
       proficient: "Finished within the class period"
     - weight: 12
       description: "Work shown, legible, and organized"
-      preemerging: "Illegible or unordered"
-      beginning: "Hard to follow in places"
-      progressing: "Mostly legible and ordered"
+      preemerging: "Much of the work is illegible or out of order"
+      beginning: "Some steps are hard to follow"
+      progressing: "Mostly legible and in order, with one or two hard-to-read spots"
       proficient: "Work is legible and ordered, so a grader can follow each step"
     - weight: 4
       description: "Every required part present"

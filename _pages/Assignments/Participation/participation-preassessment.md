@@ -10,13 +10,13 @@ info:
   rubric:
     - weight: 20
       description: "Ways you are most comfortable contributing"
-      preemerging: "Not addressed"
+      preemerging: "You did not address it"
       beginning: "Names one way, or only says you participate"
       progressing: "Names the ways with little detail or no example"
       proficient: "Names specific ways you contribute best (for example, asking questions, explaining to peers, taking notes) with an example from this class"
     - weight: 20
       description: "Skills you want to develop with peers"
-      preemerging: "Not addressed"
+      preemerging: "You did not address it"
       beginning: "Names one skill, vaguely"
       progressing: "Names skills but no steps"
       proficient: "Names specific collaboration skills to build and a concrete step for each"
