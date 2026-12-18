@@ -6,3 +6,4 @@
 - [ ] Consider proficiency-based grading standards (for example, standards- or specifications-based grading) that reward on-time submissions and consistent, sustained effort across the term. (added 2026-10-29)
 
 - [ ] Write unit tests for the labs and the VHDL assignments, so submissions can be checked automatically. (added 2026-12-11)
+- [ ] Decide the pre-assessment grade row (for Bill). The rubric in `_pages/Assignments/Participation/participation-preassessment.md` has a row "Grade out of 10 with a justification" (weight 20, proficient: "States a grade out of 10 and ties it to the areas you described"), but the page text says "No self-assigned grade or assessment is required at the pre-assessment step." (the restyled page says "You do not need to give yourself a grade at this stage."). Either drop or reweight the row, or ask students for a grade. Both wordings are left unchanged until decided. (added 2026-12-17)
