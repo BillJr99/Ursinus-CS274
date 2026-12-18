@@ -5,6 +5,10 @@ title: "CS274: Computer Architecture - Number System Conversions"
 
 
 info:
+  purpose: "Computers store numbers in binary, and we read addresses and instructions in hexadecimal. In this assignment you write the digit-by-digit conversions yourself, so place value and the link between bits and hex digits become second nature. You also start two habits we use all term: a Makefile for building, and unit tests for every function."
+  tilt:
+    task: "Write a program that converts a number between base 2, base 10 and base 16 without a conversion library. Include a Makefile and unit tests for each function."
+    criteria: "I look for correct conversions in all six directions, your own algorithm, tests that include the edge cases, a Makefile that builds, runs and tests, and a readme. The rubric below lists every item."
   coursenum: CS274
   points: 100
   goals:
@@ -95,11 +99,11 @@ info:
       progressing: "The Makefile builds and runs but has no test target"
       proficient: "The Makefile compiles (if needed), runs the program, and has a target that runs the tests, and make works on a clean copy"
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
-      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
-      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
-      proficient: "Submitted on or before the due date and time, with no late penalty"
+      description: "On time"
+      preemerging: "Not submitted before it locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before it locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "You did not submit where the assignment says (for example, you emailed it or shared a link nobody can open), or the submission cannot be opened"
@@ -107,7 +111,7 @@ info:
       progressing: "You submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a duplicate submission, or a missing team member name"
       proficient: "Submitted once in Canvas, with source files, a Makefile, and a readme; every link and attachment opens without asking for permission"
     - weight: 6
-      description: "Documentation"
+      description: "Documented"
       preemerging: "There is no readme, report, or comments, or they do not relate to the work you submitted"
       beginning: "Documentation is thin: the function comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
       progressing: "Documentation covers most of what the assignment asks (the function comments and the readme), but one expected item is missing or a step needed to build and run the work is left out"
@@ -125,19 +129,19 @@ info:
       progressing: "You included one or two stray items (for example, one build artifact, an editor file, or an old copy)"
       proficient: "The submission contains only what was asked for: no compiled binaries, object files, the build directory, IDE or OS files (such as .DS_Store or .vscode), virtual environments, or old copies, and no secrets, passwords, or personal data"
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "Nothing is organized: everything is in one place or one block, so the grader cannot tell what is what"
       beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
       progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
       proficient: "Conversion functions, the main program, and the tests are in separate, logically ordered files or sections, with consistent formatting"
     - weight: 3
-      description: "Naming"
+      description: "Properly named"
       preemerging: "Names ignore the assignment and follow no consistent convention, so files cannot be told apart by name"
       beginning: "Several names ignore the assignment, the convention changes from file to file, or names are vague (x, temp, file1, final2)"
       progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
       proficient: "Files follow the names the assignment specifies; where it specifies none, names follow a reasonable convention of your choosing, applied consistently (including a file named Makefile where the assignment calls for one)"
     - weight: 10
-      description: "Use of first-draft feedback"
+      description: "Revision from the first draft"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
       beginning: "The feedback is mentioned, but the revision changes little."
       progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
@@ -163,27 +167,46 @@ tags:
 
 ---
 
-### Purpose
+## What to Do
 
-This assignment builds fluency with the number systems the machine itself uses: binary, decimal, and hexadecimal.  By writing the digit-by-digit conversions yourself (rather than calling a library), you internalize place value and the bit/nibble relationship between binary and hex that we will use constantly when reading instruction encodings, addresses, and memory dumps.  You will also establish two habits we will rely on all semester: automating your build with a Makefile and validating each function with unit tests.
+Plan on a first draft by its due date, then the full program by the final due date. You may use C, C++, Java, Python, or another language if I approve it first.
 
-### Task
+1. Start with decimal to binary. Divide by 2 again and again, and write down the remainders. Read them backward. Work `13` by hand first: you should get `1101`.
+2. Write a function for it, and comment how place values or remainders produce the digits. The input is a string of digits, because that lets you loop over each digit. You may turn the string into an integer, but you may not call a library function that converts bases for you (no `int(s, base)`, no `parseInt` with a radix).
+3. Write the other five directions the same way:
+   - binary to decimal: multiply each digit by its place value (a power of 2) and add
+   - decimal to hex and hex to decimal: the same ideas with 16, where the letters `A` to `F` stand for 10 to 15
+   - binary to hex and hex to binary: do not go through decimal. Group the bits in fours, and pad the left end with zeros
+4. Write a `main` that asks for the source base (2, 10 or 16), the target base and the value, and then prints the result. Reject a base that is not 2, 10 or 16, and a digit that does not belong to the source base.
+5. Write a unit test for each function. Each of the six pairs needs typical values, and your tests should include `0`, a single digit, hex values with letters in upper and lower case, and a long value.
+6. Write a `Makefile` that builds and runs the program, with a second target that runs the tests. Try it on a clean copy of your folder.
+7. Write a short readme that describes your approach for each pair of bases and how to build, run and test with `make`.
 
-Recall the approaches we used to convert between a decimal value and a binary value, and between binary and hexadecimal values.  
-
-In this assignment, you will write a program (or a series of programs) that:
-1. allow the user to input which base they would like to convert from and to (base 2, 10, and 16),
-2. allow the user to input a value in the base they're converting from
-3. convert the value to the target base
-
-The input value should be a string that represents the numeric value; this will facilitate your looping over each digit.  If desired, you may convert it to an integer data type.  However, you may not use a library to convert between the bases themselves: you should do that yourself!
-
-You may use any of several programming languages: C, C++, Java, Python, or another language if pre-approved by the instructor.  You must, however, include a Makefile that compiles and runs the program.  In addition, you must provide appropriate unit tests for each of your functions.
+Optional: handle negative values in two's complement. This earns nothing extra, but it gets you ready for the MIPS labs.
 
 ## What to Turn In
 
-- **Files:** your source file(s) in C, C++, Java, Python, or another language the instructor has approved, a unit test file for your conversion functions, a `Makefile` that compiles and runs the program, and a readme with your approach for each pair of bases, how to build, run, and test with `make`, and your answers to the page's questions.
-- **Where and format:** Upload one zip file to Canvas. The readme can be text, Markdown, or PDF.
-- **Naming:** Name the build file `Makefile`. Name your other files clearly and use the same convention throughout. The page does not specify other file names.
-- **Leave out:** compiled programs, object files, the build directory, IDE or OS files such as `.DS_Store` or `.vscode`, virtual environments, and old copies of your work. Never include secrets, passwords, or personal data.
-- The first draft is turned in the same way, with whatever you have working by its due date.
+Upload one zip file to Canvas with:
+
+- your source file(s), and a file of unit tests
+- a file named `Makefile`
+- a readme (text, Markdown or PDF) with the items from step 7
+
+Name the other files clearly and use one naming convention throughout. Leave out compiled programs, object files, build folders, IDE or operating system files such as `.DS_Store` or `.vscode`, virtual environments, old copies, and anything secret or personal.
+
+For the first draft, turn in whatever works by its due date, the same way. Questions and what you have tried are welcome in the readme.
+
+## How It Is Graded
+
+The rubric at the bottom of this page has one row for each requirement above, plus rows for turning the work in on time, documenting it, including every file, leaving out extras, organizing it and naming it well. Read the Proficient column before you submit: if your work matches every entry there, you have full credit. The first draft is scored 1 to 3 in each of its rows, and the final rubric asks how you used that feedback.
+
+## Self-Check
+
+Before you submit, check that:
+
+- `13` in decimal is `1101` in binary and `D` in hex, and `255` is `11111111` and `FF`
+- `0` converts correctly in every direction
+- `ff` and `FF` give the same answer
+- a bad base or digit gives a clear message, not a crash
+- `make` works in a fresh copy of the folder, and the test target passes
+- no library call converts between bases anywhere in your code
