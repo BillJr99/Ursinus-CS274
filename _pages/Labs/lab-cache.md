@@ -5,6 +5,10 @@ title: "CS274: Computer Architecture - Cache"
 
 
 info:
+  purpose: "Before you simulate a cache in code, you draw one. This lab has you sketch three real cache designs and trace a list of addresses through each. Splitting an address into tag, index and offset by hand is the skill that the cache simulator assignment builds on."
+  tilt:
+    task: "Sketch three caches (direct mapped, 4-way and 8-way set associative), label their fields, and map eight addresses through each, marking hits, misses, replaced blocks and the words moved."
+    criteria: "I look for correct block sizes, set counts and field widths in each sketch, and a correct row for every address in each table. The rubric below lists every item."
   coursenum: CS274
   points: 100
   goals:
@@ -51,11 +55,11 @@ info:
       progressing: "Six or seven addresses are correct"
       proficient: "The same addresses are mapped to sets and ways with correct hits, misses, replacements, and words moved"
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
-      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
-      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
-      proficient: "Submitted on or before the due date and time, with no late penalty"
+      description: "On time"
+      preemerging: "Not submitted before it locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before it locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "You did not submit where the assignment says (for example, you emailed it or shared a link nobody can open), or the submission cannot be opened"
@@ -63,7 +67,7 @@ info:
       progressing: "You submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a duplicate submission, or a missing team member name"
       proficient: "Submitted once in Canvas, with an image, PDF, or document that opens without extra software; every link and attachment opens without asking for permission"
     - weight: 6
-      description: "Documentation"
+      description: "Documented"
       preemerging: "There is no readme, report, or comments, or they do not relate to the work you submitted"
       beginning: "Documentation is thin: the sketch labels and the mapping work mostly restate the code or the task, and a reader would have to guess how to build and run the work"
       progressing: "Documentation covers most of what the assignment asks (the sketch labels and the mapping work), but one expected item is missing or a step needed to build and run the work is left out"
@@ -81,13 +85,13 @@ info:
       progressing: "You included one or two stray items (for example, one build artifact, an editor file, or an old copy)"
       proficient: "The submission contains only what was asked for: no scratch work, duplicate sketches, unrelated files, or old copies, and no secrets, passwords, or personal data"
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "Nothing is organized: everything is in one place or one block, so the grader cannot tell what is what"
       beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
       progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
       proficient: "Each cache has its sketch followed by its address table, in the order given in the lab"
     - weight: 3
-      description: "Naming"
+      description: "Properly named"
       preemerging: "Names ignore the assignment and follow no consistent convention, so files cannot be told apart by name"
       beginning: "Several names ignore the assignment, the convention changes from file to file, or names are vague (x, temp, file1, final2)"
       progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
@@ -98,25 +102,50 @@ tags:
 
 ---
 
+## What to Do
+
+Review the [Cache activity](../Activities/Cache) first. Plan on one to two hours.
+
 <div align="center">
 <img src="https://i.stack.imgur.com/bRqNc.png" alt="Direct Mapped Cache">
 </div>
 
-### What to Do
+For each cache below, first work out the fields, then draw it:
 
-Sketch the following cache designs:
-
-1. A 64 kilobyte direct mapped cache from the DEC Station 3100, which uses one word per block and a write-through policy.
+1. A 64 KB direct mapped cache from the DEC Station 3100, with one word per block and a write-through policy.
 2. A 1 MB 4-way set associative cache with 8 words per block.
 3. A 4 MB 8-way set associative cache with 32 words per block.
 
-For each of these caches, map the following addresses.  Indicate whether it is a hit or a miss, which (if any) block is replaced, and what words are moved into that block.
+To find the fields:
 
-317, 67, 25, 8, 64, 256, 512, 78
+- The **offset** picks a byte within a block, so its size is the number of bits that count the bytes in a block.
+- The **number of sets** is the cache size divided by (block size x number of ways).
+- The **index** has enough bits to pick one set.
+- The **tag** is whatever address bits remain.
+
+Write the block size, the number of sets and the tag, index and offset widths on each sketch. For the first cache, check your work: with one word per block, the offset is the 2 bits that pick a byte in a word.
+
+Then trace these addresses through each cache, starting from an empty cache and going left to right:
+
+`317, 67, 25, 8, 64, 256, 512, 78`
+
+For each address, record in a table: its tag, index and offset, whether it is a hit or a miss, which block (if any) is replaced, and which words move into the block. Say whether you treat the addresses as byte addresses or word addresses, and use the same choice for all three caches.
 
 ## What to Turn In
 
-- **Files:** your three cache sketches (direct-mapped, 4-way, and 8-way), each labeled with block size, number of sets, and the tag, index, and offset fields, and the address mapping table for each cache showing your arithmetic.
-- **Where and format:** Upload one submission in Canvas, as an image, PDF, or document that opens without extra software.
-- **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
-- **Leave out:** scratch work, duplicate sketches, unrelated files, and old copies. Never include secrets, passwords, or personal data.
+Upload one submission to Canvas, as an image, a PDF or a document that opens without extra software, with:
+
+- the three sketches, each labeled with block size, number of sets and the tag, index and offset fields
+- the address table for each cache, with your arithmetic
+
+Put each sketch before its table, in the order above, and name your files clearly with one convention. Leave out scratch work, duplicate sketches, unrelated files and old copies.
+
+## How It Is Graded
+
+The rubric at the bottom of this page has a row for each sketch and each address table, plus rows for turning the work in on time, documenting it, including every part, leaving out extras, organizing it and naming it well. If your work matches every Proficient entry, you have full credit.
+
+## Self-Check
+
+- The tag, index and offset widths in each sketch add up to the address width.
+- Every address has a row in every table, and the first access to any block is a miss.
+- When two addresses have the same index in the direct mapped cache, the second replaces the first.
