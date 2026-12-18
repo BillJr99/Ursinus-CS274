@@ -107,7 +107,7 @@ Let teams find it themselves. The skill is reading a hexadecimal address off a d
 
 <details><summary>Speaker notes</summary>
 
-Point back to the memory map sketch from the MIPS intro lab. The text segment starts at `0x00400000` and the static data at `0x10010000`, so the answers should fall near those.
+Point back to the memory map sketch from the MIPS intro lab. Have teams check their answers against it.
 
 </details>
 
@@ -121,6 +121,6 @@ Point back to the memory map sketch from the MIPS intro lab. The text segment st
 
 <details><summary>Speaker notes</summary>
 
-This is the question the unit builds to. Do not answer it yet. Collect answers, and say that the next deck gives us a tool, an offset added to every address, that lets every program keep the same layout.
+This is the question the unit builds to. Do not answer it yet. Collect answers, and say that the next deck gives us a tool for this.
 
 </details>
