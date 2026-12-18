@@ -5,6 +5,10 @@ title: "CS274: Computer Architecture - C Programming and Pointers"
 
 
 info:
+  purpose: "In C you allocate memory, use its address, and release it yourself. That is how the hardware sees memory, and it is the idea behind the stack, heap and cache work later in the course. In this assignment you allocate on the heap, walk memory with pointers, build a growable array like Java's `ArrayList`, and see how a signed size can become a security bug."
+  tilt:
+    task: "Write six small C programs: an array from malloc, an array of strings, a pointer-arithmetic sort, a linked-list sort, a growable array that you time, and a signed-versus-unsigned size bug. Add a Makefile, tests and a readme."
+    criteria: "I look for correct, leak-free programs, a Makefile that builds, runs and tests, tests for each function, and a readme with your timing results and your explanation of the size bug. The rubric below lists every item."
   coursenum: CS274
   points: 100
   goals:
@@ -98,11 +102,11 @@ info:
       progressing: "Tests exist for some functions"
       proficient: "Each function has an assert test (for sort: sorted, reverse-sorted, and one element), and a make test target runs them"
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
-      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
-      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
-      proficient: "Submitted on or before the due date and time, with no late penalty"
+      description: "On time"
+      preemerging: "Not submitted before it locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before it locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "You did not submit where the assignment says (for example, you emailed it or shared a link nobody can open), or the submission cannot be opened"
@@ -110,7 +114,7 @@ info:
       progressing: "You submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a duplicate submission, or a missing team member name"
       proficient: "Submitted once in Canvas, with C source files, a Makefile, and a readme; every link and attachment opens without asking for permission"
     - weight: 6
-      description: "Documentation"
+      description: "Documented"
       preemerging: "There is no readme, report, or comments, or they do not relate to the work you submitted"
       beginning: "The documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run your work"
       progressing: "The documentation covers most of what the assignment asks (the comments and the readme), but it leaves out one expected item or one step needed to build and run your work"
@@ -128,13 +132,13 @@ info:
       progressing: "You included one or two stray items (for example, one build artifact, an editor file, or an old copy)"
       proficient: "The submission contains only what was asked for: no compiled binaries, object files, sanitizer or valgrind logs, IDE or OS files, or old copies, and no secrets, passwords, or personal data"
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "Nothing is organized: everything is in one place or one block, so the grader cannot tell what is what"
       beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
       progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
       proficient: "Each of the six parts is its own function or file, in order, with allocation and free kept close together"
     - weight: 3
-      description: "Naming"
+      description: "Properly named"
       preemerging: "Names ignore the assignment and follow no consistent convention, so files cannot be told apart by name"
       beginning: "Several names ignore the assignment, the convention changes from file to file, or names are vague (x, temp, file1, final2)"
       progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
@@ -165,17 +169,15 @@ tags:
 
 ---
 
-### Purpose
+## What to Do
 
-This assignment builds the C and pointer skills that let you see memory the way the hardware does: as addresses you allocate, dereference, and release yourself.  Dynamic allocation, pointer arithmetic, and node-based structures are exactly the mechanisms we will revisit when we study how the stack, heap, and caches behave, and the timing experiment in part 5 previews how memory behavior drives performance.
+You may write six functions or six programs. Start with parts 1 and 2, where each step is spelled out, and give parts 3 to 6 more of your own design.
 
-In this assignment, you will practice allocating memory dynamically on the heap, and then access the variables you allocate through the pointers they return.
+### Why Allocate on the Heap?
 
-This approach is useful over stack-based compile-time variable allocations because you don't need to know the size of your variables when you write your code.  For example, if you are creating an array to hold a phone book, you don't know when writing and compiling your code how many phone numbers you will store.  This might be based on user input, or the size of a file that you read from disk.  At runtime, you can make this determination, and *then* allocate the array with the correct size.  It is this idea that gives rise to dynamic data structures like linked lists and vectors.
+A variable on the stack needs a size that is known when you write the code. A phone book does not have one: the number of entries depends on user input or on a file. At run time you decide the size, and *then* allocate the array. Dynamic data structures such as linked lists and vectors come from this idea. Java's `ArrayList` does it for you: when it fills up, it allocates a bigger array and copies itself over. In part 5 you build that yourself.
 
-If you program in Java, you may be familiar with the `ArrayList`, which seems to allow you to create an array at compile time, but grow it at runtime.  In fact, it's doing this dynamic memory allocation and re-allocation for you!  When the array gets too large to fit in the space allocated for it, it allocates new, larger memory, and copies itself to the new location for subsequent use.  In this assignment, you'll create a data structure similar to the `ArrayList` and experience how this works.
-
-The `malloc` function creates memory on the heap, and returns to you the address of the variable or start of the array.  It returns `NULL` if it fails (for example, due to being out of memory), so be sure to check (and exit) if your variable is equal to `NULL`!  For example:
+`malloc` gets memory from the heap and returns its address. It returns `NULL` if it fails, so check for that and exit. You must `free` what you allocate.
 
 <!-- run: id=cs274-assignment-cprogrammingpointers-1 viz=c -->
 ```c
@@ -199,7 +201,7 @@ int main(void) {
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS274/viz/#cs274-assignment-cprogrammingpointers-1) <!-- code-viz link -->
 
-You can declare an array by calling `malloc` with a larger size parameter:
+A larger size makes an array:
 
 <!-- run: id=cs274-assignment-cprogrammingpointers-2 viz=c -->
 ```c
@@ -224,59 +226,65 @@ int main(void) {
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS274/viz/#cs274-assignment-cprogrammingpointers-2) <!-- code-viz link -->
 
-### Task
+### The Six Parts
 
-Write a program with 6 functions, or 6 different programs, to accomplish each of the below functionality.  When finished, create a Makefile that compiles and runs the program(s).
+1. Define an `int*` and create an array of 10 integers with `malloc()`. Assign values, print them, and `free()` the array.
+2. Using `malloc`, create a `char**` that holds 10 `char*`'s.
+   - In a loop, give each one a char array of size 15.
+   - Copy a word of your choice into each with `strncpy` (do not forget the null terminator `\0`).
+   - Print each with `printf("%s", charptr)`.
+3. Write a function `sort()` that takes an `int* a` and an `int size` and sorts the array. Use any sorting algorithm, but create the array with `malloc`, and compute each access yourself: `*(x+3)`, not `x[3]`.
+4. Change the sort to take a linked list of structs you create (an `int data` and a `struct ListNode*`). Swap the nodes themselves, not just the values inside them.
+5. Using `malloc` and `realloc`, create an array of initial size `n` with `add()`, `remove()` and `get()` functions.
+   - When you add past the end, reallocate so the array has one more element. Time adding 100000 elements (or more).
+   - Then change the program to double the size instead. Keep both versions, and choose between them with an `if` so you do not lose the first. Time it again. What do you observe?
+6. **Signed versus unsigned sizes: confirm a real vulnerability.** Every size you used above was an `int`. The C library uses `size_t`, an *unsigned* type, for the sizes of `malloc`, `memcpy` and `strncpy`. Here is why, in a simplified version of a real bug in the FreeBSD kernel. Watch the short video first:
 
-1. Define an `int*` pointer variable, and create an array of 10 integers using `malloc()`.  Then, assign values to that array, print their values, and `free()` the integers.
+   <iframe width="560" height="315" src="https://www.youtube.com/embed/14q9KLkbRT8" title="Every Developer Should Know This Type Of Bug" frameborder="0" allowfullscreen></iframe>
 
-2. Using `malloc`, create a `char**` pointer that contains 10 `char*`'s.  
-    * In a loop, initialize each of the 10 `char*`'s in a loop to a char array (a `char*`) of size 15
-    * Initialize each to a word of your choice using the `strncpy` function (don't forget the null terminator \0).
-    * Print each one to the screen using `printf("%s", charptr)`.
-    
-3. Write a function `sort()` that takes in an `int* a` and `int size`, and sorts the array using pointer arithmetic.  You may select and use any sorting algorithm that you like, but your array must be created using `malloc`.  Array accesses must be manually computed, that is: `*(x+3)` instead of `x[3]`.
+   The kernel lets a user program copy *at most* some number of bytes out of a fixed 1 KB buffer. A simplified version of the safeguard:
 
-4. Modify the sort program you just created to take in a linked list of structs that you create (with a `int data` element, and a `struct ListNode*`), and sort the linked list. Note that you should swap the actual nodes and not just the values within those nodes.
+   ```c
+   #include <string.h>
 
-5. Finally, write a program that, using `malloc` and `realloc`, creates an array of initial size `n`.  
-    * Write `add()`, `remove()` and `get()` functions for your array.  
-    * When adding beyond the end of the array, reallocate space such that the array contains one more element.  
-    * Time your program for adding 100000 elements (or more).  
-    * Finally, modify the program such that it increases in size by a factor of 2 times the previous size (use an `if` statement to select between doubling and increasing by 1, so that you don't lost your previous work).  Time it again.  What do you observe?
+   char kbuf[1024];   // the only region the user is allowed to read
 
-6. **Signed vs. unsigned sizes: confirm a real vulnerability.**  Every size you passed above (`int size` in your `sort()`, the array lengths) was an `int`.  The C library never does this: `malloc`, `memcpy`, and `strncpy` all take their sizes as `size_t`, an *unsigned* type.  This part shows why, using a simplified version of a real bug found in the FreeBSD kernel.  Watch the short video below first:
+   void copy_from_kernel(void* dst, int len) {
+       int max = sizeof(kbuf);                    // 1024, kept in a signed int
+       int safe_len = (len > max) ? max : len;    // "never copy more than 1024"
+       memcpy(dst, kbuf, safe_len);               // but memcpy's size is a size_t (unsigned)
+   }
+   ```
 
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/14q9KLkbRT8" title="Every Developer Should Know This Type Of Bug" frameborder="0" allowfullscreen></iframe>
+   - Build a small program around this function. Fill `kbuf` with a known pattern and put a second array, `secret`, right after it with a different pattern, so you can tell when a copy runs past the end.
+   - Call it with a sensible `len` such as `64` and confirm it works. Then **call it with a negative `len`, such as `-1`.** Print `safe_len` and see how many bytes get copied. Running under `valgrind`, or compiling with `-fsanitize=address`, makes the over-read obvious. Without them you will see the `secret` bytes or a crash.
+   - **Trace what happens to the `len > max` check when `len` is negative, and what value `memcpy` receives as its size.**
+   - In your readme, **explain why it is unsafe to declare a size as `int` instead of `size_t`.** Use the two's complement pattern of `-1` and what that same pattern means as an unsigned `size_t` (recall the number systems material). Then fix the function so the bug cannot happen, and explain why the fix works.
 
-    The kernel lets a user program copy *at most* some number of bytes out of a fixed 1&nbsp;KB buffer, and must never copy more.  A simplified version of the safeguard:
+   *Hint: `sizeof` already returns a `size_t`. Change `int max` to `size_t max` and rerun the negative test. The comparison changes. Is that alone a complete fix?*
 
-    ```c
-    #include <string.h>
+### Testing
 
-    char kbuf[1024];   // the only region the user is allowed to read
-
-    void copy_from_kernel(void* dst, int len) {
-        int max = sizeof(kbuf);                    // 1024, kept in a signed int
-        int safe_len = (len > max) ? max : len;    // "never copy more than 1024"
-        memcpy(dst, kbuf, safe_len);               // but memcpy's size is a size_t (unsigned)
-    }
-    ```
-
-    * Build a small program around this function.  Fill `kbuf` with a known pattern, and place a second array right after it (call it `secret`) filled with a *different* pattern, so you can tell if a copy ran past the end of `kbuf`.
-    * Call `copy_from_kernel` with a sensible positive `len` (say `64`) and confirm it behaves.  Then **call it with a negative `len`, such as `-1`.**  Print `safe_len`, and observe how many bytes actually get copied (running under `valgrind` or with AddressSanitizer, `-fsanitize=address`, makes the over-read obvious; otherwise you will see the leaked `secret` bytes or a crash).
-    * **Trace what happens to the `len > max` check when `len` is negative, and what value `memcpy` actually receives as its size.**  Confirm the bug: the "safe" length passes the check and is then reinterpreted as an enormous unsigned number.
-    * In your readme, **explain why it is unsafe to declare a size as `int` instead of `size_t`.**  Reference the two's-complement bit pattern of `-1` and what that same pattern means when read as an unsigned `size_t` (recall the number-systems material).  Then fix the function so the bug cannot happen, and explain why your fix works.
-
-    *Hint: `sizeof` already returns a `size_t`.  Try changing `int max` to `size_t max` and re-running your negative-length test -- note how the comparison's behavior changes, and decide whether that alone is a complete fix.*
-
-### Testing Your Work
-
-Write a small unit test for each function as you go -- a `sort()` test with an already-sorted array, a reverse-sorted array, and a one-element array will catch most pointer arithmetic bugs, and `assert` from `assert.h` is all you need (see the readings above).  Automate the build with your Makefile, and consider adding a `make test` target that compiles and runs your tests so that one command verifies everything before you submit.  Part 6's test is a *negative* one: your fixed `copy_from_kernel` should refuse (or safely clamp) a negative length instead of copying `SIZE_MAX` bytes.
+Write a small test for each function as you go, using `assert` from `assert.h`. For `sort()`, an already sorted array, a reversed array and a one-element array catch most pointer mistakes. Add a `make test` target to your Makefile that builds and runs the tests. Part 6's test is a negative one: your fixed `copy_from_kernel` should refuse or clamp a negative length, not copy `SIZE_MAX` bytes.
 
 ## What to Turn In
 
-- **Files:** the C source file(s) for all six parts, a `Makefile`, your tests, and a readme with your solution description, how to build and run it, your timing results, and your explanation of the signed versus unsigned bug.
-- **Where and format:** Upload one zip file to Canvas. The readme can be text, Markdown, or PDF.
-- **Naming:** Name the build file `Makefile`. Name your other files clearly and use the same convention throughout. The page does not specify other file names.
-- **Leave out:** compiled binaries, object files, sanitizer or valgrind logs, IDE or OS files, and old copies of your work. Never include secrets, passwords, or personal data.
+Upload one zip file to Canvas with:
+
+- the C source for all six parts, and your tests
+- a file named `Makefile`
+- a readme (text, Markdown or PDF) with your solution description, how to build and run, your timing results, and your explanation of the signed versus unsigned bug
+
+Name the other files clearly and use one convention throughout. Leave out compiled binaries, object files, valgrind or sanitizer logs, IDE or operating system files, old copies, and anything secret or personal.
+
+## How It Is Graded
+
+The rubric at the bottom of this page has one row for each requirement above, plus rows for turning the work in on time, documenting it, including every file, leaving out extras, organizing it and naming it well. If your work matches every Proficient entry, you have full credit.
+
+## Self-Check
+
+- Every `malloc` has a `NULL` check and a matching `free`. Run `valgrind` or build with `-fsanitize=address` and look for leaks and bad accesses.
+- `sort()` passes the sorted, reversed and one-element tests, and uses `*(x+i)` for every access.
+- Your readme gives the time for adding 100000 elements both ways, and a sentence on the difference.
+- A negative `len` copies nothing, or is clamped, in your fixed function.
+- `make` and `make test` work in a fresh copy of the folder.
