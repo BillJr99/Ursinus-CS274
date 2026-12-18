@@ -5,6 +5,10 @@ title: "CS274: Computer Architecture - Participation Self Assessment"
 
 
 info:
+  purpose: "A self-assessment is a chance to look at your own work in the course the way someone else would. You write one several times this term, and each builds on the areas you named in your Pre-Assessment."
+  tilt:
+    task: "Write about one page that works through the considerations below, refers back to your Pre-Assessment, and ends with a grade for yourself out of 10."
+    criteria: "I look for honest, specific reflection on each consideration, a clear tie to your Pre-Assessment, and a grade you justify. The rubric below lists every item."
   coursenum: CS274
   points: 10
   rubric:
@@ -57,11 +61,11 @@ info:
       progressing: "A grade is stated with a thin link to the evidence"
       proficient: "States a grade out of 10 and the evidence above supports it"
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "6 to 10 days late, or not submitted"
-      beginning: "3 to 5 days late (30% to 50% off)"
-      progressing: "1 or 2 days late (10% to 20% off)"
-      proficient: "Submitted by the due date"
+      description: "On time"
+      preemerging: "Not submitted before it locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before it locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "Not submitted in Canvas, or cannot be opened"
@@ -75,7 +79,7 @@ info:
       progressing: "Mostly clear, with some gaps"
       proficient: "Clear complete sentences, about a page or more as needed"
     - weight: 4
-      description: "All required parts included"
+      description: "All required files included"
       preemerging: "Only one part is present"
       beginning: "Two or three parts are missing"
       progressing: "One part is missing"
@@ -87,13 +91,13 @@ info:
       progressing: "A stray item is attached"
       proficient: "Only the self-assessment is submitted"
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "No structure"
       beginning: "Order is hard to follow"
       progressing: "Order is mostly clear"
       proficient: "Considerations appear in a logical order, then the grade"
     - weight: 3
-      description: "Naming"
+      description: "Properly named"
       preemerging: "Not identifiable"
       beginning: "Both the title and your name are missing"
       progressing: "The name or title is missing"
@@ -104,27 +108,39 @@ tags:
   
 ---
 
-At various times during the course, you will be asked to write a brief self-assessment \[[^1]\] (one page is fine, though there is no limit) that includes a grade on your performance to date (out of the number of points given here).
+## What to Do
 
-## Self-Assessment
+Write about one page (more if you need it) in typed text.
 
-During each self-assessment, you should evaluate and provide a grade on your performance in light of the areas you highlighted in the [Pre-Assessment](./PreAssessment) stage.  Areas to consider in your self-evaluation might include some or all of the following items (and beyond) \[[^1]\]:
+1. Reread your [Pre-Assessment](./PreAssessment). Say how you did on the areas you named there.
+2. Work through the considerations below. A sentence or two on each, with an example, is enough. Add your own if something matters that is not listed.
 
-* Completing your work on-time
-* Showing up regularly
-* Participation, including the quality of your contributions in Zoom, on Canvas, in both small group and big group discussions, listening and note-taking as well as speaking; the quality of your written work, including reflections and activity question prompts
-* How happy you are with your performance and the effort you put in
-* The extent to which you engaged deeply with the readings and class discussions
-* Your role in contributing to your classmates’ learning, including asking questions and active listening
-* What this class has led you to question, realize, and/or understand
+   - Completing your work on time
+   - Showing up regularly
+   - Participation, including the quality of your contributions in class, on Canvas, and in small and large group discussions; listening and note-taking as well as speaking; and the quality of your written work, including reflections and activity prompts
+   - How happy you are with your performance and the effort you put in
+   - How deeply you engaged with the readings and class discussions
+   - Your role in your classmates' learning, including asking questions and listening
+   - What this class has led you to question, realize or understand
 
-The grade you assign should be based on your ability to speak to the considerations above and in your pre-assessment.  The grade you assign will be the grade recorded for these activities unless there is a significant disparity between the assessment and your observed classroom performance.  To do this honestly, and not overly harshly, consider your evaluation from a third-person perspective: how might you evaluate yourself if you observed your activities and behaviors from another's perspective?  Have you contributed to the class in ways that has enhanced someone else's learning experience?  Have you engaged with others in ways that has enhanced your own learning experience?
+3. End with the grade you give yourself out of 10, and explain it with the points above.
+
+Be honest, and not overly harsh. Imagine you are watching someone else's behavior in this class. Has this person made it easier for others to learn? Have they engaged in ways that helped their own learning?
+
+The grade you assign is the grade I record, unless it differs a great deal from what I observe in class.
 
 ## What to Turn In
 
-- **Files:** one self-assessment of about a page (more if you need it) that works through the considerations listed above, refers back to your pre-assessment, and ends with the grade you give yourself out of 10 points.
-- **Where and format:** Submit it as one entry in Canvas, as typed text or a short PDF.
-- **Naming:** Give it a clear title, such as `Self-Assessment`, and put your name on it.
-- **Leave out:** everything except the self-assessment. Never include secrets, passwords, or personal data.
+Submit one entry in Canvas, as typed text or a short PDF. Give it a clear title such as `Self-Assessment` and put your name on it. Include only the self-assessment.
 
-[^1]: This evaluation is adapted heavily from materials provided courtesy of Dr. Abby Kluchin
+## How It Is Graded
+
+The rubric at the bottom of this page has one row for each consideration, one for tying it to your Pre-Assessment and one for the grade, plus rows for turning the work in on time, clarity, including every part, leaving out extras, organizing it and naming it. If your work matches every Proficient entry, you have full credit.
+
+## Self-Check
+
+- You mention each consideration, with an example.
+- You refer to the areas from your Pre-Assessment by name.
+- Your grade is a number out of 10, and a sentence explains it.
+
+This evaluation is adapted heavily from materials provided courtesy of Dr. Abby Kluchin.
