@@ -5,6 +5,10 @@ title: "CS274: Computer Architecture - Cache Simulator"
 
 
 info:
+  purpose: "A cache hides how slow memory is, and its settings decide how well it works. In this assignment you build a two-level cache simulator that splits addresses into tag, index and offset, supports set associativity, replaces blocks by least recently used (LRU) and writes back dirty blocks. Changing one setting and watching the hit rate move shows why the memory system is designed the way it is."
+  tilt:
+    task: "Write a program that reads a trace of reads and writes and simulates an L1 cache, an L2 cache and main memory with a size, associativity and block size the user chooses. Add unit tests, a Makefile and answers to six groups of textbook questions."
+    criteria: "I look for correct hits, misses, LRU replacement and write-back, a configurable cache, tests with known results, a Makefile that builds, runs and tests, and written answers that show each step. The rubric below lists every item."
   coursenum: CS274
   points: 100
   goals:
@@ -96,11 +100,11 @@ info:
       progressing: "An example run is shown without its configuration"
       proficient: "The readme shows one example run with its configuration and its output explained"
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
-      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
-      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
-      proficient: "Submitted on or before the due date and time, with no late penalty"
+      description: "On time"
+      preemerging: "Not submitted before it locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before it locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "You did not submit where the assignment says (for example, you emailed it or shared a link nobody can open), or the submission cannot be opened"
@@ -108,7 +112,7 @@ info:
       progressing: "You submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a duplicate submission, or a missing team member name"
       proficient: "Submitted once in Canvas, with source files, a Makefile, and a readme; every link and attachment opens without asking for permission"
     - weight: 6
-      description: "Documentation"
+      description: "Documented"
       preemerging: "There is no readme, report, or comments, or they do not relate to the work you submitted"
       beginning: "The documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run your work"
       progressing: "The documentation covers most of what the assignment asks (the comments and the readme), but it leaves out one expected item or one step needed to build and run your work"
@@ -126,13 +130,13 @@ info:
       progressing: "You included one or two stray items (for example, one build artifact, an editor file, or an old copy)"
       proficient: "The submission contains only what was asked for: no compiled binaries, object files, the build directory, IDE or OS files (such as .DS_Store or .vscode), virtual environments, or old copies, and no secrets, passwords, or personal data"
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "Nothing is organized: everything is in one place or one block, so the grader cannot tell what is what"
       beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
       progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
       proficient: "Cache levels share a common structure or class rather than duplicate code, and files are ordered trace parser, cache, main"
     - weight: 3
-      description: "Naming"
+      description: "Properly named"
       preemerging: "Names ignore the assignment and follow no consistent convention, so files cannot be told apart by name"
       beginning: "Several names ignore the assignment, the convention changes from file to file, or names are vague (x, temp, file1, final2)"
       progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
@@ -163,60 +167,69 @@ tags:
 
 ---
 
-### Purpose
+## What to Do
 
-This assignment turns the cache concepts from our activities -- tag/index/offset address decomposition, set associativity, LRU replacement, and write-back with dirty bits -- into a working simulator you can experiment with.  Building the memory hierarchy yourself makes visible why cache configuration changes hit rates, which is the central performance story of the memory system unit.
+1. Review the [Cache activity](../Activities/Cache). Split two addresses into tag, index and offset by hand for a small cache, and mark each hit or miss.
+2. Read a trace file with one memory access per line:
 
-### Task
+   ```
+   read 8
+   read 2012
+   write 564
+   ```
 
-Read a text file of the following format:
+3. Let the user choose the overall size, the set associativity and the number of words per block.
+4. Simulate L1, L2 and main memory. On a read, look in L1 using the index and tag. On a miss, try L2, then main memory.
+5. When L2 or main memory supplies the value, copy it into L2 and L1. Replace the least recently used block in a full set.
+6. Write back. When a block is replaced, write it to the next level down (L1 to L2, L2 to main memory) if and only if it has been written to, which makes it dirty.
+7. Write unit tests for the parts you can check by hand: the function that splits an address (use the examples from the activity) and your LRU update on a short sequence.
+8. Write a `Makefile` that builds and runs the simulator, with a `make test` target that runs a small trace whose hits and misses you know.
+9. Write your readme and answer the questions below.
 
-```
-read 8
-read 2012
-write 564
-```
+### Written Questions
 
-Each line of text simulates a memory access to a given address.  Write a program that simulates L1 cache, L2 cache, and main memory.
+The readme and the textbook questions are worth 20 points together. A complete answer shows:
 
-On a read, you should start at L1 cache and identify the address stored at a particular index given its tag.  If it is a hit, return the value.  If it is a miss, move on to the next level of cache, and then to main memory.
+| Item | Points | A complete answer shows |
+| ---- | ------ | ----------------------- |
+| Readme | 5 | Your design, how to build, run and test with `make`, and an example run with its cache configuration |
+| Question 5.1 | 2.5 | Each part answered in terms of the locality the code shows, with the references identified |
+| Question 5.2 | 2.5 | Each address split into tag, index and offset, each reference labeled hit or miss, and the work shown |
+| Question 5.5 | 2.5 | The bits per field, total bits and block placement, with the arithmetic |
+| Questions 5.6.2 and 5.6.3 | 2.5 | The reference stream worked one access at a time, with the cache contents after each |
+| Questions 5.10.1, 5.10.2 and 5.10.4 | 2.5 | The miss rate and performance arithmetic, with units |
+| Question 5.11 | 2.5 | Each reference's set, hit or miss, and replacement decision |
 
-If you hit at L2 or retrieve from main memory, copy the value to the appropriate location in L2 and L1 cache.  Use a least-recently-used strategy to replace cache blocks.
+The questions are from Patterson and Hennessy.
 
-You will use a write-back strategy such that, on cache replacement, you should write the value to the next lowest level of memory (for example, L2 from L1, or main memory from L2), if **and only if** the value has been written to (also know as being "dirty").
+Hints:
 
-Allow the user to configure your cache using user inputs for the overall size, set associativity, and number of words per block.  
-
-### Testing Your Work
-
-Write small unit tests for the pieces you can check by hand: a function that splits an address into tag, index, and offset for a given configuration is easy to assert against worked examples from the Cache Activity, as is your LRU update logic on a short access sequence.  Automate your build and test runs with a Makefile (see the readings above) -- a `make test` target that runs your simulator against a small trace with a known hit/miss sequence will save you a great deal of debugging time.
+- **5.1:** Mark each reference as temporal locality (the same location again) or spatial locality (a neighbor). Loop indices and sequential array accesses are the clues.
+- **5.2:** Find the offset and index bits from the block size and the number of sets, then split each address. One table row per reference (tag, index, hit or miss) is the clearest answer, and it is what your simulator does.
+- **5.5:** Go from the cache parameters to the field widths, then add up the storage, including the tag, valid and dirty bits.
+- **5.6.2 and 5.6.3:** Draw the cache after each access, and note which block sits at each index and when it leaves. Check your drawing against your program.
+- **5.10.x:** Write each answer in terms of miss rate, miss penalty and hit time, and carry the units (cycles, ns) through each step.
+- **5.11:** Redo the stream with the given associativity. Find each address's set, apply LRU inside the set, and record hits, misses and evictions. Your simulator can confirm it.
 
 ## What to Turn In
 
-- **Files:** your simulator source file(s) (a trace parser, the cache, and a main program), a `Makefile` that builds and runs it (a `make test` target is encouraged), your unit tests, a sample trace file, and a readme describing your design, how to build and run it with `make`, an example run with its cache configuration, and your answers to the textbook questions (5.1, 5.2, 5.5, 5.6.2 through 5.6.3, 5.10.1, 5.10.2, 5.10.4, and 5.11).
-- **Where and format:** Upload one zip file to Canvas. The readme can be text, Markdown, or PDF.
-- **Naming:** Name the build file `Makefile`. Name your other files clearly and use the same convention throughout. The page does not specify other file names.
-- **Leave out:** compiled programs, object files, the build directory, IDE or OS files such as `.DS_Store` or `.vscode`, virtual environments, and old copies of your work. Never include secrets, passwords, or personal data.
+Upload one zip file to Canvas with:
 
-### Written Questions: Points and Hints
+- your simulator source (a trace parser, the cache and a main program), and your unit tests
+- a file named `Makefile`
+- a sample trace file
+- a readme (text, Markdown or PDF) with your design, how to build, run and test, an example run, and your textbook answers
 
-The Writeup, Textbook Questions, and Submission criterion is worth 20 points, allocated as follows:
+Name the other files clearly and use one convention throughout. Leave out compiled programs, object files, build folders, IDE or operating system files, virtual environments, old copies, and anything secret or personal.
 
-| Item | Points | A complete answer shows... |
-| ---- | ------ | -------------------------- |
-| Readme writeup | 5 | A description of your simulator's design, how to build and run it via the Makefile, and an example run with its cache configuration |
-| Textbook Question 5.1 | 2.5 | Each part answered in terms of the locality concepts the code exhibits, with the relevant references identified |
-| Textbook Question 5.2 | 2.5 | The address broken into tag, index, and offset bits for the given cache, with each reference labeled hit or miss and the work shown |
-| Textbook Question 5.5 | 2.5 | The cache geometry computations (bits per field, total bits, block placement) with the arithmetic shown |
-| Textbook Questions 5.6.2-5.6.3 | 2.5 | The requested cache behavior worked reference-by-reference, showing the resulting cache contents |
-| Textbook Questions 5.10.1, 5.10.2, and 5.10.4 | 2.5 | The miss-rate/performance arithmetic written out, with units, for each subpart |
-| Textbook Question 5.11 | 2.5 | The set-associative analysis with each reference's set assignment, hit/miss labeling, and replacement decisions shown |
+## How It Is Graded
 
-**Hints**
+The rubric at the bottom of this page has one row for each requirement above, plus rows for turning the work in on time, documenting it, including every file, leaving out extras, organizing it and naming it well. If your work matches every Proficient entry, you have full credit.
 
-* **5.1:** Classify each memory reference in the given code by whether repeated accesses are to the same location (temporal locality) or to neighboring locations (spatial locality); loop indices and sequential array accesses are your signposts.
-* **5.2:** First compute how many bits form the offset and index from the block size and number of sets, then split each address; a table with one row per reference (tag / index / hit or miss) is the clearest presentation and mirrors exactly what your simulator does.
-* **5.5:** Work from the cache parameters to the bit widths of each field, then total the storage including tags and valid (and dirty) bits -- the same bookkeeping your simulator's data structures must hold.
-* **5.6.2-5.6.3:** Simulate the reference stream by hand, drawing the cache contents after each access; keep track of which block occupies each index and when it is evicted.  You can check your hand simulation against your program.
-* **5.10.1, 5.10.2, 5.10.4:** These are arithmetic questions: express each answer in terms of miss rate, miss penalty, and hit time, and carry the units (cycles, ns) through each step so the final expression is dimensionally consistent.
-* **5.11:** Redo the reference stream under the given associativity: compute each address's set, apply LRU within the set, and record hits, misses, and evictions -- another sequence your own simulator can confirm.
+## Self-Check
+
+- Reading the same address twice gives a miss, then a hit.
+- A direct-mapped cache with two addresses that share an index misses every time they alternate. Raising the associativity to 2 turns those misses into hits.
+- A block written once and then replaced shows up in the next level down. A block that was only read does not.
+- Each answer to 5.2, 5.6 and 5.11 labels every reference.
+- `make test` passes in a fresh copy of the folder.
