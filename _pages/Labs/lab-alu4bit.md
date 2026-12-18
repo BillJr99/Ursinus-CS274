@@ -158,14 +158,14 @@ For the 1-bit ALU port maps, you should wire:
 
 ### Wiring Signals Individually
 
-Let's make the "four port maps" approach concrete.  Suppose your 1-bit ALU from the last lab has ports `a`, `b`, `carryin`, `bInvert`, `op`, `z`, `carryout`, `zero`, `less`, and `overflow`.  Inside your `ALU4` architecture, declare the internal signals for the results and the ripple-carry chain:
+Suppose your 1-bit ALU has the ports `a`, `b`, `carryin`, `bInvert`, `op`, `z`, `carryout`, `zero`, `less` and `overflow`. Declare the internal signals for the results and the ripple-carry chain:
 
 ```vhdl
 signal results : std_logic_vector(3 downto 0);
 signal carry   : std_logic_vector(4 downto 0);  -- carry(0) in, carry(4) out
 ```
 
-The key idea is exactly the one you used to chain two half adders into a full adder: the carry **out** of each slice becomes the carry **in** of the next.  With a 5-bit `carry` vector, slice `i` reads `carry(i)` and writes `carry(i+1)`, so the whole chain is just consistent indexing.  Here are slices 0 and 1 spelled out with named association (slices 2 and 3 follow the same pattern):
+The carry out of each slice is the carry in of the next, as in the full adder. Slice `i` reads `carry(i)` and writes `carry(i+1)`. Slices 0 and 1 are spelled out here, and slices 2 and 3 follow the same pattern:
 
 ```vhdl
 slice0: alu1bit port map (
@@ -189,18 +189,16 @@ slice1: alu1bit port map (
 );
 ```
 
-Line by line, notice:
+* In `a => a(0)`, the left side is the 1-bit ALU's port and the right side is bit 0 of the 4-bit input. VHDL keeps them apart because the left of `=>` is always the component's port.
+* `carry(1)` is an output of slice 0 and an input of slice 1. That shared signal is the wire between the slices.
+* `bInvert` and `op` are not per-bit, so the same wire fans out to all four slices.
+* Map unused per-slice outputs (`zero`, `less`, `overflow` on the middle slices) to `open`, which leaves the pin disconnected, or to throwaway signals.
 
-* `a => a(0)` - the left side is the 1-bit ALU's *port* named `a` (a single `std_logic`); the right side is bit 0 of the 4-bit ALU's *input vector* also named `a`.  The names coincide, but VHDL keeps them straight because the left of `=>` always refers to the component's formal port.
-* `carryin => carry(0)` / `carryout => carry(1)` in slice 0, then `carryin => carry(1)` in slice 1 - `carry(1)` appears as an **output** of slice 0 and an **input** of slice 1.  That shared signal is the physical wire connecting the two slices, just like the `signal x` trick from the adder lab.
-* `bInvert => bInvert` and `op => ALUOp` - control inputs aren't per-bit; the same wire fans out to all four slices so they all do the same operation.
-* The unused per-slice outputs (`zero`, `less`, `overflow` on the middle slices) can be mapped to `open` (VHDL's keyword for "leave this output pin disconnected"), or to throwaway signals.
-
-Finally, connect the chain's endpoints to the outside world: wire `carry(0)` from your ALU-level carry-in (after the subtraction modification below, from `bInvert`), and `CarryOut <= carry(4);` at the top, along with `result <= results;`.
+Connect the chain's ends to the outside: `carry(0)` from your ALU-level carry-in (after the subtraction modification below, from `bInvert`), then `CarryOut <= carry(4);` and `result <= results;`.
 
 ### Using for ... generate
 
-Those four port maps are identical except for the index - which is exactly the situation `for ... generate` exists for.  Here is the generate version:
+The four port maps differ only in the index, which is what `for ... generate` is for:
 
 ```vhdl
 gen_alu: for i in 0 to 3 generate
@@ -216,16 +214,13 @@ gen_alu: for i in 0 to 3 generate
 end generate;
 ```
 
-Line by line:
+1. The label `gen_alu:` is required on a generate statement.
+2. This is not a runtime loop. The compiler evaluates `i` while elaborating and stamps out four copies of the `alu1bit` hardware, as if you had written the port maps by hand. All four slices exist and run in parallel. VHDL describes hardware, not a program that runs top to bottom.
+3. Each copy is labelled `slice` plus its index, so GTKWave's SST panel shows `gen_alu(0).slice`, `gen_alu(1).slice`, and so on.
+4. Only the vector indices change between copies. `carry(i+1)` is computed at compile time, so it is legal and costs nothing.
+5. End with `end generate;` (or `end generate gen_alu;`).
 
-1. `gen_alu: for i in 0 to 3 generate` - the label (`gen_alu:`) is **required** on a generate statement (unlike most VHDL statements, you can't omit it).  `i` is the generate parameter, ranging over 0 through 3.
-2. Crucially, this is **not a runtime loop**.  `i` is evaluated at *elaboration* (compile) time: the compiler literally stamps out four separate copies of the `alu1bit` hardware, one per value of `i`, exactly as if you had written the four port maps by hand.  Nothing "iterates" while the circuit runs - all four slices exist simultaneously and operate in parallel.  (This is a good mental checkpoint: VHDL describes *hardware*, not a program that executes top to bottom.)
-3. `slice: alu1bit port map (...)` - each stamped-out copy gets the label `slice`, automatically disambiguated by index (you'll see `gen_alu(0).slice`, `gen_alu(1).slice`, ... in GTKWave's SST panel).
-4. `a => a(i), b => b(i), z => results(i)` - the only things that vary between copies are the vector indices, which is what makes the loop body writable once.
-5. `carryin => carry(i), carryout => carry(i+1)` - the ripple chain again: copy `i` writes `carry(i+1)`, which copy `i+1` reads.  The `i+1` is computed at compile time, so this is legal and cheap.
-6. `end generate;` - closes the generate block (you may also write `end generate gen_alu;`).
-
-What about the boundary slices?  Slice 0's `carryin` is `carry(0)`, which you connect *outside* the loop to the ALU's overall carry-in (or to `bInvert`, per the subtraction modification below) with a plain concurrent assignment like `carry(0) <= bInvert;`.  Similarly, the top of the chain is read outside the loop: `CarryOut <= carry(4);`.  If the MSB slice needs genuinely different wiring (for example, only slice 3's `overflow` and per-slice carry signals matter for the flag logic), you have two options: keep the uniform loop and simply *use* the signals you need by index (e.g., compute overflow from `carry(3)` and `carry(4)` - nothing requires you to consume every slice's outputs), or write an `if i = 3 generate ... end generate;` block *inside* the outer loop to give the top slice its own port map.  For this lab, indexing into the `carry` vector is the simpler path.
+Connect the boundary outside the loop with plain assignments, such as `carry(0) <= bInvert;` and `CarryOut <= carry(4);`. If the top slice needs different wiring, you can use the signals you need by index (compute overflow from `carry(3)` and `carry(4)`, since nothing requires you to use every slice's outputs), or put an `if i = 3 generate ... end generate;` block inside the loop. For this lab, indexing into `carry` is simpler.
 
 ### Modifications for ALU status flags
 
@@ -250,39 +245,21 @@ Create and use a 4-bit `or` gate, and a `not` gate, to bitwise `or` together all
 
 ### Flag Formulas for the 4-Bit ALU
 
-Here are all four flag formulas in one place, using the `results` and `carry(4 downto 0)` chain naming from above.  (These are the behavioral one-liners; where the lab asks you to build the logic structurally from gates - as with the extra-credit zero flag - the formula tells you exactly which gates to wire.)
-
-**Zero** - the result is zero exactly when no bit is a 1, so OR all the bits ("is any bit set?") and invert:
+The [1-Bit ALU lab](../Labs/ALU1Bit) explains why each flag works, with a truth table for overflow. Here are the same four formulas in the `results` and `carry(4 downto 0)` naming from this page. Where the lab asks you to build a flag from gates, as with the extra-credit zero flag, the formula tells you which gates to wire.
 
 ```vhdl
-zero <= not (results(3) or results(2) or results(1) or results(0));
+zero     <= not (results(3) or results(2) or results(1) or results(0));
+overflow <= carry(3) xor carry(4);   -- carry into the MSB slice xor carry out of it
+negative <= results(3);              -- the sign bit
+CarryOut <= carry(4);                -- the top of the ripple chain
 ```
 
-Worked example: `0101 - 0101` (5 − 5, i.e. `0101 + 1010 + 1`) produces `results = "0000"`; the OR of the bits is 0, so `zero = 1`.  Any other result has at least one 1, making the OR 1 and `zero` 0.
+Check each against a worked case:
 
-**Overflow** - the carry *into* the MSB xor the carry *out of* the MSB.  In the chain naming, the carry into slice 3 is `carry(3)` and the carry out of slice 3 is `carry(4)`:
-
-```vhdl
-overflow <= carry(3) xor carry(4);
-```
-
-Worked example: `0111 + 0001` (7 + 1).  The low bits ripple a carry all the way up, so `carry(3) = 1`; the MSB computes `0 + 0 + 1 = 1` with no carry out, so `carry(4) = 0`.  `1 xor 0 = 1`: overflow - and sure enough the result `1000` reads as −8, not 8.
-
-**Negative (less)** - the sign bit of a two's complement number is its MSB:
-
-```vhdl
-negative <= results(3);
-```
-
-Worked example: `0011 - 0101` (3 − 5) gives `results = "1110"` (−2); `results(3) = 1` correctly reports a negative result, i.e., 3 < 5.  (In this lab's `less` modification, you xor this bit with `ovf` so the answer stays correct even when the subtraction itself overflows.)
-
-**Carry-out** - simply the top of the ripple chain:
-
-```vhdl
-CarryOut <= carry(4);
-```
-
-Worked example: `1111 + 0001` (unsigned 15 + 1) produces `results = "0000"` with `carry(4) = 1` - the answer didn't fit in 4 unsigned bits.  Note that overflow is 0 here (`carry(3) = 1`, `carry(4) = 1`, and `1 xor 1 = 0`): as a *signed* computation this was −1 + 1 = 0, which is perfectly fine.  Carry-out flags unsigned wraparound; overflow flags signed wraparound - the `0111 + 0001` example above shows the opposite case (overflow = 1, carryout = 0).
+* **Zero:** `0101 - 0101` is `0101 + 1010 + 1`, so `results = "0000"` and `zero = 1`.
+* **Overflow:** `0111 + 0001` gives `carry(3) = 1` and `carry(4) = 0`, so overflow is 1 (the result `1000` is -8, not 8).
+* **Negative:** `0011 - 0101` gives `results = "1110"` (-2), so `results(3) = 1`. In this lab's `less` modification you xor this bit with `ovf`, so the answer stays correct when the subtraction itself overflows.
+* **Carry-out:** `1111 + 0001` gives `results = "0000"` and `carry(4) = 1`, but overflow is 0 (`1 xor 1`), because signed -1 + 1 = 0 is correct.
 
 ### Testing the 4-Bit ALU
 
