@@ -5,6 +5,10 @@ title: "CS274: Computer Architecture - 1 Bit ALU Design"
 
 
 info:
+  purpose: "A 1 bit ALU is the building block of every processor's arithmetic unit. In this lab you build one from the adder you already have, add a multiplexor to pick the operation, and add subtraction and status flags. You also see why overflow, zero and less-than each come from one simple gate."
+  tilt:
+    task: "Write and test VHDL for a 3-input AND, a 4-input OR, a 4-to-1 and a 2-to-1 multiplexor, then wire them with your full adder into a 1 bit ALU with a subtraction input and a testbench."
+    criteria: "I look for working components with testbenches, a structural ALU that selects among AND, OR and add, subtraction through a `bInvert` input, correct flag outputs, and a readme that explains how to compile and run. The rubric below lists every item."
   coursenum: CS274
   points: 100
   goals:
@@ -54,11 +58,11 @@ info:
       progressing: "Answers are correct but brief for one flag"
       proficient: "The readme answers the bolded questions, including why overflow is carryIn xor carryOut and how zero and less work"
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
-      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
-      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
-      proficient: "Submitted on or before the due date and time, with no late penalty"
+      description: "On time"
+      preemerging: "Not submitted before it locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before it locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "You did not submit where the assignment says (for example, you emailed it or shared a link nobody can open), or the submission cannot be opened"
@@ -66,7 +70,7 @@ info:
       progressing: "You submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a duplicate submission, or a missing team member name"
       proficient: "Submitted once in Canvas, with the .vhd files and a readme (text, PDF, or Markdown); every link and attachment opens without asking for permission"
     - weight: 6
-      description: "Documentation"
+      description: "Documented"
       preemerging: "There is no readme, report, or comments, or they do not relate to the work you submitted"
       beginning: "The documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run your work"
       progressing: "The documentation covers most of what the assignment asks (the comments and the readme), but it leaves out one expected item or one step needed to build and run your work"
@@ -84,13 +88,13 @@ info:
       progressing: "You included one or two stray items (for example, one build artifact, an editor file, or an old copy)"
       proficient: "The submission contains only what was asked for: no ghdl work libraries (work-obj93.cf), compiled executables, .vcd waveform dumps, editor or OS files, or old copies of the VHDL, and no secrets, passwords, or personal data"
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "Nothing is organized: everything is in one place or one block, so the grader cannot tell what is what"
       beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
       progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
       proficient: "Gates, muxes, adder, and ALU are in separate files with testbenches, and the ALU's port map follows the order of the design diagram"
     - weight: 3
-      description: "Naming"
+      description: "Properly named"
       preemerging: "Names ignore the assignment and follow no consistent convention, so files cannot be told apart by name"
       beginning: "Several names ignore the assignment, the convention changes from file to file, or names are vague (x, temp, file1, final2)"
       progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
@@ -105,6 +109,7 @@ tags:
   - vhdl
 
 ---
+
 
 ### What to Do
 
@@ -143,7 +148,7 @@ When finished with this base design, make the following modification.
 
 #### Testing
 
-Here is an example testbench for the 1-bit ALU (you may need to change the labels to match the ones you used).  It's a good idea to also assert the values of the flag signals like `zero`, `less`, and `overflow`, which is left as an exercise for you.  One pitfall to know about before you name your own ports: `select` is a **reserved word** in VHDL (it's used by the `with ... select` statement), so you can't use it as a port name — that's why the operation-select port below is named `op` instead.  If you ever get a mysterious syntax error on a line that looks fine, check whether you've accidentally used a reserved word (`select`, `in`, `out`, `signal`, ...) as a name.
+Here is an example testbench for the 1-bit ALU (you may need to change the labels to match the ones you used).  It's a good idea to also assert the values of the flag signals like `zero`, `less`, and `overflow`, which is left as an exercise for you.  One pitfall to know about before you name your own ports: `select` is a **reserved word** in VHDL (it's used by the `with ... select` statement), so you can't use it as a port name - that's why the operation-select port below is named `op` instead.  If you ever get a mysterious syntax error on a line that looks fine, check whether you've accidentally used a reserved word (`select`, `in`, `out`, `signal`, ...) as a name.
 
 ```
 library ieee;
@@ -233,16 +238,14 @@ end behavior;
 
 ### Test Bench Walkthrough
 
-If this testbench looks intimidating, don't worry — it follows the exact same recipe as the `and2` testbench from the adder lab, just with more wires.  Let's walk through it piece by piece:
+If this testbench looks intimidating, don't worry - it follows the exact same recipe as the `and2` testbench from the adder lab, just with more wires.  Let's walk through it piece by piece:
 
-1. **`entity alu1bit_tb is ... end alu1bit_tb;`** — the testbench entity has **no ports at all**.  That's on purpose: a testbench isn't a circuit that anyone else wires into; it's the "outside world" that pokes at your circuit.  All of its wiring is internal.
-2. **`component alu1bit ... end component;`** — this component declaration is a copy of the *port list* of the unit under test.  Think of it as a forward declaration (like a function prototype in C): it tells the compiler "an entity named `alu1bit` with these exact ports exists in the work library."  The port names and types here must match your `alu1bit` entity exactly, or elaboration will fail.
-3. **The `signal` declarations** — one local signal per port of the ALU.  Signals are the testbench's "wires": `ta` and `tb` are wires we will drive with test values into the ALU's `a` and `b` inputs; `tcarryin`, `tbInvert`, and `tselect` drive the control inputs; and `tz`, `tcarryout`, `tzero`, `tless`, and `toverflow` are wires we attach to the ALU's *outputs* so we can observe and `assert` on them.  You can't assign a value directly to a component's port — you can only connect a wire to it — which is why every port gets a signal.  (The `t` prefix is just a naming convention meaning "test"; it also keeps the signal names from colliding with the port names.)
-4. **`uut: alu1bit port map (a => ta, b => tb, ...);`** — this instantiates one copy of your ALU (traditionally labeled `uut` for "unit under test") and wires it up.  This is a **named-association** port map: on the **left** of each `=>` is the *formal port name* of the component (`a`, `b`, `carryin`, ...), and on the **right** is the *local signal* (the wire) you're connecting to that port (`ta`, `tb`, `tcarryin`, ...).  Read `a => ta` as "connect port `a` to wire `ta`."  Because each connection is spelled out by name, **the order of the lines doesn't matter** — you could list `z => tz` first and it would work identically.  Contrast this with *positional* association, `port map (ta, tb, tcarryin, ...)`, where the signals are matched to ports purely by position in the list: it's shorter, but one misordered signal silently wires your circuit wrong.  With ten ports, always use named association.
-5. **The stimulus process (`tb_proc: process ... end process;`)** — this is the script that runs the test.  Each test line does three things: **assign** values to the input wires (`ta <= '0'; tb <= '1'; ...`), then **`wait for 30 ns`** to give the simulated hardware time to react — remember, every gate in your design has a 2 ns propagation delay, and the signal has to ripple through several gates (mux, adder, mux again), so we wait comfortably longer than the total delay before looking at the output — and then **`assert`** that the output wire has the expected value, with a `report` message that is printed only if the assertion *fails*.  Silence means passing.
-6. **The final `wait;`** — a process in VHDL restarts from the top forever, like an infinite loop.  A bare `wait;` (with no time or condition) suspends the process permanently, so the tests run exactly once and the simulation ends instead of looping through the test cases for all eternity.
-
-One historical note: an earlier version of this testbench used `select` as the port name and declared signals `carryin`/`bInvert` while port-mapping `tcarryin`/`tbInvert` — two bugs that GHDL happily reports as errors.  The listing above fixes both, but they're exactly the kinds of mistakes you'll make yourself, so it's worth recognizing the error messages now: a reserved word used as an identifier produces a confusing *syntax* error on the port declaration, while a signal-name mismatch produces a "no declaration for `tcarryin`" style error at the port map.
+1. **`entity alu1bit_tb is ... end alu1bit_tb;`** - the testbench entity has **no ports at all**.  That's on purpose: a testbench isn't a circuit that anyone else wires into; it's the "outside world" that pokes at your circuit.  All of its wiring is internal.
+2. **`component alu1bit ... end component;`** - this component declaration is a copy of the *port list* of the unit under test.  Think of it as a forward declaration (like a function prototype in C): it tells the compiler "an entity named `alu1bit` with these exact ports exists in the work library."  The port names and types here must match your `alu1bit` entity exactly, or elaboration will fail.
+3. **The `signal` declarations** - one local signal per port of the ALU.  Signals are the testbench's "wires": `ta` and `tb` are wires we will drive with test values into the ALU's `a` and `b` inputs; `tcarryin`, `tbInvert`, and `tselect` drive the control inputs; and `tz`, `tcarryout`, `tzero`, `tless`, and `toverflow` are wires we attach to the ALU's *outputs* so we can observe and `assert` on them.  You can't assign a value directly to a component's port - you can only connect a wire to it - which is why every port gets a signal.  (The `t` prefix is just a naming convention meaning "test"; it also keeps the signal names from colliding with the port names.)
+4. **`uut: alu1bit port map (a => ta, b => tb, ...);`** - this instantiates one copy of your ALU (traditionally labeled `uut` for "unit under test") and wires it up.  This is a **named-association** port map: on the **left** of each `=>` is the *formal port name* of the component (`a`, `b`, `carryin`, ...), and on the **right** is the *local signal* (the wire) you're connecting to that port (`ta`, `tb`, `tcarryin`, ...).  Read `a => ta` as "connect port `a` to wire `ta`."  Because each connection is spelled out by name, **the order of the lines doesn't matter** - you could list `z => tz` first and it would work identically.  Contrast this with *positional* association, `port map (ta, tb, tcarryin, ...)`, where the signals are matched to ports purely by position in the list: it's shorter, but one misordered signal silently wires your circuit wrong.  With ten ports, always use named association.
+5. **The stimulus process (`tb_proc: process ... end process;`)** - this is the script that runs the test.  Each test line does three things: **assign** values to the input wires (`ta <= '0'; tb <= '1'; ...`), then **`wait for 30 ns`** to give the simulated hardware time to react - remember, every gate in your design has a 2 ns propagation delay, and the signal has to ripple through several gates (mux, adder, mux again), so we wait comfortably longer than the total delay before looking at the output - and then **`assert`** that the output wire has the expected value, with a `report` message that is printed only if the assertion *fails*.  Silence means passing.
+6. **The final `wait;`** - a process in VHDL restarts from the top forever, like an infinite loop.  A bare `wait;` (with no time or condition) suspends the process permanently, so the tests run exactly once and the simulation ends instead of looping through the test cases for all eternity.
 
 ### Deriving the Flag Outputs
 
@@ -250,24 +253,24 @@ Your ALU reports four status flags alongside its result.  Here's where each one 
 
 #### Overflow: `carryIn xor carryOut` of the most-significant bit
 
-In two's complement arithmetic, **overflow** means the true mathematical result doesn't fit in the available bits — e.g., adding two positive numbers and getting a "negative" bit pattern.  The elegant hardware test: overflow occurred exactly when the carry **into** the sign (most-significant) bit differs from the carry **out of** it.
+In two's complement arithmetic, **overflow** means the true mathematical result doesn't fit in the available bits - e.g., adding two positive numbers and getting a "negative" bit pattern.  The elegant hardware test: overflow occurred exactly when the carry **into** the sign (most-significant) bit differs from the carry **out of** it.
 
-Why does that work?  The sign bit is special: a carry *into* it changes the apparent sign of the result, while a carry *out of* it just falls off the end.  If both happen (or neither happens), their effects on the sign are consistent with ordinary arithmetic and the answer is correct.  If exactly *one* happens, the sign bit was corrupted — that's overflow.  Hence `xor`:
+Why does that work?  The sign bit is special: a carry *into* it changes the apparent sign of the result, while a carry *out of* it just falls off the end.  If both happen (or neither happens), their effects on the sign are consistent with ordinary arithmetic and the answer is correct.  If exactly *one* happens, the sign bit was corrupted - that's overflow.  Hence `xor`:
 
 | carryIn (to MSB) | carryOut (of MSB) | overflow | 1-bit example (a + b + carryIn at the MSB position) |
 |:---:|:---:|:---:|:---|
-| 0 | 0 | 0 | `0 + 0 + 0 = 0`, no carry anywhere — fine |
-| 0 | 1 | 1 | `1 + 1 + 0 = 10`: carry out but no carry in — sign corrupted |
-| 1 | 0 | 1 | `0 + 0 + 1 = 1`: carry in but no carry out — sign corrupted |
-| 1 | 1 | 0 | `1 + 1 + 1 = 11`: carry in *and* carry out — consistent, fine |
+| 0 | 0 | 0 | `0 + 0 + 0 = 0`, no carry anywhere - fine |
+| 0 | 1 | 1 | `1 + 1 + 0 = 10`: carry out but no carry in - sign corrupted |
+| 1 | 0 | 1 | `0 + 0 + 1 = 1`: carry in but no carry out - sign corrupted |
+| 1 | 1 | 0 | `1 + 1 + 1 = 11`: carry in *and* carry out - consistent, fine |
 
-Worked 4-bit example: `0111 + 0001` (that is, 7 + 1).  The low three bits generate a carry chain, so the carry *into* the MSB is 1; but `0 + 0 + 1 = 1` at the MSB produces no carry *out* (carryOut = 0).  `1 xor 0 = 1`: overflow!  And indeed, the result `1000` reads as −8 in two's complement — 7 + 1 does not equal −8, so the flag is right.
+Worked 4-bit example: `0111 + 0001` (that is, 7 + 1).  The low three bits generate a carry chain, so the carry *into* the MSB is 1; but `0 + 0 + 1 = 1` at the MSB produces no carry *out* (carryOut = 0).  `1 xor 0 = 1`: overflow!  And indeed, the result `1000` reads as −8 in two's complement - 7 + 1 does not equal −8, so the flag is right.
 
-For your *1-bit* ALU, the "most significant bit" is the only bit, so `overflow <= carryin xor carryout` — but expose it as a pin now so that the 4-bit ALU lab can take it from the top slice.
+For your *1-bit* ALU, the "most significant bit" is the only bit, so `overflow <= carryin xor carryout` - but expose it as a pin now so that the 4-bit ALU lab can take it from the top slice.
 
 #### Zero: NOR of all result bits
 
-The result is zero exactly when *no* result bit is a 1.  `or` is the "is any input 1?" detector: OR-ing all the result bits together yields `1` if *any* bit is set, and `0` only when every bit is 0.  Inverting that gives the zero flag: `zero <= not (all result bits or'd together)` — a NOR.  For the 1-bit ALU this collapses to `zero <= not z`, but build the habit now: for 4 bits it becomes `not (r(3) or r(2) or r(1) or r(0))`.
+The result is zero exactly when *no* result bit is a 1.  `or` is the "is any input 1?" detector: OR-ing all the result bits together yields `1` if *any* bit is set, and `0` only when every bit is 0.  Inverting that gives the zero flag: `zero <= not (all result bits or'd together)` - a NOR.  For the 1-bit ALU this collapses to `zero <= not z`, but build the habit now: for 4 bits it becomes `not (r(3) or r(2) or r(1) or r(0))`.
 
 | result (4-bit example) | OR of bits | zero |
 |:---:|:---:|:---:|
@@ -277,18 +280,18 @@ The result is zero exactly when *no* result bit is a 1.  `or` is the "is any inp
 
 #### Negative / less: the MSB of the result
 
-In two's complement, the most-significant bit *is* the sign bit: `1` means negative.  So the "negative" (or `less`, as in "a − b < 0") flag is simply the MSB of the result — for the 1-bit ALU, `less <= z` (from the subtraction result).  For example, computing `3 − 5` in 4 bits gives `0011 + 1010 + 1 = 1110` (−2): MSB is 1, so `less = 1`, correctly telling us 3 < 5.
+In two's complement, the most-significant bit *is* the sign bit: `1` means negative.  So the "negative" (or `less`, as in "a − b < 0") flag is simply the MSB of the result - for the 1-bit ALU, `less <= z` (from the subtraction result).  For example, computing `3 − 5` in 4 bits gives `0011 + 1010 + 1 = 1110` (−2): MSB is 1, so `less = 1`, correctly telling us 3 < 5.
 
 #### Carry-out: the adder's final carry
 
-`carryout` is just the carry output of your (most significant) full adder, passed straight through to a pin.  Don't confuse it with overflow — they answer different questions.  **Carry-out** signals that the result doesn't fit as an *unsigned* number; **overflow** signals that it doesn't fit as a *signed* (two's complement) number.  They can disagree in both directions:
+`carryout` is just the carry output of your (most significant) full adder, passed straight through to a pin.  Don't confuse it with overflow - they answer different questions.  **Carry-out** signals that the result doesn't fit as an *unsigned* number; **overflow** signals that it doesn't fit as a *signed* (two's complement) number.  They can disagree in both directions:
 
-* `1111 + 0001 = (1)0000` — carryout = 1 (unsigned 15 + 1 = 16 doesn't fit), but overflow = 0 (signed: −1 + 1 = 0, which is exactly right — carry into MSB and carry out of MSB are both 1).
-* `0111 + 0001 = 1000` — carryout = 0, but overflow = 1 (signed 7 + 1 ≠ −8, as we saw above).
+* `1111 + 0001 = (1)0000` - carryout = 1 (unsigned 15 + 1 = 16 doesn't fit), but overflow = 0 (signed: −1 + 1 = 0, which is exactly right - carry into MSB and carry out of MSB are both 1).
+* `0111 + 0001 = 1000` - carryout = 0, but overflow = 1 (signed 7 + 1 ≠ −8, as we saw above).
 
 #### Asserting the Flags in Your Testbench
 
-When you extend the testbench, don't just check `tz` — explicitly `assert` the flag outputs too, in the same style as the existing test lines.  Here are a few examples you can adapt (add them right after a `wait for 30 ns` so the flags have settled):
+When you extend the testbench, don't just check `tz` - explicitly `assert` the flag outputs too, in the same style as the existing test lines.  Here are a few examples you can adapt (add them right after a `wait for 30 ns` so the flags have settled):
 
 ```vhdl
 -- After SUB 1-1 (result should be 0): the zero flag should be set
@@ -313,3 +316,15 @@ assert toverflow = '1' report "overflow flag not set for 1+1";
 - **Where and format:** Upload one zip file to Canvas. The readme can be text, PDF, or Markdown.
 - **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
 - **Leave out:** ghdl work libraries (`work-obj93.cf`), compiled executables, `.vcd` waveform dumps, editor or OS files, and old copies of your VHDL. Never include secrets, passwords, or personal data.
+
+## How It Is Graded
+
+The rubric at the bottom of this page has one row for each requirement above, plus rows for turning the work in on time, documenting it, including every file, leaving out extras, organizing it and naming it well. If your work matches every Proficient entry, you have full credit.
+
+## Self-Check
+
+- Every component passes its own testbench before you use it in the ALU.
+- `ALUOp` selects AND, OR and add, and your testbench checks all three.
+- With `bInvert` set and a carry in of 1, the ALU subtracts: `5 - 3` gives `2`.
+- Your port is not named `select`, which is a reserved word in VHDL.
+- The flag outputs (`zero`, `less`, `overflow`) are asserted in the testbench.
