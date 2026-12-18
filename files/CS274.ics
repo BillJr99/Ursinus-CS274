@@ -118,7 +118,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-027df4ba0809
 DTSTAMP:20250131T000000Z
 DTSTART;VALUE=DATE:20250131
-SUMMARY:CS274 Computer Architecture: Programming Assignment: Number System Conversions Handed Out
+SUMMARY:CS274 Computer Architecture: Programming Assignment: Number Conversions Handed Out
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -163,7 +163,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-027df4ba080e
 DTSTAMP:20250212T000000Z
 DTSTART;VALUE=DATE:20250212
-SUMMARY:CS274 Computer Architecture: Programming Assignment: Number System Conversions First Draft Due
+SUMMARY:CS274 Computer Architecture: Programming Assignment: Number Conversions First Draft Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -190,7 +190,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-027df4ba0811
 DTSTAMP:20250219T000000Z
 DTSTART;VALUE=DATE:20250219
-SUMMARY:CS274 Computer Architecture: Programming Assignment: Number System Conversions Due
+SUMMARY:CS274 Computer Architecture: Programming Assignment: Number Conversions Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -217,7 +217,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-027df4ba0814
 DTSTAMP:20250224T000000Z
 DTSTART;VALUE=DATE:20250224
-SUMMARY:CS274 Computer Architecture: Lab: Implementing if Statements in MIPS Assembly Handed Out
+SUMMARY:CS274 Computer Architecture: Lab: MIPS if Statements Handed Out
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -226,7 +226,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-027df4ba0815
 DTSTAMP:20250226T000000Z
 DTSTART;VALUE=DATE:20250226
-SUMMARY:CS274 Computer Architecture: Written Assignment: Branch and Jump Address Conversion Practice Handed Out
+SUMMARY:CS274 Computer Architecture: Written Assignment: Branch and Jump Practice Handed Out
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -253,7 +253,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-027df4ba0818
 DTSTAMP:20250228T000000Z
 DTSTART;VALUE=DATE:20250228
-SUMMARY:CS274 Computer Architecture: Lab: Implementing if Statements in MIPS Assembly Due
+SUMMARY:CS274 Computer Architecture: Lab: MIPS if Statements Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -289,7 +289,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-027df4ba081c
 DTSTAMP:20250305T000000Z
 DTSTART;VALUE=DATE:20250305
-SUMMARY:CS274 Computer Architecture: Written Assignment: Branch and Jump Address Conversion Practice Due
+SUMMARY:CS274 Computer Architecture: Written Assignment: Branch and Jump Practice Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -352,7 +352,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-027df4ba0823
 DTSTAMP:20250409T000000Z
 DTSTART;VALUE=DATE:20250409
-SUMMARY:CS274 Computer Architecture: Programming Assignment: Floating Point Bit Fields Handed Out
+SUMMARY:CS274 Computer Architecture: Programming Assignment: Float Bit Fields Handed Out
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -388,7 +388,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-027df4ba0827
 DTSTAMP:20250416T000000Z
 DTSTART;VALUE=DATE:20250416
-SUMMARY:CS274 Computer Architecture: Programming Assignment: Floating Point Bit Fields First Draft Due
+SUMMARY:CS274 Computer Architecture: Programming Assignment: Float Bit Fields First Draft Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -433,7 +433,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-027df4ba082c
 DTSTAMP:20250424T000000Z
 DTSTART;VALUE=DATE:20250424
-SUMMARY:CS274 Computer Architecture: Programming Assignment: Floating Point Bit Fields Due
+SUMMARY:CS274 Computer Architecture: Programming Assignment: Float Bit Fields Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -451,7 +451,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-027df4ba082e
 DTSTAMP:20250425T000000Z
 DTSTART;VALUE=DATE:20250425
-SUMMARY:CS274 Computer Architecture: Assignment: Single Cycle Datapath and Control Handed Out
+SUMMARY:CS274 Computer Architecture: Assignment: Single Cycle Datapath Handed Out
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -487,7 +487,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-027df4ba0832
 DTSTAMP:20250501T000000Z
 DTSTART;VALUE=DATE:20250501
-SUMMARY:CS274 Computer Architecture: Assignment: Single Cycle Datapath and Control First Draft Due
+SUMMARY:CS274 Computer Architecture: Assignment: Single Cycle Datapath First Draft Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -523,7 +523,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-027df4ba0836
 DTSTAMP:20250507T000000Z
 DTSTART;VALUE=DATE:20250507
-SUMMARY:CS274 Computer Architecture: Assignment: Single Cycle Datapath and Control Due
+SUMMARY:CS274 Computer Architecture: Assignment: Single Cycle Datapath Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
