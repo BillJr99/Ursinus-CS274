@@ -192,7 +192,7 @@ Use the same components as before (NPN transistors such as the 2N3904 or BC547, 
 
 1. Insert two NPN transistors into the breadboard, a few rows apart, and confirm the emitter, base, and collector pins of each (check the datasheet for your transistor; on the 2N3904, with the flat face toward you, the pins are emitter, base, collector from left to right).
 2. Connect the LED in series with a 330 Ohm current-limiting resistor from the positive supply rail (5V) to the **collector of the first (top) transistor**.  Remember that the short leg of the LED is the ground-facing (cathode) leg, so the short leg should face toward the transistor, not toward 5V.
-3. Connect the **emitter of the first transistor** to the **collector of the second transistor** with a jumper wire.  This puts the two transistors in series.  This connection point is the *intermediate node* -- we will probe it later!
+3. Connect the **emitter of the first transistor** to the **collector of the second transistor** with a jumper wire.  This puts the two transistors in series.  This connection point is the *intermediate node* - we will probe it later!
 4. Connect the **emitter of the second (bottom) transistor** to the ground rail.
 5. Wire the first push button between the 5V rail and one end of a 10 kOhm base resistor; connect the other end of that resistor to the **base of the first transistor**.  This is input **A**.
 6. Wire the second push button and a second 10 kOhm base resistor to the **base of the second transistor** in the same way.  This is input **B**.
@@ -225,7 +225,7 @@ A **logic probe** reads the voltage at any point (or *node*) in a circuit as a l
 
 Touch the probe tip to any node in your circuit: if the LED lights, that node is at a logic 1 (high); if it stays dark, the node is at logic 0 (low).  Try it on the 5V rail (it should light) and the ground rail (it should not).
 
-Now use your probe on the **intermediate node** of your NAND gate -- the connection between the emitter of the first transistor and the collector of the second.  Try all four button combinations and note when this internal node is high or low.  **What do you observe at the intermediate node when only the top button (A) is pressed, and why?**
+Now use your probe on the **intermediate node** of your NAND gate - the connection between the emitter of the first transistor and the collector of the second.  Try all four button combinations and note when this internal node is high or low.  **What do you observe at the intermediate node when only the top button (A) is pressed, and why?**
 
 > **Caution:** Never connect an LED to a node without its current-limiting resistor. Without it the LED draws too much current, burns out, and can damage the circuit you are probing. The resistor also keeps the probe from pulling the node's voltage down enough to change your gate's behavior.
 
@@ -290,7 +290,7 @@ To upload and run:
 3. Choose **Tools > Port** and select the serial port your board is attached to.
 4. Click the **Upload** (right-arrow) button and wait for "Done uploading."
 5. Open the **Serial Monitor** (**Tools > Serial Monitor**) and set the baud rate to **9600** to match the `Serial.begin(9600)` in the sketch.
-6. Watch the four rows print every couple of seconds; all four should say PASS.  If a row says FAIL, note which input combination it is -- that tells you exactly where to look in your wiring!
+6. Watch the four rows print every couple of seconds; all four should say PASS.  If a row says FAIL, note which input combination it is - that tells you exactly where to look in your wiring!
 
 Answer these questions in your writeup:
 
