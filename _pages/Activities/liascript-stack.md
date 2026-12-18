@@ -36,7 +36,7 @@ This is the idea that makes procedures work, so we take it slowly. You will use 
 
 <details><summary>Speaker notes</summary>
 
-Have teams commit to an answer before anyone speaks. The reason has to do with the free space between the two regions, so steer them to ask what happens to that space as each one grows. We met the memory map in the MIPS intro lab.
+Have teams commit to an answer before anyone speaks, and then ask each team what would go wrong with its own answer. We met the memory map in the MIPS intro lab.
 
 </details>
 
@@ -57,7 +57,7 @@ Have teams commit to an answer before anyone speaks. The reason has to do with t
 
 <details><summary>Speaker notes</summary>
 
-The table is a one-page summary, so students should be able to rebuild any row from the first one. Notice that `$sp` moves first, then the store happens. Doing it in the other order overwrites a value that is already there.
+The table is a one-page summary, so students should be able to rebuild any row from the first one. Check the order of the two instructions in each team's answer.
 
 </details>
 
@@ -94,7 +94,7 @@ low addresses
 
 <details><summary>Speaker notes</summary>
 
-Have a team draw this on the board before we reveal the picture. The point to leave them with: all the words one call pushes are popped as a unit when it returns, and that unit is called a stack frame.
+Have a team draw this on the board before we reveal the picture. Use the drawing to introduce the term stack frame (see the glossary).
 
 </details>
 
@@ -106,7 +106,7 @@ Have a team draw this on the board before we reveal the picture. The point to le
 
 <details><summary>Speaker notes</summary>
 
-This is the question people get wrong in the recursion lab. Ask them what a second `jal` does to `$ra`. The rule on the earlier slide is the short answer, but I want them to see why it is true.
+This is the question people get wrong in the recursion lab. Have them trace `$ra` line by line, and ask for a reason rather than a rule.
 
 </details>
 

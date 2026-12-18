@@ -184,15 +184,15 @@ The bands represent the following:
 
 ### Guided Circuit: A NAND Gate from Transistors
 
-Now that you have built a NOT gate and an AND gate, you have all the skills you need to build a NAND gate!  A NAND gate outputs the *complement* of an AND gate: its output is 0 only when *both* inputs are 1, and it is 1 otherwise.  The NAND gate is special because it is **functionally complete**: as the appendix at the bottom of this page shows, any logic function (NOT, AND, OR, XOR, and so on) can be built using only NAND gates.  This is why NAND is sometimes called a "universal gate."
+A NAND gate outputs the complement of an AND gate: the output is 0 only when both inputs are 1. NAND is **functionally complete**, so any logic function can be built from NAND gates alone, as the appendix at the bottom of this page shows. That is why it is called a "universal gate."
 
-The trick is to place **two NPN transistors in series** between the LED (with its pull-up resistor) and ground.  Current can only flow through the LED to ground when *both* transistors are switched on -- that is, when both inputs are high.  When both are on, the output node is pulled down to ground and the LED turns off; otherwise, the output stays high and the LED stays lit.
+Place two NPN transistors in series between the LED (with its pull-up resistor) and ground. When both inputs are high, both transistors are on, the output node is pulled to ground, and the LED turns off. Otherwise the output stays high and the LED stays lit.
 
-Follow these steps, using the same components as before (NPN transistors such as the 2N3904 or BC547, and the 330 Ohm, 1 kOhm, and 10 kOhm resistors):
+Use the same components as before (NPN transistors such as the 2N3904 or BC547, and the 330 Ohm, 1 kOhm and 10 kOhm resistors):
 
 1. Insert two NPN transistors into the breadboard, a few rows apart, and confirm the emitter, base, and collector pins of each (check the datasheet for your transistor; on the 2N3904, with the flat face toward you, the pins are emitter, base, collector from left to right).
 2. Connect the LED in series with a 330 Ohm current-limiting resistor from the positive supply rail (5V) to the **collector of the first (top) transistor**.  Remember that the short leg of the LED is the ground-facing (cathode) leg, so the short leg should face toward the transistor, not toward 5V.
-3. Connect the **emitter of the first transistor** to the **collector of the second transistor** with a jumper wire.  This puts the two transistors in series.  This connection point is the *intermediate node* -- we will probe it later!
+3. Connect the **emitter of the first transistor** to the **collector of the second transistor** with a jumper wire.  This puts the two transistors in series.  This connection point is the *intermediate node* - we will probe it later!
 4. Connect the **emitter of the second (bottom) transistor** to the ground rail.
 5. Wire the first push button between the 5V rail and one end of a 10 kOhm base resistor; connect the other end of that resistor to the **base of the first transistor**.  This is input **A**.
 6. Wire the second push button and a second 10 kOhm base resistor to the **base of the second transistor** in the same way.  This is input **B**.
@@ -217,7 +217,7 @@ Fill in the following truth table as you test.  The **output** column is the LED
 
 ### Guided Circuit: An LED Logic Probe
 
-It is often handy to be able to "peek" at the voltage of any point (or *node*) in a circuit and read it as a logic level.  You can build a simple **logic probe** from just an LED and a resistor:
+A **logic probe** reads the voltage at any point (or *node*) in a circuit as a logic level. Build one from an LED and a resistor:
 
 1. Connect a 330 Ohm resistor in series with an LED on a free area of your breadboard.
 2. Connect the short (cathode) leg of the LED to the ground rail.
@@ -225,13 +225,13 @@ It is often handy to be able to "peek" at the voltage of any point (or *node*) i
 
 Touch the probe tip to any node in your circuit: if the LED lights, that node is at a logic 1 (high); if it stays dark, the node is at logic 0 (low).  Try it on the 5V rail (it should light) and the ground rail (it should not).
 
-Now use your probe on the **intermediate node** of your NAND gate -- the connection between the emitter of the first transistor and the collector of the second.  Try all four button combinations and note when this internal node is high or low.  **What do you observe at the intermediate node when only the top button (A) is pressed, and why?**
+Now use your probe on the **intermediate node** of your NAND gate - the connection between the emitter of the first transistor and the collector of the second.  Try all four button combinations and note when this internal node is high or low.  **What do you observe at the intermediate node when only the top button (A) is pressed, and why?**
 
-> **Caution:** Never connect an LED directly to a circuit node without its current-limiting resistor.  Without the resistor, the LED will draw far too much current, which can burn out the LED and disturb (or damage) the circuit you are probing.  The resistor also keeps the probe from pulling the node's voltage down so far that it changes the behavior of your gate.
+> **Caution:** Never connect an LED to a node without its current-limiting resistor. Without it the LED draws too much current, burns out, and can damage the circuit you are probing. The resistor also keeps the probe from pulling the node's voltage down enough to change your gate's behavior.
 
 ### Bridge: Checking Your Gate with an Arduino
 
-So far, you have tested your NAND gate by hand.  Real hardware engineers automate this: they write a program that drives every input combination and checks the output against the expected value.  This is exactly what a *testbench* does in a hardware description language like VHDL -- and you can build one with an Arduino!
+You have tested your NAND gate by hand. Engineers automate this with a program that drives every input combination and checks the output. That is what a *testbench* does in a hardware description language like VHDL, and an Arduino can run one for you.
 
 Wire it up as follows:
 
@@ -239,7 +239,7 @@ Wire it up as follows:
 2. Connect Arduino digital pin **2** through a 1 kOhm resistor to the base resistor node of input **A** (or directly through the existing 10 kOhm base resistor, replacing the button connection).
 3. Connect Arduino digital pin **3** the same way to input **B**.
 4. Connect the NAND gate's output node (the collector of the first transistor, where the LED resistor attaches) through a 10 kOhm resistor to Arduino digital pin **4**, which we will use as an input.
-5. Connect the Arduino's **GND** pin to your breadboard's ground rail.  This shared ground is essential: without it, the Arduino and your circuit have no common reference for what "0 volts" means, and the readings will be meaningless.
+5. Connect the Arduino's **GND** pin to your breadboard's ground rail. Without this shared ground, the two have no common reference for "0 volts."
 6. Power your breadboard's positive rail from the Arduino's **5V** pin so the whole system shares one supply.
 
 Then upload this sketch:
@@ -290,7 +290,7 @@ To upload and run:
 3. Choose **Tools > Port** and select the serial port your board is attached to.
 4. Click the **Upload** (right-arrow) button and wait for "Done uploading."
 5. Open the **Serial Monitor** (**Tools > Serial Monitor**) and set the baud rate to **9600** to match the `Serial.begin(9600)` in the sketch.
-6. Watch the four rows print every couple of seconds; all four should say PASS.  If a row says FAIL, note which input combination it is -- that tells you exactly where to look in your wiring!
+6. Watch the four rows print every couple of seconds; all four should say PASS.  If a row says FAIL, note which input combination it is - that tells you exactly where to look in your wiring!
 
 Answer these questions in your writeup:
 
@@ -302,12 +302,10 @@ Answer these questions in your writeup:
 
 ### Common Pitfalls
 
-> **Watch out for these frequent mistakes:**
->
-> - **Floating inputs:** An unconnected transistor base (or Arduino input pin) does not read as 0 -- it "floats" and can pick up noise, making your gate behave erratically.  Use pull-down resistors so every input is always at a defined voltage.
-> - **Missing common ground:** The Arduino and the breadboard circuit must share a ground connection.  Without it, `digitalRead` and `digitalWrite` have no shared reference and the test results will be nonsense.
-> - **LED polarity:** The short leg (cathode) of the LED must face ground.  A backwards LED simply will not light, which is easy to mistake for a logic error.
-> - **Resistor values:** Always use the 330 Ohm resistor in series with any LED, and the 10 kOhm resistor into each transistor base.  Too small a base resistor can damage the transistor or the Arduino pin; skipping the LED resistor can burn out the LED.
+> - **Floating inputs:** An unconnected transistor base (or Arduino input pin) does not read as 0. It floats and picks up noise. Use pull-down resistors so every input has a defined voltage.
+> - **Missing common ground:** The Arduino and the breadboard must share a ground, or `digitalRead` and `digitalWrite` give nonsense.
+> - **LED polarity:** The short leg (cathode) faces ground. A backwards LED does not light, which is easy to mistake for a logic error.
+> - **Resistor values:** Put a 330 Ohm resistor in series with every LED and a 10 kOhm resistor into each transistor base. A base resistor that is too small can damage the transistor or the Arduino pin.
 
 ## What to Turn In
 
@@ -315,6 +313,18 @@ Answer these questions in your writeup:
 - **Where and format:** Upload one submission in Canvas: images plus a readme or report as a PDF or Markdown file, or a single zip of those files.
 - **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
 - **Leave out:** unlabeled or blurry photos, duplicate photos, unrelated files, and old copies. Never include secrets, passwords, or personal data.
+
+## How It Is Graded
+
+The rubric at the bottom of this page has one row for each requirement above, plus rows for turning the work in on time, documenting it, including every file, leaving out extras, organizing it and naming it well. If your work matches every Proficient entry, you have full credit.
+
+## Self-Check
+
+- Your NOT gate lights the LED when the input is low, or the reverse, and your notes say which design you built.
+- Your truth tables have a predicted and an observed column, and any difference is explained.
+- Your NAND table is the complement of your AND table.
+- The LED always has its current-limiting resistor, with the short leg to ground.
+- Your readme names the resistor you used at each position.
 
 ---
 
@@ -370,15 +380,3 @@ Equivalent to:
 ```
 
 This example underscores the universality of NAND gates in digital logic design. By applying DeMorgan's Laws, any logical function, no matter how complex, can be implemented solely with NAND gates.
-
-## How It Is Graded
-
-The rubric at the bottom of this page has one row for each requirement above, plus rows for turning the work in on time, documenting it, including every file, leaving out extras, organizing it and naming it well. If your work matches every Proficient entry, you have full credit.
-
-## Self-Check
-
-- Your NOT gate lights the LED when the input is low, or the reverse, and your notes say which design you built.
-- Your truth tables have a predicted and an observed column, and any difference is explained.
-- Your NAND table is the complement of your AND table.
-- The LED always has its current-limiting resistor, with the short leg to ground.
-- Your readme names the resistor you used at each position.

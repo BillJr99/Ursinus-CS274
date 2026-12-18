@@ -35,7 +35,7 @@ This builds on the last two decks. The video of the compile example is linked be
 
 <details><summary>Speaker notes</summary>
 
-Pause the video at each highlight and have teams call out the section before the narration does. The sections to listen for are text, initialized data, uninitialized data, stack and heap.
+Pause the video at each highlight and have teams call out the section before the narration does.
 
 </details>
 
@@ -59,7 +59,7 @@ The key fact is already in the question: two modules, one name, one address. Ask
 
 <details><summary>Speaker notes</summary>
 
-There is no single right answer, and that is the point. This is why the two regions grow toward each other from opposite ends, and share the free space between them.
+Let teams argue before you comment, and ask each team what happens to its program if the split is wrong.
 
 </details>
 
@@ -75,7 +75,7 @@ Hint: the warmup question shows the starting address of each region of a program
 
 <details><summary>Speaker notes</summary>
 
-Read the starting addresses off the warmup together first. Then stress that the program itself never changes: only the number added at load time does.
+Read the starting addresses off the warmup together first. Then ask what changes about the program when it moves, and what does not.
 
 </details>
 

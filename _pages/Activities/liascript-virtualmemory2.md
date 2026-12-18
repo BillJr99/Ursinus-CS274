@@ -49,7 +49,7 @@ Let teams argue about what a good description is. Some will point to the grooves
 
 <details><summary>Speaker notes</summary>
 
-Steer toward two numbers: where the track starts, and how far into it you want to go. Say out loud that the second number does not change when the first one does. That separation is the whole idea behind logical and physical addresses.
+Ask teams to compare answers and to say which of their items would change if the record moved to a different shelf. We come back to this on the last slide.
 
 </details>
 
@@ -61,7 +61,7 @@ Steer toward two numbers: where the track starts, and how far into it you want t
 
 <details><summary>Speaker notes</summary>
 
-If every program had a fixed, known size, we could compute where it starts. Real programs differ in size, so next time we ask what the machine needs to remember instead of a formula.
+Ask whether real programs all have the same size. Next time we ask what the machine needs to remember when they do not.
 
 </details>
 
@@ -73,6 +73,6 @@ If every program had a fixed, known size, we could compute where it starts. Real
 
 <details><summary>Speaker notes</summary>
 
-Name the pieces for them: a logical address is a position within a program, and the starting position of the program in physical memory is added to it. We use that in the next deck with a real compiled program.
+Let teams share their drawings and compare them with the record player. We use these ideas in the next deck with a real compiled program.
 
 </details>

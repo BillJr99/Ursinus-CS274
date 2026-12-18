@@ -123,11 +123,11 @@ tags:
 
 This lab has since been split into the [Adder Design](../Labs/AdderDesign) and [1 Bit ALU](../Labs/ALU1Bit) labs. It stays here as practice: do it after those two, and before the [4 Bit ALU](../Labs/ALU4Bit).
 
-You use [ghdl](http://ghdl.free.fr/download.html) to compile Virtual Hardware Description Language (VHDL) code, which describes circuit wiring for logic components. On macOS, install it with [homebrew](https://brew.sh/): `brew install --cask ghdl gtkwave`. On Linux, use `sudo apt-get install ghdl gtkwave`. These also install the gtkwave system that Windows users download later in this lab.
+This lab uses [`ghdl`](http://ghdl.free.fr/download.html) and `gtkwave`. Install and check them with [Installing the Tools](../Labs/AdderDesign#installing-the-tools) in the Adder Design lab. On macOS, `brew install --cask ghdl gtkwave` installs both. On Linux, run `sudo apt-get install ghdl gtkwave`.
 
 ### Background: VHDL
 
-A basic circuit looks like this. It has two input pins and a single output pin, and its behavior is the formula `a and b` with an optional 2 ns delay that simulates propagation delay.
+The [Adder Design lab](../Labs/AdderDesign#background-vhdl) explains this circuit and its testbench line by line. In short, `and2` has two input pins and one output pin, and `z <= a and b after 2 ns` adds a 2 ns propagation delay.
 
 <!-- run: id=cs274-lab-aludesign-1 viz=wave -->
 ```vhdl
@@ -148,7 +148,7 @@ end;
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS274/viz/#cs274-lab-aludesign-1) <!-- code-viz link -->
 
-To test a circuit, write a `testbench` that applies values you choose. It has no pins of its own. It creates signals for the pins of the circuit it tests (`input` and `output`), imports the `and2` circuit, and starts a process that tests each set of values and asserts the output.
+The testbench has no pins of its own. It creates signals for the pins of the circuit under test, imports `and2`, and runs a process that applies each set of values and asserts the output.
 
 <!-- run: id=cs274-lab-aludesign-2 viz=wave setup=cs274-lab-aludesign-1 -->
 ```vhdl
@@ -225,7 +225,7 @@ end structural;
 
 ### Using ghdl
 
-Compile each vhdl file, and simulate the testbench:
+The workflow and common errors are in [Using ghdl](../Labs/AdderDesign#using-ghdl). Compile each file, then simulate the testbench:
 
 ```
 ghdl -a and2.vhd
@@ -234,13 +234,12 @@ ghdl -e and2_tb
 ghdl -r and2_tb --vcd=waveform.vcd # on some systems, the command may be: ./and2_tb --vcd=waveform.vcd
 ```
 
-This prints the `report` statements in the testbench and writes a waveform timeline. View it with [gtkwave](https://sourceforge.net/projects/gtkwave/):
+This prints the testbench's `report` messages and writes a waveform. View it with `gtkwave` (see [Reading the Waveform](../Labs/AdderDesign#reading-the-waveform-in-gtkwave)):
 
 ```
 gtkwave waveform.vcd
 ```
 
-You may need to zoom in and out of the gtk window to see the whole waveform.
 
 ### The Steps
 
