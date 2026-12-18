@@ -5,6 +5,10 @@ title: "CS274: Computer Architecture - Single Cycle Datapath and Control"
 
 
 info:
+  purpose: "In class we drew the MIPS single cycle datapath on the board. Here you build it in software. Deciding how each instruction flows through the register file, the ALU and memory, and which control signals steer it, shows how hardware runs the assembly you already wrote. It also sets up pipelining, where this same datapath is split into stages."
+  tilt:
+    task: "Write a program that reads a MIPS assembly file and simulates the single cycle datapath and control for add, sub, beq, lw and sw. Add unit tests, a Makefile and answers to five textbook questions."
+    criteria: "I look for correct control signals and results for each instruction, tests of each component, a Makefile that builds, runs and tests, and written answers that show each step. The rubric below lists every item."
   coursenum: CS274
   points: 100
   goals:
@@ -112,11 +116,11 @@ info:
       progressing: "The sums are correct but the critical path is not named"
       proficient: "Latency is summed along each instruction's path with arithmetic shown, and the critical path and clock period are named"
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
-      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
-      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
-      proficient: "Submitted on or before the due date and time, with no late penalty"
+      description: "On time"
+      preemerging: "Not submitted before it locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before it locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "You did not submit where the assignment says (for example, you emailed it or shared a link nobody can open), or the submission cannot be opened"
@@ -124,7 +128,7 @@ info:
       progressing: "You submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a duplicate submission, or a missing team member name"
       proficient: "Submitted once in Canvas, with source files, a Makefile, and a readme; every link and attachment opens without asking for permission"
     - weight: 6
-      description: "Documentation"
+      description: "Documented"
       preemerging: "There is no readme, report, or comments, or they do not relate to the work you submitted"
       beginning: "Documentation is thin: the component comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
       progressing: "Documentation covers most of what the assignment asks (the component comments and the readme), but one expected item is missing or a step needed to build and run the work is left out"
@@ -142,19 +146,19 @@ info:
       progressing: "You included one or two stray items (for example, one build artifact, an editor file, or an old copy)"
       proficient: "The submission contains only what was asked for: no compiled binaries, object files, the build directory, IDE or OS files (such as .DS_Store or .vscode), virtual environments, or old copies, and no secrets, passwords, or personal data"
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "Nothing is organized: everything is in one place or one block, so the grader cannot tell what is what"
       beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
       progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
       proficient: "Components are separate files or classes and the main loop wires them in datapath order (fetch, decode, execute, memory, write back)"
     - weight: 3
-      description: "Naming"
+      description: "Properly named"
       preemerging: "Names ignore the assignment and follow no consistent convention, so files cannot be told apart by name"
       beginning: "Several names ignore the assignment, the convention changes from file to file, or names are vague (x, temp, file1, final2)"
       progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
       proficient: "Files follow the names the assignment specifies; where it specifies none, names follow a reasonable convention of your choosing, applied consistently"
     - weight: 10
-      description: "Use of first-draft feedback"
+      description: "Revision from the first draft"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
       beginning: "The feedback is mentioned, but the revision changes little."
       progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
@@ -184,54 +188,68 @@ tags:
 
 ---
 
-### Purpose
+## What to Do
 
-This assignment asks you to build in software the machine we have been drawing on the board: the MIPS single cycle datapath and its control unit.  Deciding how each instruction flows through the register file, ALU, and memory -- and which control signals steer it -- cements how hardware executes the assembly you wrote earlier in the course, and sets up our study of pipelining, where this same datapath is split into stages.
+Plan on a first draft by its due date, then the finished simulator and readme by the final due date. Use any language you like, and arrays are fine for the registers and memory.
 
-### Task
+1. Review the [Single Cycle activity](../Activities/MIPSSingleCycle). Trace `add $t1, $t2, $t3` through the figure by hand, writing down the value of every control signal.
+2. Write the components one at a time: the register file, the ALU, the memory and the control unit. The control unit takes an opcode and returns the control signals from the truth table.
+3. Write a unit test for each component before you connect them. Test the ALU on each operation, the control unit on each opcode, and the register file on a read and a write. Plain `assert` is enough (see the testing readings above).
+4. Read a program from a text file, one instruction per line, in this format:
 
-In this assignment, you will simulate the datapath and control of the MIPS single cycle architecture in a programming language of your choice.  You may use arrays to simulate the register units and memory.
+   ```mips
+   add $t1, $t2, $t3
+   beq $t1, $t2, Label
+   Label: lw $t5, 0($sp)
+   ```
 
-Read a MIPS assembly program from a text file, in this format:
+5. Support `add`, `sub`, `beq`, `lw` and `sw`. You may add more if you want to test further.
+6. Run each instruction through the datapath, and print the registers and memory when the program ends.
+7. Write a `Makefile` that builds the program and has a `test` target. The target runs a short sample program and checks the final register values.
+8. Write the readme and answer the questions below.
 
-```mips
-add $t1, $t2, $t3
-beq $t1, $t2, Label
-Label: lw $t5, 0($sp)
-```
+### Written Questions
 
-You should support the `add`, `sub`, `beq`, `lw`, and `sw` instructions.  You may support more if you would like to test your program.
+The readme and the five textbook questions are worth 20 points together. A complete answer shows:
 
-### Testing Your Work
+| Item | Points | A complete answer shows |
+| ---- | ------ | ----------------------- |
+| Readme | 5 | The structure of your simulator, how to build, run and test with `make`, and an example program with its final register and memory state |
+| Question 4.1 | 3 | Each subpart answered with the datapath signal values and widths, and your reasoning |
+| Question 4.2 | 3 | The instruction traced through the datapath, with the value on each requested wire |
+| Question 4.4 | 3 | For each fault, which instructions still work and which break, and the blocks and control lines that explain it |
+| Question 4.5 | 3 | The datapath and control analysis, with each control signal's value stated and defended |
+| Question 4.6 | 3 | The latency along each relevant path, with the arithmetic and the critical path identified |
 
-Unit test the datapath components in isolation before wiring them together: your ALU, your control unit (given an opcode, assert the expected signal values from the control truth table), and your register file are each a few asserts away from confidence (see the unit testing readings above).  Automate the build and a sample simulation run with a Makefile -- a `make test` target that runs a short assembly file and checks the final register values will catch regressions as you add instructions.
+The questions are from Patterson and Hennessy.
+
+Hints:
+
+- **For all of them:** start from the datapath figure and trace left to right (PC, instruction memory, register file, sign extension, ALU, data memory, write-back mux), writing each control signal as you pass it. Your simulator does exactly this, so the questions and the program check each other.
+- **4.1:** Answer in bit widths and signal values. Most subparts follow from which instruction fields feed which inputs.
+- **4.2:** Find the instruction type first (R-type, load/store or branch). It sets every mux, and the requested values follow.
+- **4.4:** For each fault, ask which instructions use the broken block. An instruction that never uses it still works. Answer instruction by instruction (add/sub, lw, sw, beq).
+- **4.5:** Re-derive the control table for the changed datapath. Write each signal as 0, 1 or X (don't care), and justify the X's.
+- **4.6:** Add up the component latencies along each path for each instruction type. `lw` usually has the longest path. The slowest instruction sets the clock period, so show that comparison.
 
 ## What to Turn In
 
-- **Files:** your simulator source, your unit tests, a `Makefile`, a sample input program, and a readme with the structure of your design, how to build, run, and test with `make`, an example run showing register and memory state, and your textbook answers.
-- **Where and format:** Upload one zip file to Canvas. The readme can be text, Markdown, or PDF.
-- **Naming:** Name the build file `Makefile`. Name your other files clearly and use the same convention throughout. The page does not specify other file names.
-- **Leave out:** compiled programs, object files, the build directory, IDE or OS files such as `.DS_Store` or `.vscode`, virtual environments, and old copies of your work. Never include secrets, passwords, or personal data.
-- The first draft is turned in the same way, with whatever you have working by its due date.
+Upload one zip file to Canvas with:
 
-### Written Questions: Points and Hints
+- your simulator source and your unit tests
+- a file named `Makefile`
+- a sample input program
+- a readme (text, Markdown or PDF) with your design, how to build, run and test, an example run, and your textbook answers
 
-The Writeup, Textbook Questions, and Submission criterion is worth 20 points, allocated as follows:
+Name the other files clearly and use one convention throughout. Leave out compiled programs, object files, build folders, IDE or operating system files, virtual environments, old copies, and anything secret or personal. The first draft goes in the same way, with whatever works by its due date.
 
-| Item | Points | A complete answer shows... |
-| ---- | ------ | -------------------------- |
-| Readme writeup | 5 | A description of your simulator's structure, how to build and run it via the Makefile, and an example program with its resulting register/memory state |
-| Textbook Question 4.1 | 3 | Each subpart answered with the specific datapath signal values and widths identified, with reasoning |
-| Textbook Question 4.2 | 3 | The instruction's effect traced through the datapath, stating the value carried on each requested wire/signal |
-| Textbook Question 4.4 | 3 | For each fault or scenario given, which instructions still work and which break, justified by the datapath blocks and control lines involved |
-| Textbook Question 4.5 | 3 | The requested datapath/control analysis with each control signal's value stated and defended |
-| Textbook Question 4.6 | 3 | The latency computed along each relevant path (instruction memory, register file, ALU, data memory, muxes), with the arithmetic shown and the critical path identified |
+## How It Is Graded
 
-**Hints**
+The rubric at the bottom of this page has one row for each requirement above, plus rows for turning the work in on time, documenting it, including every file, leaving out extras, organizing it and naming it well. If your work matches every Proficient entry, you have full credit. The first draft is scored 1 to 3 in each of its rows, and the final rubric asks how you used that feedback.
 
-* **General approach for all of these:** start from the single cycle datapath figure and, for the instruction or scenario in question, trace left to right -- PC, instruction memory, register file, sign extension, ALU, data memory, write-back mux -- writing down each control signal's value as you pass it.  Your simulator is doing exactly this, so the questions and the program check each other.
-* **4.1:** Read the given logic carefully and answer in terms of bit widths and signal values; most subparts follow directly from which fields of the instruction word feed which datapath inputs.
-* **4.2:** Identify the instruction's type (R-type, load/store, branch) first; that determines every mux setting, and the requested values fall out of tracing the operands through the datapath.
-* **4.4:** For each fault, ask which instructions actually use the affected block or control line; an instruction that never exercises the broken element still works.  Organize your answer instruction-by-instruction (add/sub, lw, sw, beq).
-* **4.5:** Determine what the modified or described datapath does to each instruction class by re-deriving the control signal table for it; state each signal as 0, 1, or X (don't care) and justify the X's.
-* **4.6:** Sum the component latencies along each candidate path for each instruction type; lw usually exercises the longest path (instruction memory, register file, ALU, data memory, write-back).  The clock period is set by the slowest instruction's path -- show that comparison explicitly.
+## Self-Check
+
+- Each component has a test, and `make test` passes.
+- Your sample program uses all five instructions, and you checked its final registers by hand.
+- The control signals your simulator prints match your hand trace from step 1.
+- Each textbook answer names the instructions or paths it is about, and shows the arithmetic.
