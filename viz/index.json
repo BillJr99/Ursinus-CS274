@@ -1,169 +1,158 @@
 {
  "course": "cs274",
  "site": "https://billjr99.github.io/Ursinus-CS274",
- "built": "2026-12-17 22:27",
+ "built": "2026-12-18 00:53",
  "examples": [
   {
    "id": "cs274-activity-datastructures-1",
    "viz": "mips",
-   "lang": "mips",
-   "page": "_pages/Activities/activity-datastructures.md",
-   "line": 17,
-   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/activity-datastructures",
-   "error": null,
-   "steps": 96,
+   "lang": "",
+   "page": "_pages/Activities/liascript-datastructures.md",
+   "line": 32,
+   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/liascript-datastructures",
+   "error": "exit 1",
+   "steps": 0,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
    "id": "cs274-activity-datastructures-2",
    "viz": "mips",
-   "lang": "mips",
-   "page": "_pages/Activities/activity-datastructures.md",
-   "line": 56,
-   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/activity-datastructures",
-   "error": null,
-   "steps": 81,
+   "lang": "",
+   "page": "_pages/Activities/liascript-datastructures.md",
+   "line": 91,
+   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/liascript-datastructures",
+   "error": "exit 1",
+   "steps": 0,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
    "id": "cs274-activity-datastructures-3",
    "viz": "mips",
-   "lang": "mips",
-   "page": "_pages/Activities/activity-datastructures.md",
-   "line": 114,
-   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/activity-datastructures",
-   "error": null,
-   "steps": 51,
+   "lang": "",
+   "page": "_pages/Activities/liascript-datastructures.md",
+   "line": 160,
+   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/liascript-datastructures",
+   "error": "exit 1",
+   "steps": 0,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
    "id": "cs274-activity-machinelanguage-1",
    "viz": "mips",
-   "lang": "mips",
-   "page": "_pages/Activities/activity-machinelanguage.md",
-   "line": 277,
-   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/activity-machinelanguage",
-   "error": null,
-   "steps": 6,
+   "lang": "",
+   "page": "_pages/Activities/liascript-machinelanguage.md",
+   "line": 200,
+   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/liascript-machinelanguage",
+   "error": "exit 1",
+   "steps": 0,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
    "id": "cs274-activity-mipsconditionals-1",
    "viz": "mips",
-   "lang": "mips",
-   "page": "_pages/Activities/activity-mipsconditionals.md",
-   "line": 14,
-   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/activity-mipsconditionals",
-   "error": null,
-   "steps": 13,
+   "lang": "",
+   "page": "_pages/Activities/liascript-mipsconditionals.md",
+   "line": 31,
+   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/liascript-mipsconditionals",
+   "error": "exit 1",
+   "steps": 0,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
    "id": "cs274-activity-mipsinstructions-1",
    "viz": "mips",
-   "lang": "mips",
-   "page": "_pages/Activities/activity-mipsinstructions.md",
-   "line": 21,
-   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/activity-mipsinstructions",
-   "error": null,
-   "steps": 5,
+   "lang": "",
+   "page": "_pages/Activities/liascript-mipsinstructions.md",
+   "line": 35,
+   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/liascript-mipsinstructions",
+   "error": "exit 1",
+   "steps": 0,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
    "id": "cs274-activity-mipsinstructions-2",
    "viz": "mips",
-   "lang": "mips",
-   "page": "_pages/Activities/activity-mipsinstructions.md",
-   "line": 571,
-   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/activity-mipsinstructions",
-   "error": null,
-   "steps": 5,
+   "lang": "",
+   "page": "_pages/Activities/liascript-mipsinstructions.md",
+   "line": 180,
+   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/liascript-mipsinstructions",
+   "error": "exit 1",
+   "steps": 0,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
    "id": "cs274-activity-mipsiteration-1",
    "viz": "mips",
-   "lang": "mips",
-   "page": "_pages/Activities/activity-mipsiteration.md",
-   "line": 14,
-   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/activity-mipsiteration",
-   "error": null,
-   "steps": 800,
+   "lang": "",
+   "page": "_pages/Activities/liascript-mipsiteration.md",
+   "line": 31,
+   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/liascript-mipsiteration",
+   "error": "exit 1",
+   "steps": 0,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
    "id": "cs274-activity-mipsprocedures-1",
    "viz": "mips",
-   "lang": "mips",
-   "page": "_pages/Activities/activity-mipsprocedures.md",
-   "line": 16,
-   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/activity-mipsprocedures",
-   "error": null,
-   "steps": 19,
+   "lang": "",
+   "page": "_pages/Activities/liascript-mipsprocedures.md",
+   "line": 31,
+   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/liascript-mipsprocedures",
+   "error": "exit 1",
+   "steps": 0,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
    "id": "cs274-activity-mipsprocedures-2",
    "viz": "mips",
-   "lang": "mips",
-   "page": "_pages/Activities/activity-mipsprocedures.md",
-   "line": 73,
-   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/activity-mipsprocedures",
-   "error": null,
-   "steps": 8,
+   "lang": "",
+   "page": "_pages/Activities/liascript-mipsprocedures.md",
+   "line": 121,
+   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/liascript-mipsprocedures",
+   "error": "exit 1",
+   "steps": 0,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
    "id": "cs274-activity-virtualmemory3-1",
    "viz": "mips",
-   "lang": "mips",
-   "page": "_pages/Activities/activity-virtualmemory3.md",
-   "line": 28,
-   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/activity-virtualmemory3",
-   "error": null,
-   "steps": 14,
+   "lang": "",
+   "page": "_pages/Activities/liascript-virtualmemory3.md",
+   "line": 42,
+   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/liascript-virtualmemory3",
+   "error": "exit 1",
+   "steps": 0,
    "modes": [
-    "run",
-    "explain"
+    "run"
    ]
   },
   {
    "id": "cs274-activity-virtualmemory5-1",
    "viz": "c",
    "lang": "c",
-   "page": "_pages/Activities/activity-virtualmemory5.md",
-   "line": 20,
-   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/activity-virtualmemory5",
+   "page": "_pages/Activities/liascript-virtualmemory5.md",
+   "line": 33,
+   "page_url": "https://billjr99.github.io/Ursinus-CS274/Activities/liascript-virtualmemory5",
    "error": null,
    "steps": 386,
    "modes": [
@@ -176,7 +165,7 @@
    "viz": "c",
    "lang": "c",
    "page": "_pages/Assignments/assignment-cprogrammingpointers.md",
-   "line": 181,
+   "line": 183,
    "page_url": "https://billjr99.github.io/Ursinus-CS274/Assignments/assignment-cprogrammingpointers",
    "error": null,
    "steps": 6,
@@ -190,7 +179,7 @@
    "viz": "c",
    "lang": "c",
    "page": "_pages/Assignments/assignment-cprogrammingpointers.md",
-   "line": 205,
+   "line": 207,
    "page_url": "https://billjr99.github.io/Ursinus-CS274/Assignments/assignment-cprogrammingpointers",
    "error": null,
    "steps": 7,
@@ -204,7 +193,7 @@
    "viz": "wave",
    "lang": "vhdl",
    "page": "_pages/Labs/lab-adderdesign.md",
-   "line": 165,
+   "line": 160,
    "page_url": "https://billjr99.github.io/Ursinus-CS274/Labs/lab-adderdesign",
    "error": null,
    "steps": 0,
@@ -218,7 +207,7 @@
    "viz": "wave",
    "lang": "vhdl",
    "page": "_pages/Labs/lab-adderdesign.md",
-   "line": 189,
+   "line": 184,
    "page_url": "https://billjr99.github.io/Ursinus-CS274/Labs/lab-adderdesign",
    "error": null,
    "steps": 6,
@@ -232,7 +221,7 @@
    "viz": "wave",
    "lang": "vhdl",
    "page": "_pages/Labs/lab-adderdesign.md",
-   "line": 421,
+   "line": 402,
    "page_url": "https://billjr99.github.io/Ursinus-CS274/Labs/lab-adderdesign",
    "error": null,
    "steps": 0,
@@ -246,7 +235,7 @@
    "viz": "wave",
    "lang": "vhdl",
    "page": "_pages/Labs/lab-adderdesign.md",
-   "line": 469,
+   "line": 450,
    "page_url": "https://billjr99.github.io/Ursinus-CS274/Labs/lab-adderdesign",
    "error": null,
    "steps": 12,
@@ -260,7 +249,7 @@
    "viz": "wave",
    "lang": "vhdl",
    "page": "_pages/Labs/lab-aludesign.md",
-   "line": 127,
+   "line": 133,
    "page_url": "https://billjr99.github.io/Ursinus-CS274/Labs/lab-aludesign",
    "error": null,
    "steps": 0,
@@ -274,7 +263,7 @@
    "viz": "wave",
    "lang": "vhdl",
    "page": "_pages/Labs/lab-aludesign.md",
-   "line": 150,
+   "line": 154,
    "page_url": "https://billjr99.github.io/Ursinus-CS274/Labs/lab-aludesign",
    "error": null,
    "steps": 6,
@@ -288,7 +277,7 @@
    "viz": "c",
    "lang": "c",
    "page": "_pages/Labs/lab-bitwiselogic.md",
-   "line": 124,
+   "line": 128,
    "page_url": "https://billjr99.github.io/Ursinus-CS274/Labs/lab-bitwiselogic",
    "error": null,
    "steps": 552,
@@ -302,7 +291,7 @@
    "viz": "mips",
    "lang": "mips",
    "page": "_pages/Labs/lab-mipsintro.md",
-   "line": 152,
+   "line": 153,
    "page_url": "https://billjr99.github.io/Ursinus-CS274/Labs/lab-mipsintro",
    "error": null,
    "steps": 3,
@@ -316,7 +305,7 @@
    "viz": "mips",
    "lang": "mips",
    "page": "_pages/Labs/lab-mipsintro.md",
-   "line": 206,
+   "line": 196,
    "page_url": "https://billjr99.github.io/Ursinus-CS274/Labs/lab-mipsintro",
    "error": null,
    "steps": 5,
