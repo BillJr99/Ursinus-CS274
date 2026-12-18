@@ -29,7 +29,7 @@ This is the design you build in the ALU labs, so draw as you go and keep your dr
 
 ## Review: A 1-bit Adder
 
-![Circuit Building Blocks](https://sites.google.com/site/mikekraseksblog/_/rsrc/1371652810451/student-name-tech-portfolio/computer-technology/Logic_gate.gif)
+<a title="Inductiveload, public domain, via Wikimedia Commons" href="https://commons.wikimedia.org/wiki/File:Full-adder_logic_diagram.svg"><img width="512" alt="Circuit diagram of a full adder: two XOR gates make the sum, and two AND gates and an OR gate make the carry" src="https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Full-adder_logic_diagram.svg"></a>
 
 `sum = (A xor B) xor carryIn`
 

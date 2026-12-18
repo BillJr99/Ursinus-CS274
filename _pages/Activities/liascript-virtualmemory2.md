@@ -27,9 +27,7 @@ This is the first of three short pieces on virtual memory. Today is an analogy, 
 
 ## The Record Player
 
-<img src="https://www.vinylrecordlife.com/wp-content/uploads/2020/07/VINYL-RECORD-LIFE-TRACK-LISTING-1024x683.jpg?ezimgfmt=ng:webp/ngcb2" alt="Record showing tracks from vinylrecordlife.com">
-
-Think of the record as memory, and each track as a program.
+Picture a vinyl record. Each song is a track, a band of grooves, and the needle plays from wherever you set it down. Think of the record as memory, and each track as a program.
 
 **Discuss:** How might you describe to someone where to put the needle on the record to play the beginning of Track (program!) 1? How about the beginning of Track 2?
 
