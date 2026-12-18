@@ -5,6 +5,10 @@ title: "CS274: Computer Architecture - Transistor Logic Circuits on a Breadboard
 
 
 info:
+  purpose: "Every logic gate is built from transistors, and this lab lets you hold that fact in your hands. You wire an NPN transistor into a NOT gate and an AND gate on a breadboard, then a NAND gate, a logic probe and an Arduino test. Seeing the LED follow the truth table connects Boolean algebra to a real circuit."
+  tilt:
+    task: "Breadboard a NOT gate and an AND gate from an NPN transistor, a push button, an LED and resistors. Record the LED for each button state, then build the guided NAND gate, logic probe and Arduino check."
+    criteria: "I look for working circuits, a truth table with predicted and observed outputs, and short explanations of what you saw. The rubric below lists every item."
   coursenum: CS274
   points: 100
   goals:
@@ -65,11 +69,11 @@ info:
       progressing: "The answer is correct but brief"
       proficient: "The writeup explains how the sketch is like a VHDL testbench and what the expected variable does"
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
-      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
-      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
-      proficient: "Submitted on or before the due date and time, with no late penalty"
+      description: "On time"
+      preemerging: "Not submitted before it locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before it locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "You did not submit where the assignment says (for example, you emailed it or shared a link nobody can open), or the submission cannot be opened"
@@ -77,7 +81,7 @@ info:
       progressing: "You submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a duplicate submission, or a missing team member name"
       proficient: "Submitted once in Canvas, with images and a readme or report (PDF or Markdown); every link and attachment opens without asking for permission"
     - weight: 6
-      description: "Documentation"
+      description: "Documented"
       preemerging: "There is no readme, report, or comments, or they do not relate to the work you submitted"
       beginning: "Documentation is thin: the labels and the writeup mostly restate the code or the task, and a reader would have to guess how to build and run the work"
       progressing: "Documentation covers most of what the assignment asks (the labels and the writeup), but one expected item is missing or a step needed to build and run the work is left out"
@@ -95,13 +99,13 @@ info:
       progressing: "You included one or two stray items (for example, one build artifact, an editor file, or an old copy)"
       proficient: "The submission contains only what was asked for: no unlabeled or blurry photos, duplicate photos, unrelated files, or old copies, and no secrets, passwords, or personal data"
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "Nothing is organized: everything is in one place or one block, so the grader cannot tell what is what"
       beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
       progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
       proficient: "Items appear in build order (NOT gate, NAND gate, probe, Arduino), each with its photo, schematic, and result together"
     - weight: 3
-      description: "Naming"
+      description: "Properly named"
       preemerging: "Names ignore the assignment and follow no consistent convention, so files cannot be told apart by name"
       beginning: "Several names ignore the assignment, the convention changes from file to file, or names are vague (x, temp, file1, final2)"
       progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
@@ -112,6 +116,7 @@ tags:
   - logic
 
 ---
+
 
 ## Overview
 
@@ -365,3 +370,15 @@ Equivalent to:
 ```
 
 This example underscores the universality of NAND gates in digital logic design. By applying DeMorgan's Laws, any logical function, no matter how complex, can be implemented solely with NAND gates.
+
+## How It Is Graded
+
+The rubric at the bottom of this page has one row for each requirement above, plus rows for turning the work in on time, documenting it, including every file, leaving out extras, organizing it and naming it well. If your work matches every Proficient entry, you have full credit.
+
+## Self-Check
+
+- Your NOT gate lights the LED when the input is low, or the reverse, and your notes say which design you built.
+- Your truth tables have a predicted and an observed column, and any difference is explained.
+- Your NAND table is the complement of your AND table.
+- The LED always has its current-limiting resistor, with the short leg to ground.
+- Your readme names the resistor you used at each position.
