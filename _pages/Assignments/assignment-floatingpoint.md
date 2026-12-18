@@ -5,6 +5,10 @@ title: "CS274: Computer Architecture - Floating Point Bit Fields"
 
 
 info:
+  purpose: "A float is a sign, an exponent and a mantissa packed into 32 or 64 bits. In this assignment you rebuild a decimal value from those three fields, by hand and in code. Once you have undone the bias and the implicit leading 1 yourself, it is clear why floating point rounds the way it does."
+  tilt:
+    task: "Write a program that reads the sign, exponent and mantissa of an IEEE 754 single precision value (and then a double precision value) in binary, and prints the decimal value. Answer five textbook questions and one question about 0.1 in your readme."
+    criteria: "I look for correct decoding in both formats, a Makefile that builds and runs, and written answers that show each step. The rubric below lists every item."
   coursenum: CS274
   points: 100
   goals:
@@ -101,11 +105,11 @@ info:
       progressing: "The conversion is correct but the accuracy statement is missing"
       proficient: "The conversion is shown with a statement of rounding and accuracy consequences"
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
-      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
-      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
-      proficient: "Submitted on or before the due date and time, with no late penalty"
+      description: "On time"
+      preemerging: "Not submitted before it locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before it locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "You did not submit where the assignment says (for example, you emailed it or shared a link nobody can open), or the submission cannot be opened"
@@ -113,7 +117,7 @@ info:
       progressing: "You submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a duplicate submission, or a missing team member name"
       proficient: "Submitted once in Canvas, with source files, a Makefile, and a readme; every link and attachment opens without asking for permission"
     - weight: 6
-      description: "Documentation"
+      description: "Documented"
       preemerging: "There is no readme, report, or comments, or they do not relate to the work you submitted"
       beginning: "The documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run your work"
       progressing: "The documentation covers most of what the assignment asks (the comments and the readme), but it leaves out one expected item or one step needed to build and run your work"
@@ -131,19 +135,19 @@ info:
       progressing: "You included one or two stray items (for example, one build artifact, an editor file, or an old copy)"
       proficient: "The submission contains only what was asked for: no compiled binaries, object files, the build directory, IDE or OS files (such as .DS_Store or .vscode), virtual environments, or old copies, and no secrets, passwords, or personal data"
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "Nothing is organized: everything is in one place or one block, so the grader cannot tell what is what"
       beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
       progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
       proficient: "Single and double precision code are separate functions or files, in order, with the readme sections in the order of the page"
     - weight: 3
-      description: "Naming"
+      description: "Properly named"
       preemerging: "Names ignore the assignment and follow no consistent convention, so files cannot be told apart by name"
       beginning: "Several names ignore the assignment, the convention changes from file to file, or names are vague (x, temp, file1, final2)"
       progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
       proficient: "Files follow the names the assignment specifies; where it specifies none, names follow a reasonable convention of your choosing, applied consistently (including a file named Makefile where the assignment calls for one)"
     - weight: 10
-      description: "Use of first-draft feedback"
+      description: "Revision from the first draft"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
       beginning: "The feedback is mentioned, but the revision changes little."
       progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
@@ -166,50 +170,63 @@ tags:
 
 ---
 
-### Purpose
+## What to Do
 
-This assignment develops your working knowledge of the IEEE 754 floating point standard by having you reconstruct decimal values from their sign, exponent, and mantissa fields by hand and in code.  Decoding the bias, the implicit leading 1, and the fractional place values makes concrete why floating point arithmetic rounds the way it does, which we build on in our study of computer arithmetic hardware.
+Plan on a first draft by its due date, then the finished program and readme by the final due date. You may use C, C++, Java or Python.
 
-Recall the C program to extract the IEEE bit fields from an IEEE 754 `float` data type, shown below:
+1. Review the [Floating Point activity](../Activities/ComputerArithmeticFloatingPoint) and the C program below, which pulls the bit fields out of a `float`.
 
-<iframe height="500px" width="100%" src="{{ site.baseurl }}/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-CS274%2Fgh-pages%2Ffiles%2Freplit%2FFloatingPointStandard.zip&title=Floating%20Point%20Standard" scrolling="yes" frameborder="no" allowfullscreen="true" sandbox="allow-scripts allow-same-origin"></iframe>
+   <iframe height="500px" width="100%" src="{{ site.baseurl }}/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-CS274%2Fgh-pages%2Ffiles%2Freplit%2FFloatingPointStandard.zip&title=Floating%20Point%20Standard" scrolling="yes" frameborder="no" allowfullscreen="true" sandbox="allow-scripts allow-same-origin"></iframe>
 
+2. Decode one value by hand before you write code. Pick a pattern, subtract the bias from the exponent, put the implicit `1.` in front of the mantissa bits, and add up the place values.
+3. Write a program that prompts for the sign, the exponent and the mantissa of a single precision value, all in binary. Compute and print the decimal value.
+4. Repeat for double precision. Declare the mantissa as a `long int` so it has room for the extra bits.
+5. Write a `Makefile` that compiles and runs your program(s).
+6. In your readme, describe your approach, explain how to build and run with `make`, and answer the questions below.
 
-### Task
+### Written Questions
 
-In this assignment, you will write a program to prompt the user for the sign, mantissa, and exponent of an IEEE 754 single precision floating point value (in binary).  Using the IEEE 754 standard, calculate the decimal value of this float.
+The readme, the textbook questions and the 0.1 question are worth 10 points together. A complete answer shows:
 
-Repeat this process for an IEEE 754 double precision floating point value.  Instead of an `int`, you can declare the mantissa as a `long int` to enable the additional bit storage.
+| Item | Points | A complete answer shows |
+| ---- | ------ | ----------------------- |
+| Readme | 4 | Your decoding approach, and how to build and run with the Makefile |
+| Question 3.9 | 1 | The arithmetic in the requested representation, with intermediate values and any overflow noted |
+| Question 3.13 | 1 | Each step of the computation, not just the final value |
+| Question 3.18 | 1 | The value in the requested IEEE format, with sign, biased exponent and mantissa shown separately |
+| Question 3.21 | 1 | The bit pattern under each requested reading, with the work for each |
+| Question 3.23 | 1 | The conversion, and the rounding and accuracy consequences the problem asks about |
+| Representation of 0.1 | 1 | The single precision bit pattern for 0.1, the exact decimal value that pattern stands for, and a sentence on why they differ |
 
-You may use C, C++, Java, or Python for your solution, but be sure to include a Makefile that compiles and runs the program(s).
+The textbook questions are from Patterson and Hennessy. For the 0.1 question: what is the IEEE 754 single precision representation for 0.1, and what is the actual value of that binary representation?
+
+Hints:
+
+- **3.9:** Put the operands in the requested format first. Do the arithmetic digit by digit in that base, and say whether the result fits.
+- **3.13:** Normalize to `1.xxxx` times 2 to the power `e` before you touch the fields. Add the bias to get the stored exponent, and round the fraction to the mantissa bits you have.
+- **3.18:** Work one field at a time: the sign bit, the exponent (the normalized power of two plus the bias), and the mantissa (the bits after the implicit 1). Check the bias against the exponent width.
+- **3.21:** The same 32 bits mean different things under different readings. Decode once per reading (integer, instruction, floating point). For floating point, undo the bias and put back the implicit 1.
+- **3.23:** After converting, compare the nearest representable values. The gap between them is the accuracy you lose.
+- **0.1:** The binary fraction repeats forever. Carry it a few bits past the 23-bit mantissa so you can round correctly, then convert the stored pattern back to decimal.
 
 ## What to Turn In
 
-- **Files:** the source file(s) for single and double precision, a `Makefile`, and a readme with your approach, how to build and run it with `make`, your textbook answers, and your answer to the 0.1 question.
-- **Where and format:** Upload one zip file to Canvas. The readme can be text, Markdown, or PDF.
-- **Naming:** Name the build file `Makefile`. Name your other files clearly and use the same convention throughout. The page does not specify other file names.
-- **Leave out:** compiled programs, object files, the build directory, IDE or OS files such as `.DS_Store` or `.vscode`, virtual environments, and old copies of your work. Never include secrets, passwords, or personal data.
-- The first draft is turned in the same way, with whatever you have working by its due date.
+Upload one zip file to Canvas with:
 
-### Written Questions: Points and Hints
+- your source file(s) for single and double precision
+- a file named `Makefile`
+- a readme (text, Markdown or PDF) with your approach, how to build and run, your textbook answers and your answer for 0.1
 
-The Writeup, Textbook Questions, and Submission criterion is worth 10 points, allocated as follows:
+Name the other files clearly and use one convention throughout. Leave out compiled programs, object files, build folders, IDE or operating system files, virtual environments, old copies, and anything secret or personal. The first draft goes in the same way, with whatever works by its due date.
 
-| Item | Points | A complete answer shows... |
-| ---- | ------ | -------------------------- |
-| Readme writeup | 4 | A description of your decoding approach and how to build and run your program(s) via the Makefile |
-| Textbook Question 3.9 | 1 | The arithmetic carried out in the requested representation, with intermediate values and any overflow noted |
-| Textbook Question 3.13 | 1 | Each step of the computation shown, not just the final bit pattern or value |
-| Textbook Question 3.18 | 1 | The value converted to the requested IEEE format, with the sign, biased exponent, and mantissa fields identified separately |
-| Textbook Question 3.21 | 1 | The bit pattern interpreted under each requested reading, with the work for each interpretation |
-| Textbook Question 3.23 | 1 | The conversion and a statement of the rounding/accuracy consequences the problem asks about |
-| IEEE 754 representation of 0.1 | 1 | The single precision bit pattern for 0.1, the exact decimal value that pattern actually represents, and a sentence on why they differ |
+## How It Is Graded
 
-**Hints**
+The rubric at the bottom of this page has one row for each requirement above, plus rows for turning the work in on time, documenting it, including every file, leaving out extras, organizing it and naming it well. If your work matches every Proficient entry, you have full credit. The first draft is scored 1 to 3 in each of its rows, and the final rubric asks how you used that feedback.
 
-* **3.9:** Set up the operands in the requested format first, then perform the arithmetic digit-by-digit in that base; state explicitly whether the result fits in the given number of bits.
-* **3.13:** Convert to binary scientific notation (normalize to 1.xxxx times 2^e) before touching the fields; then apply the bias to get the stored exponent and truncate/round the fraction to the available mantissa bits.
-* **3.18:** Work field by field: sign bit from the value's sign, exponent from the normalized power of two plus the bias, mantissa from the bits after the implicit leading 1.  Double-check your bias against the format's exponent width.
-* **3.21:** The same 32 bits mean different things under different interpretations; decode the pattern once per requested reading (integer, instruction, floating point), and for the floating point reading undo the bias and re-attach the implicit 1.
-* **3.23:** After converting, compare the exactly representable neighbor values; the gap between them tells you how much accuracy is lost and connects to your program's output.
-* **0.1 question:** 0.1 has an infinitely repeating binary fraction; carry the expansion a few bits past the 23-bit mantissa so you can round correctly, then convert the stored pattern back to decimal to see the exact value your program would report.
+## Self-Check
+
+- The bit pattern for `1.0` (sign 0, exponent `01111111`, mantissa all zeros) prints `1.0`.
+- The pattern for `-2.0` prints `-2.0`.
+- Your double precision version gives the same answers as the single precision one for values both can store exactly.
+- `make` builds and runs from a fresh copy of the folder.
+- Each textbook answer shows its steps.
