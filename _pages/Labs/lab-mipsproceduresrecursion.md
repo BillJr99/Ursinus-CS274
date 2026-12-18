@@ -5,6 +5,10 @@ title: "CS274: Computer Architecture - Procedures and Recursion in MIPS"
 
 
 info:
+  purpose: "Procedures let you reuse code, and recursion lets a procedure call itself. Both depend on the stack and on conventions about which registers to save. In this lab you write a procedure and then a recursive one, so you see exactly where each call keeps its return address and its values."
+  tilt:
+    task: "Part 1: move code from an earlier MIPS program into a procedure that main calls. Part 2: write a recursive `gcd` procedure using the Euclidean algorithm. Describe your tests in a readme."
+    criteria: "I look for arguments in the `a` registers, results in the `v` registers, saved registers and return addresses on the stack, a correct recursive `gcd`, and tests with edge cases. The rubric below lists every item."
   coursenum: CS274
   points: 100
   goals:
@@ -57,11 +61,11 @@ info:
       progressing: "Tests are listed but cover only simple cases"
       proficient: "The readme shows tested inputs for both parts, including a gcd with a zero or equal values"
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
-      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
-      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
-      proficient: "Submitted on or before the due date and time, with no late penalty"
+      description: "On time"
+      preemerging: "Not submitted before it locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before it locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "You did not submit where the assignment says (for example, you emailed it or shared a link nobody can open), or the submission cannot be opened"
@@ -69,7 +73,7 @@ info:
       progressing: "You submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a duplicate submission, or a missing team member name"
       proficient: "Submitted once in Canvas, with the .asm file(s) and a readme; every link and attachment opens without asking for permission"
     - weight: 6
-      description: "Documentation"
+      description: "Documented"
       preemerging: "There is no readme, report, or comments, or they do not relate to the work you submitted"
       beginning: "Documentation is thin: the procedure headers and the readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
       progressing: "Documentation covers most of what the assignment asks (the procedure headers and the readme), but one expected item is missing or a step needed to build and run the work is left out"
@@ -87,13 +91,13 @@ info:
       progressing: "You included one or two stray items (for example, one build artifact, an editor file, or an old copy)"
       proficient: "The submission contains only what was asked for: no simulator output files, IDE or OS files, or old copies of either part, and no secrets, passwords, or personal data"
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "Nothing is organized: everything is in one place or one block, so the grader cannot tell what is what"
       beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
       progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
       proficient: "Part 1 and Part 2 are clearly separated (separate files or clearly marked sections), and each procedure sits below main in a consistent order"
     - weight: 3
-      description: "Naming"
+      description: "Properly named"
       preemerging: "Names ignore the assignment and follow no consistent convention, so files cannot be told apart by name"
       beginning: "Several names ignore the assignment, the convention changes from file to file, or names are vague (x, temp, file1, final2)"
       progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
@@ -111,19 +115,25 @@ tags:
 
 ---
 
-### What to Do
+## What to Do
 
-#### Part 1: Procedures
+Review the [MIPS Procedures](../Activities/MIPSProcedures) and [MIPS Recursion](../Activities/MIPSRecursion) activities first. Keep the two parts in separate files or in clearly marked sections.
 
-For this part of the lab, you may select any prior MIPS program you've written in this class, and modify it to call a procedure.  For example, if you wrote a program to accept user input, compute a primality test, and output the result, you can move the primality test code into a procedure, and call it from `main`.
+### Part 1: Procedures
 
-Any MIPS program that a) accepts user input from `main`, b) sets the `a` registers and calls a procedure with arguments from `main`, c) returns values via the `v` registers from within your procedure, and d) prints those values from `main` is acceptable.  You can write a new program if you wish.
+Take any earlier MIPS program of yours and turn part of it into a procedure. For example, move your primality test out of `main` and into a procedure.
 
-Don't forget to save any `s` registers to the stack if your procedure uses them.  If your procedure calls any other procedures, you'll also need to save the `$ra` register.  If you do not save any `a` registers, please save the `$ra` register to the stack and restore it for practice.
+1. `main` reads the user's input, puts the arguments in the `a` registers, and calls the procedure with `jal`.
+2. The procedure returns its result in the `v` registers, with `jr $ra`.
+3. `main` prints the result.
+4. If your procedure uses any `s` registers, save them on the stack at the start and restore them at the end.
+5. If your procedure calls another procedure, save `$ra` too. If it does not, save and restore `$ra` anyway, for practice.
 
-#### Part 2: Recursion
+You may write a new program instead of reusing an old one.
 
-Write a MIPS program that accepts two values `a` and `b` as user input, and that calls a recursive procedure `gcd` to compute their greatest common divisor using the Euclidean Algorithm.  This algorithm is reproduced below for your reference.  From `main`, print the return value from the `gcd` function.  
+### Part 2: Recursion
+
+Write a program that reads two values `a` and `b`, calls a recursive procedure `gcd`, and prints the greatest common divisor that comes back. The Euclidean algorithm is:
 
 ```c
 int gcd(int a, int b) {
@@ -135,11 +145,27 @@ int gcd(int a, int b) {
 }
 ```
 
-Don't forget to save and restore registers, including the return address register, from your procedure calls!
+1. Start with the base case: if `b` is `0`, put `a` in `$v0` and return.
+2. For the recursive case, save `$ra` and the arguments you need on the stack, set up `b` and `a % b` as the new arguments, and call `gcd`.
+3. After the call returns, restore what you saved and move the stack pointer back to where it started.
+4. Test pairs whose answer you know: `12 18` gives `6`, `17 5` gives `1`, `0 7` gives `7`, `7 0` gives `7`, and `4 4` gives `4`.
 
 ## What to Turn In
 
-- **Files:** the `.asm` source file(s) for Part 1 and Part 2 (separate files or clearly marked sections) and a readme that explains both parts and how you tested them.
-- **Where and format:** Upload one zip file to Canvas. You may instead upload the files separately in the same submission.
-- **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
-- **Leave out:** simulator output files, IDE or OS files, and old copies of your program. Never include secrets, passwords, or personal data.
+Upload to Canvas one zip file, or the files below in one submission:
+
+- the `.asm` file(s) for Part 1 and Part 2
+- a readme that explains both parts and lists the inputs you tested for each
+
+Name the files clearly and use one convention throughout. Leave out simulator output files, IDE or operating system files, old copies, and anything secret or personal.
+
+## How It Is Graded
+
+The rubric at the bottom of this page has one row for each requirement above, plus rows for turning the work in on time, documenting it, including every file, leaving out extras, organizing it and naming it well. If your work matches every Proficient entry, you have full credit.
+
+## Self-Check
+
+- After each call, `$sp` is back where it was before.
+- The result comes back in `$v0`, and `main` prints it from there.
+- `gcd` works when `a < b`: `5 17` gives `1`.
+- Every procedure sits below `main`, and each has a comment saying which registers it saves.
