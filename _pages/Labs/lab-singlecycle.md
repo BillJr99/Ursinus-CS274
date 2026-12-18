@@ -5,6 +5,10 @@ title: "CS274: Computer Architecture - Lab: Tracing the Single Cycle Datapath"
 
 
 info:
+  purpose: "Before you can simulate the single cycle processor in software, you have to run it in your head: for one instruction, which parts of the datapath are used, what value is on each wire, and what each control signal must be. This lab builds that skill with paper traces, and then turns one trace into the first lines of your simulator."
+  tilt:
+    task: "Trace four MIPS instructions through the datapath by hand, then write a small program that decodes and executes `add` and compare it with your trace. Answer textbook questions 4.1 and 4.2."
+    criteria: "I look for correct values on the datapath and a reason for every control signal, a simulator that matches your paper trace, and complete textbook answers. The rubric below lists every item."
   coursenum: CS274
   points: 100
   goals:
@@ -67,11 +71,11 @@ info:
       progressing: "Two of three are answered with reasoning"
       proficient: "Textbook questions 4.1 and 4.2 and the question on why sub changes only the ALU operation are answered with reasoning"
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
-      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
-      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
-      proficient: "Submitted on or before the due date and time, with no late penalty"
+      description: "On time"
+      preemerging: "Not submitted before it locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before it locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "You did not submit where the assignment says (for example, you emailed it or shared a link nobody can open), or the submission cannot be opened"
@@ -79,7 +83,7 @@ info:
       progressing: "You submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a duplicate submission, or a missing team member name"
       proficient: "Submitted once in Canvas, with source files, images or ASCII sketches, and a readme; every link and attachment opens without asking for permission"
     - weight: 6
-      description: "Documentation"
+      description: "Documented"
       preemerging: "There is no readme, report, or comments, or they do not relate to the work you submitted"
       beginning: "Documentation is thin: the readme and the comments mostly restate the code or the task, and a reader would have to guess how to build and run the work"
       progressing: "Documentation covers most of what the assignment asks (the readme and the comments), but one expected item is missing or a step needed to build and run the work is left out"
@@ -97,13 +101,13 @@ info:
       progressing: "You included one or two stray items (for example, one build artifact, an editor file, or an old copy)"
       proficient: "The submission contains only what was asked for: no compiled output, IDE or OS files, duplicate photos, or old copies, and no secrets, passwords, or personal data"
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "Nothing is organized: everything is in one place or one block, so the grader cannot tell what is what"
       beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
       progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
       proficient: "The paper traces, the simulator, and the readme are separate and ordered Part 1 then Part 2"
     - weight: 3
-      description: "Naming"
+      description: "Properly named"
       preemerging: "Names ignore the assignment and follow no consistent convention, so files cannot be told apart by name"
       beginning: "Several names ignore the assignment, the convention changes from file to file, or names are vague (x, temp, file1, final2)"
       progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
@@ -124,43 +128,63 @@ tags:
 
 ---
 
-**Note**: This lab is the in-class companion to the [Single Cycle Datapath and Control programming assignment](../Assignments/SingleCycle).  Here, you will trace the datapath *by hand* and start a small simulator for a single instruction; in the assignment, you will grow that simulator to support a full (small) instruction set.
+## What to Do
 
-### Purpose
+This lab is the in-class companion to the [Single Cycle Datapath programming assignment](../Assignments/SingleCycle). Here you trace the datapath by hand and start a simulator for one instruction. In the assignment, you grow that simulator to run a full (small) instruction set.
 
-Before you can simulate the single cycle processor in software, you have to be able to execute it in your head: for any one instruction, which datapath components are used, what value is on each wire, and what each control signal must be.  This lab builds that skill with paper traces, and then converts one of your paper traces into the first lines of your simulator.
+### Part 1: Paper Traces of the Datapath
 
-### Task
+Use the datapath diagram in the [MIPS Single Cycle activity](../Activities/MIPSSingleCycle), either by sketching it or by annotating a printout. Assume the instruction is at address `0x00400000`, that `$t0 = 8`, `$t1 = 5`, `$t2 = 12` and `$sp = 0x7FFFEFFC`, and that memory at `0x7FFFF000` contains `42`.
 
-#### Part 1: Paper Traces of the Datapath
+For each instruction below, label:
 
-Using the single cycle datapath diagram from the [MIPS Single Cycle Activity](../Activities/MIPSSingleCycle), trace each of the following instructions.  For each one, sketch (or annotate a printout of) the datapath and label: (1) the value of the PC, (2) the values read from the register file, (3) the ALU inputs and output, (4) any memory address and data values, (5) the value written back (and to where), and (6) the value of every control signal (`RegDst`, `RegWrite`, `ALUSrc`, `ALUOp`, `MemRead`, `MemWrite`, `MemtoReg`, `Branch`, `Jump`).
+1. the value of the PC
+2. the values read from the register file
+3. the ALU inputs and output
+4. any memory address and data values
+5. the value written back, and where it goes
+6. the value of every control signal (`RegDst`, `RegWrite`, `ALUSrc`, `ALUOp`, `MemRead`, `MemWrite`, `MemtoReg`, `Branch`, `Jump`)
 
-Assume the instruction is at address `0x00400000`, that `$t0 = 8`, `$t1 = 5`, `$t2 = 12`, and `$sp = 0x7FFFEFFC`, and that memory at `0x7FFFF000` contains `42`.
+The instructions:
 
 1. `add $t0, $t1, $t2`
 2. `lw $t3, 4($sp)`
 3. `sw $t1, 4($sp)`
-4. `beq $t1, $t2, 0x000C` (**Where does the PC go when the branch is taken?  When it is not taken?  Show the offset arithmetic.**)
+4. `beq $t1, $t2, 0x000C`. **Where does the PC go when the branch is taken? When it is not taken? Show the offset arithmetic.**
 
-**For each trace, write one sentence explaining why each control signal has the value it does.**
+Start with `add`, the simplest: it reads two registers, the ALU adds them, and the result goes back to a register. **For each trace, write one sentence explaining why each control signal has the value it does.**
 
-#### Part 2: A One-Instruction Simulator
+### Part 2: A One-Instruction Simulator
 
-In a programming language of your choice, begin the simulator you will complete in the programming assignment.  You may use arrays to simulate the register file and memory.
+In a programming language of your choice, begin the simulator you will finish in the programming assignment. You may use arrays to simulate the register file and memory.
 
 1. Create a 32-element array of registers and a small memory array.
 2. Hard-code (or read from a file) the single instruction `add $t1, $t2, $t3`.
-3. Decode the instruction into its fields (opcode, `rs`, `rt`, `rd`, `shamt`, `funct`) - you may decode from the assembly text or from the 32-bit machine encoding (the machine encoding is closer to what the real datapath does, and is worth the extra effort).
-4. Set your control signal variables the way your paper trace says they should be set, "execute" the instruction by moving values between your arrays accordingly, and print the destination register before and after.
+3. Decode the instruction into its fields: opcode, `rs`, `rt`, `rd`, `shamt` and `funct`. You may decode the assembly text or the 32-bit machine encoding. The machine encoding is closer to what the real datapath does, and is worth the extra effort.
+4. Set your control signal variables the way your paper trace says, "execute" the instruction by moving values between your arrays, and print the destination register before and after.
 
-Verify that your simulator's register values match your Part 1 paper trace exactly.  **Include the paper traces from Part 1 (photos or ASCII sketches are fine) and this comparison in your readme writeup.**
+Verify that your simulator's register values match your Part 1 paper trace exactly. **Include the paper traces from Part 1 (photos or ASCII sketches are fine) and this comparison in your readme.**
 
-If you finish early, add `sub` - you should find that only the ALU operation changes, and none of the control wiring; **why is that the case?**
+If you finish early, add `sub`. You should find that only the ALU operation changes, and none of the control wiring. **Why is that the case?**
+
+Also answer Patterson and Hennessy textbook questions 4.1 and 4.2 in your readme.
 
 ## What to Turn In
 
-- **Files:** your simulator source, your Part 1 paper traces (photos or ASCII sketches), and a readme with the comparison of your traces to the simulator and your textbook answers.
-- **Where and format:** Upload one zip file to Canvas. The readme can be text, Markdown, or PDF.
-- **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
-- **Leave out:** compiled output, IDE or OS files, duplicate photos, and old copies. Never include secrets, passwords, or personal data.
+Upload one zip file to Canvas with:
+
+- your simulator source
+- your Part 1 paper traces (photos or ASCII sketches)
+- a readme with the comparison of your traces to the simulator, and your textbook answers
+
+Name the files clearly and use one convention throughout. Leave out compiled output, IDE or operating system files, duplicate photos, old copies, and anything secret or personal.
+
+## How It Is Graded
+
+The rubric at the bottom of this page has one row for each trace, each part of the simulator, the comparison and the written answers, plus rows for turning the work in on time, documenting it, including every file, leaving out extras, organizing it and naming it well. If your work matches every Proficient entry, you have full credit.
+
+## Self-Check
+
+- Each trace labels all six items, and every control signal has a reason.
+- For `beq`, you show both the taken and not-taken PC, with the offset arithmetic.
+- Your simulator prints the same register values as your `add` trace.
