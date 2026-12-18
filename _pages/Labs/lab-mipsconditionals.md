@@ -5,6 +5,10 @@ title: "CS274: Computer Architecture - Implementing if Statements in MIPS Assemb
 
 
 info:
+  purpose: "A conditional is a branch, and a branch is how every `if` in every language you know actually runs. In this lab you use a chain of branches to look up a value: you turn the numbers 1 to 12 into month names."
+  tilt:
+    task: "Write a MIPS program that reads a number from 1 to 12 and prints the matching month name. Reject anything outside that range, and list the inputs you tested."
+    criteria: "I look for a correct prompt and read, all twelve months in `.data`, a branch for each case with a clean exit, a clear message for bad input, and a readme of your tests. The rubric below lists every item."
   coursenum: CS274
   points: 100
   goals:
@@ -42,11 +46,11 @@ info:
       progressing: "One case falls through and prints a second month"
       proficient: "Each case jumps to a common exit after printing, so only one month prints, and syscall 10 ends the program"
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
-      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
-      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
-      proficient: "Submitted on or before the due date and time, with no late penalty"
+      description: "On time"
+      preemerging: "Not submitted before it locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before it locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "You did not submit where the assignment says (for example, you emailed it or shared a link nobody can open), or the submission cannot be opened"
@@ -54,7 +58,7 @@ info:
       progressing: "You submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a duplicate submission, or a missing team member name"
       proficient: "Submitted once in Canvas, with an .asm file and a readme; every link and attachment opens without asking for permission"
     - weight: 6
-      description: "Documentation"
+      description: "Documented"
       preemerging: "There is no readme, report, or comments, or they do not relate to the work you submitted"
       beginning: "The documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run your work"
       progressing: "The documentation covers most of what the assignment asks (the comments and the readme), but it leaves out one expected item or one step needed to build and run your work"
@@ -72,13 +76,13 @@ info:
       progressing: "You included one or two stray items (for example, one build artifact, an editor file, or an old copy)"
       proficient: "The submission contains only what was asked for: no simulator output files, IDE or OS files, or old copies of the program, and no secrets, passwords, or personal data"
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "Nothing is organized: everything is in one place or one block, so the grader cannot tell what is what"
       beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
       progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
       proficient: "The data section holds the strings in month order, and the code tests cases in a consistent order (1 through 12) with one exit label"
     - weight: 3
-      description: "Naming"
+      description: "Properly named"
       preemerging: "Names ignore the assignment and follow no consistent convention, so files cannot be told apart by name"
       beginning: "Several names ignore the assignment, the convention changes from file to file, or names are vague (x, temp, file1, final2)"
       progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
@@ -95,15 +99,35 @@ tags:
 
 ---
 
-### What to Do
+## What to Do
 
-In this lab, you will use conditionals to lookup a value based on a numeric input.  
+Review the [MIPS Conditionals activity](../Activities/MIPSConditionals) first. Plan on about an hour.
 
-Prompt the user for a number from 1 to 12, and print the corresponding month.  For example, print "January" to the screen if the user enters the number 1, and print "December" to the screen if they enter the number 12.
+1. Put the twelve month names in `.data` as `.asciiz` strings, each with its own label, in order.
+2. Prompt for a number (`syscall` 4) and read it (`syscall` 5). Save it in its own register.
+3. Compare the number to 1, then to 2, and so on up to 12. When it matches, jump to a block that prints that month with `la` and `syscall` 4.
+4. End each block with a jump to one shared exit label, so a match never falls into the next month. The exit ends the program with `syscall` 10.
+5. If the number is below 1 or above 12, print a short message and go to the exit.
+6. Comment the prompt, the chain of comparisons, each month block and the exit.
+7. Test with `1` (January), `12` (December), `0` and `13`, and at least one value in the middle. Write the inputs and the outputs in your readme.
+
+If the chain of twelve tests feels long, that is the lesson. Later we will see a shorter way to do it with a table of addresses, but you do not need it here.
 
 ## What to Turn In
 
-- **Files:** your `.asm` source file and a readme that lists the inputs you tested, including 1, 12, 0, and 13.
-- **Where and format:** Upload one zip file to Canvas. You may instead upload the two files separately in the same submission.
-- **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
-- **Leave out:** simulator output files, IDE or OS files, and old copies of your program. Never include secrets, passwords, or personal data.
+Upload to Canvas one zip file, or the two files below in one submission:
+
+- your `.asm` file
+- a readme listing the inputs you tested, including 1, 12, 0 and 13
+
+Name the files clearly and use one convention throughout. Leave out simulator output files, IDE or operating system files, old copies, and anything secret or personal.
+
+## How It Is Graded
+
+The rubric at the bottom of this page has one row for each requirement above, plus rows for turning the work in on time, documenting it, including every file, leaving out extras, organizing it and naming it well. If your work matches every Proficient entry, you have full credit.
+
+## Self-Check
+
+- `1` prints January and `12` prints December. Each input prints exactly one month.
+- `0` and `13` print your message and end cleanly.
+- The strings are in month order in `.data`, and the code tests them in the same order.
