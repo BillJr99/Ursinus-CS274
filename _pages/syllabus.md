@@ -192,7 +192,7 @@ schedule:
     title: "Course Overview"
     link: "https://www.billmongan.com/Ursinus-CS274-Overview"
     readings:
-      - rtitle: "Why the First Computers were Made out of Light Bulbs"
+      - rtitle: "Why the First Computers Used Light Bulbs"
         rlink: "https://www.youtube.com/watch?v=FU_YFpfDqqA"
       - rtitle: "Working in the Terminal (LiaScript activity)"
         rlink: "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-Exercises/main/Terminal/liascript-terminal.md"
@@ -214,7 +214,7 @@ schedule:
     readings:
       - rtitle: "COD Chapter 1"
         rlink: false
-      - rtitle: "Astable 555 Timer by Ben Eater"
+      - rtitle: "Eater: Astable 555 Timer"
         rlink: "https://www.youtube.com/watch?v=kRlSFm519Bo"
   - week: "0"
     date: "3"
@@ -259,7 +259,7 @@ schedule:
     date: "3"
     title: "The MIPS Assembly Language and Instructions"
     deliverables:
-      - dtitle: "Programming Assignment: Number System Conversions Handed Out"
+      - dtitle: "Programming Assignment: Number Conversions Handed Out"
         dlink: "./Assignments/Programming/NumberSystemConversion"
         points: 100
         rubricpath: "_pages/Assignments/assignment-numbersystemconversion.md"
@@ -283,7 +283,7 @@ schedule:
     readings:
       - rtitle: "COD Chapter 2.5-2.6"
         rlink: false
-      - rtitle: "Hello World from Scratch on a 6502 by Ben Eater"
+      - rtitle: "Eater: Hello World on a 6502"
         rlink: "https://www.youtube.com/watch?v=LnzuMJLZRdU&list=PLowKtXNTBypFbtuVMUVXNR0z1mu7dp7eH&index=1"
   - week: "3"
     date: "1"
@@ -293,7 +293,7 @@ schedule:
         dlink: "./Labs/MIPSIntro"
         points: 100
         rubricpath: "_pages/Labs/lab-mipsintro.md"
-      - dtitle: "Programming Assignment: Number System Conversions First Draft Due"
+      - dtitle: "Programming Assignment: Number Conversions First Draft Due"
         dlink: "./Assignments/Programming/NumberSystemConversion"
         points: 9
         rubricpath: "_pages/Assignments/assignment-numbersystemconversion.md"
@@ -309,7 +309,7 @@ schedule:
     date: "3"
     title: "MIPS Conditionals"
     readings:
-      - rtitle: "How CPUs Read Machine Code by Ben Eater"
+      - rtitle: "Eater: How CPUs Read Machine Code"
         rlink: "https://www.youtube.com/watch?v=yl8vPW5hydQ&list=PLowKtXNTBypFbtuVMUVXNR0z1mu7dp7eH&index=2"
   - week: "4"
     date: "0"
@@ -328,7 +328,7 @@ schedule:
     title: "MIPS Iteration"
     link: "./Activities/MIPSIteration"
     deliverables:
-      - dtitle: "Programming Assignment: Number System Conversions Due"
+      - dtitle: "Programming Assignment: Number Conversions Due"
         dlink: "./Assignments/Programming/NumberSystemConversion"
         points: 100
         rubricpath: "_pages/Assignments/assignment-numbersystemconversion.md"
@@ -339,7 +339,7 @@ schedule:
     readings:
       - rtitle: "COD Chapter 2.8, 2.10"
         rlink: false
-      - rtitle: "Assembly Language to Machine Code by Ben Eater"
+      - rtitle: "Eater: Assembly to Machine Code"
         rlink: "https://www.youtube.com/watch?v=oO8_2JJV0B4&list=PLowKtXNTBypFbtuVMUVXNR0z1mu7dp7eH&index=3"
   - week: "4"
     date: "3"
@@ -352,13 +352,13 @@ schedule:
         rubricpath: "_pages/Assignments/assignment-mipsprogramming.md"    
   - week: "5"
     date: "0"
-    title: "Lab: Implementing if Statements in MIPS Assembly"
+    title: "Lab: MIPS if Statements"
     deliverables:
       - dtitle: "Lab: Bitwise Logical Operators Due"
         dlink: "./Labs/BitwiseLogic"
         points: 100
         rubricpath: "_pages/Labs/lab-bitwiselogic.md"    
-      - dtitle: "Lab: Implementing if Statements in MIPS Assembly Handed Out"
+      - dtitle: "Lab: MIPS if Statements Handed Out"
         dlink: "./Labs/MIPSConditionals"
         points: 100
         rubricpath: "_pages/Labs/lab-mipsconditionals.md"
@@ -367,7 +367,7 @@ schedule:
     title: "From MIPS to Machine Language: Branches and Jumps"
     link: "./Activities/MachineLanguage"
     deliverables:
-      - dtitle: "Written Assignment: Branch and Jump Address Conversion Practice Handed Out"
+      - dtitle: "Written Assignment: Branch and Jump Practice Handed Out"
         dlink: "./Activities/MachineLanguage"
         points: 10
         submission_types: "written"
@@ -391,7 +391,7 @@ schedule:
     title: "Data Structures"
     link: "./Activities/DataStructures"
     deliverables:
-      - dtitle: "Lab: Implementing if Statements in MIPS Assembly Due"
+      - dtitle: "Lab: MIPS if Statements Due"
         dlink: "./Labs/MIPSConditionals"
         points: 100
         rubricpath: "_pages/Labs/lab-mipsconditionals.md"
@@ -418,7 +418,7 @@ schedule:
         dlink: "./Assignments/MIPSProgramming"
         points: 100
         rubricpath: "_pages/Assignments/assignment-mipsprogramming.md"
-      - dtitle: "Written Assignment: Branch and Jump Address Conversion Practice Due"
+      - dtitle: "Written Assignment: Branch and Jump Practice Due"
         dlink: "./Activities/MachineLanguage"
         points: 10
         submission_types: "written"
@@ -446,7 +446,7 @@ schedule:
         rlink: "https://www.youtube.com/watch?v=xBjQVxVxOxc&list=PLowKtXNTBypFbtuVMUVXNR0z1mu7dp7eH&index=5"
   - week: "8"
     date: "1"
-    title: "Computer Arithmetic: Addition and Subtraction Logic Gates"
+    title: "Arithmetic: Add and Subtract Logic Gates"
     link: "./Activities/ComputerArithmeticAddSubtractLogicGates"
     readings:
       - rtitle: "How Computers Add Numbers by Ben Eater"
@@ -465,7 +465,7 @@ schedule:
         rlink: false
   - week: "8"
     date: "3"
-    title: "Computer Arithmetic: Multiplication, Division, and Floating Point"
+    title: "Arithmetic: Multiply, Divide, Floating Point"
     link: "./Activities/ComputerArithmeticFloatingPoint"
     deliverables:
       - dtitle: "Participation: Self-Assessment Due"
@@ -476,7 +476,7 @@ schedule:
     readings:
       - rtitle: "COD Chapter 3.5"
         rlink: false
-      - rtitle: "What Every Computer Scientist Should Know about Floating Point Arithmetic by David Goldberg"
+      - rtitle: "Goldberg: Floating Point Arithmetic"
         rlink: "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html"
       - rtitle: "RAM and Bus Timing by Ben Eater"
         rlink: "https://www.youtube.com/watch?v=i_wrxBdXTgM&list=PLowKtXNTBypFbtuVMUVXNR0z1mu7dp7eH&index=6"
@@ -524,7 +524,7 @@ schedule:
     date: "1"
     title: "MIPS Processor Design: The ALU"
     deliverables:
-      - dtitle: "Programming Assignment: Floating Point Bit Fields Handed Out"
+      - dtitle: "Programming Assignment: Float Bit Fields Handed Out"
         dlink: "./Assignments/FloatingPoint"
         points: 100
         rubricpath: "_pages/Assignments/assignment-floatingpoint.md"
@@ -564,7 +564,7 @@ schedule:
         dlink: "./Labs/SingleCycle"
         points: 100
         rubricpath: "_pages/Labs/lab-singlecycle.md"
-      - dtitle: "Programming Assignment: Floating Point Bit Fields First Draft Due"
+      - dtitle: "Programming Assignment: Float Bit Fields First Draft Due"
         dlink: "./Assignments/FloatingPoint"
         points: 9
         rubricpath: "_pages/Assignments/assignment-floatingpoint.md"
@@ -607,7 +607,7 @@ schedule:
         dlink: "./Labs/ALU1Bit"
         points: 100
         rubricpath: "_pages/Labs/lab-alu1bit.md"    
-      - dtitle: "Programming Assignment: Floating Point Bit Fields Due"
+      - dtitle: "Programming Assignment: Float Bit Fields Due"
         dlink: "./Assignments/FloatingPoint"
         points: 100
         rubricpath: "_pages/Assignments/assignment-floatingpoint.md"  
@@ -626,7 +626,7 @@ schedule:
         dlink: "./Labs/SingleCycle"
         points: 100
         rubricpath: "_pages/Labs/lab-singlecycle.md"
-      - dtitle: "Assignment: Single Cycle Datapath and Control Handed Out"
+      - dtitle: "Assignment: Single Cycle Datapath Handed Out"
         dlink: "./Assignments/SingleCycle"
         points: 100
         rubricpath: "_pages/Assignments/assignment-singlecycle.md"          
@@ -654,7 +654,7 @@ schedule:
         dlink: "./Labs/ALU4Bit"
         points: 100
         rubricpath: "_pages/Labs/lab-alu4bit.md"    
-      - dtitle: "Assignment: Single Cycle Datapath and Control First Draft Due"
+      - dtitle: "Assignment: Single Cycle Datapath First Draft Due"
         dlink: "./Assignments/SingleCycle"
         points: 9
         rubricpath: "_pages/Assignments/assignment-singlecycle.md"
@@ -691,7 +691,7 @@ schedule:
         dlink: "./Labs/ALU4Bit"
         points: 100
         rubricpath: "_pages/Labs/lab-alu4bit.md"
-      - dtitle: "Assignment: Single Cycle Datapath and Control Due"
+      - dtitle: "Assignment: Single Cycle Datapath Due"
         dlink: "./Assignments/SingleCycle"
         points: 100
         rubricpath: "_pages/Assignments/assignment-singlecycle.md"          
