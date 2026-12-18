@@ -5,6 +5,10 @@ title: "CS274: Computer Architecture - Participation Pre Assessment"
 
 
 info:
+  purpose: "A short reflection now helps me teach you better. Several times this term you will write a self-assessment of how you take part in the course. This first one has no grade. It asks how you like to contribute and where you want to grow, so that later assessments have something to measure against."
+  tilt:
+    task: "Write about one page on how you are comfortable contributing to class, which two areas you will emphasize, and one area you want to develop with me."
+    criteria: "I look for honest, concrete examples under each of the three questions. The rubric below lists every item."
   coursenum: CS274
   points: 10
   rubric:
@@ -33,11 +37,11 @@ info:
       progressing: "A grade is stated with a thin justification"
       proficient: "States a grade out of 10 and ties it to the areas you described"
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "6 to 10 days late, or not submitted"
-      beginning: "3 to 5 days late (30% to 50% off)"
-      progressing: "1 or 2 days late (10% to 20% off)"
-      proficient: "Submitted by the due date"
+      description: "On time"
+      preemerging: "Not submitted before it locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before it locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "Not submitted in Canvas, or cannot be opened"
@@ -51,7 +55,7 @@ info:
       progressing: "Mostly clear, with some gaps"
       proficient: "The reflection is clear, in complete sentences, and about one page"
     - weight: 4
-      description: "All required parts included"
+      description: "All required files included"
       preemerging: "Only one part is present"
       beginning: "Two parts are missing"
       progressing: "One part is missing"
@@ -63,13 +67,13 @@ info:
       progressing: "A stray item is attached"
       proficient: "Only the reflection is submitted"
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "No structure"
       beginning: "Order is hard to follow"
       progressing: "Order is mostly clear"
       proficient: "The comfort areas, development goals, and grade appear in a logical order"
     - weight: 3
-      description: "Naming"
+      description: "Properly named"
       preemerging: "Not identifiable"
       beginning: "Both the title and your name are missing"
       progressing: "The name or title is missing"
@@ -80,19 +84,29 @@ tags:
   
 ---
 
-At various times during the course, you will be asked to write a brief self-assessment \[[^1]\] (one page is fine, though there is no limit) that includes a grade on your performance to date (out of the number of points given here).
+## What to Do
 
-## Pre-Assessment
+Write about one page. There is no length limit, and typed text is fine.
 
-At the pre-assessment stage, you should consider and discuss the ways in which you feel most comfortable contributing to the class, and the ways in which you would like to develop new skills in collaborating with your peers.  For example, you may feel comfortable providing written feedback on message boards or on our chat forum, or answering questions in class, but less comfortable contributing directly to classroom discussions.  You should identify at least two areas in which you plan to emphasize your contributions to the classroom environment through participation, and one area that you plan to develop with me.  I'd like to know your thoughts about this so that I can better emphasize your strengths in classroom activities while also providing opportunities for you to grow outside of your comfort zone.  No self-assigned grade or assessment is required at the pre-assessment step.
+1. Describe the ways you feel most comfortable contributing to the class. For example, you may like to give written feedback on message boards or the chat forum, or to answer questions in class, but feel less comfortable joining a whole-class discussion.
+2. Name at least two areas where you plan to emphasize your contributions. Give a concrete example for each.
+3. Name one skill you want to develop with your peers, or with me. I use your answer to build on your strengths and to give you chances to grow outside your comfort zone.
+4. You do not need to give yourself a grade at this stage.
 
-Please refer to the [Self-Assessment](./SelfAssessment) that you will complete later to get a better idea of the reflections you'll be doing.
+The later [Self-Assessment](./SelfAssessment) shows the reflections you will do, so read it for an idea of what we will come back to.
 
 ## What to Turn In
 
-- **Files:** one reflection of about a page that names the ways you are comfortable contributing, at least two areas you plan to emphasize, and one area you want to develop with the instructor. No grade is needed at this stage.
-- **Where and format:** Submit it as one entry in Canvas, as typed text or a short PDF.
-- **Naming:** Give it a clear title, such as `Pre-Assessment`, and put your name on it.
-- **Leave out:** everything except the reflection. Never include secrets, passwords, or personal data.
+Submit one entry in Canvas, as typed text or a short PDF. Put your name on it and give it a clear title such as `Pre-Assessment`. Include only the reflection, and nothing secret or personal beyond what you choose to share about class.
 
-[^1]: This evaluation is adapted heavily from materials provided courtesy of Dr. Abby Kluchin
+## How It Is Graded
+
+The rubric at the bottom of this page has one row for each question above, plus rows for turning the work in on time, clarity, including every part, leaving out extras, organizing it and naming it. If your work matches every Proficient entry, you have full credit.
+
+## Self-Check
+
+- You answered all three questions, and each has a concrete example.
+- You named at least two areas and one skill to develop.
+- Your name and title are on the first line.
+
+This evaluation is adapted heavily from materials provided courtesy of Dr. Abby Kluchin.
