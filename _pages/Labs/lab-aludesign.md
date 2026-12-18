@@ -5,6 +5,10 @@ title: "CS274: Computer Architecture - ALU Design"
 excerpt: "CS274: Computer Architecture - ALU Design"
 
 info:
+  purpose: "This is the original combined ALU design lab, kept as an end-to-end practice exercise. If you can work through it from an empty folder without looking at your earlier submissions, you have the VHDL design workflow down. It is also good review before the 4 Bit ALU lab."
+  tilt:
+    task: "Write and test VHDL for a 2-bit AND, a 2-bit OR, a full adder, a 3-bit AND and a 4-to-1 multiplexor, then wire a 1 bit ALU from them. Use both structural and behavioral descriptions."
+    criteria: "I look for working components with testbenches, a structural ALU, a clear compile, run and waveform procedure in your readme, and answers to the lab's questions. The rubric below lists every item."
   coursenum: CS274
   points: 100
   goals:
@@ -55,11 +59,11 @@ info:
       progressing: "The commands are shown but the waveform is missing"
       proficient: "The readme shows the ghdl commands and a gtkwave waveform that matches the tests"
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
-      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
-      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
-      proficient: "Submitted on or before the due date and time, with no late penalty"
+      description: "On time"
+      preemerging: "Not submitted before it locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before it locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "You did not submit where the assignment says (for example, you emailed it or shared a link nobody can open), or the submission cannot be opened"
@@ -67,7 +71,7 @@ info:
       progressing: "You submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a duplicate submission, or a missing team member name"
       proficient: "Submitted once in Canvas, with the .vhd files and a readme (text, PDF, or Markdown); every link and attachment opens without asking for permission"
     - weight: 6
-      description: "Documentation"
+      description: "Documented"
       preemerging: "There is no readme, report, or comments, or they do not relate to the work you submitted"
       beginning: "The documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run your work"
       progressing: "The documentation covers most of what the assignment asks (the comments and the readme), but it leaves out one expected item or one step needed to build and run your work"
@@ -85,13 +89,13 @@ info:
       progressing: "You included one or two stray items (for example, one build artifact, an editor file, or an old copy)"
       proficient: "The submission contains only what was asked for: no ghdl work libraries (work-obj93.cf), compiled executables, .vcd waveform dumps, editor or OS files, or old copies of the VHDL, and no secrets, passwords, or personal data"
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "Nothing is organized: everything is in one place or one block, so the grader cannot tell what is what"
       beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
       progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
       proficient: "Components are in separate files, built from gates up to the ALU, and the readme follows the same order"
     - weight: 3
-      description: "Naming"
+      description: "Properly named"
       preemerging: "Names ignore the assignment and follow no consistent convention, so files cannot be told apart by name"
       beginning: "Several names ignore the assignment, the convention changes from file to file, or names are vague (x, temp, file1, final2)"
       progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
@@ -115,13 +119,15 @@ tags:
 
 ---
 
-**Note**: This is the original combined ALU design lab, which has since been split into the [Adder Design](../Labs/AdderDesign) and [1 Bit ALU](../Labs/ALU1Bit) labs.  It is provided here as an end-to-end practice exercise: if you can work through this page from a blank directory without referring back to your prior submissions, you have mastered the VHDL design workflow for the ALU.  It also makes a good review before designing the [4 Bit ALU](../Labs/ALU4Bit).
+## What to Do
 
-In this lab, you will use a tool called [ghdl](http://ghdl.free.fr/download.html) to compile Virtual Hardware Description Language (VHDL) code that describes circuit wirings for various logic components.  On Mac OS systems, you can install ghdl using [homebrew](https://brew.sh/) via this command: `brew install --cask ghdl gtkwave`, and on Linux, you can install using this command: `sudo apt-get install ghdl gtkwave` (these will also install the gtkwave system that Windows users will download later in this lab).
+This lab has since been split into the [Adder Design](../Labs/AdderDesign) and [1 Bit ALU](../Labs/ALU1Bit) labs. It stays here as practice: do it after those two, and before the [4 Bit ALU](../Labs/ALU4Bit).
+
+You use [ghdl](http://ghdl.free.fr/download.html) to compile Virtual Hardware Description Language (VHDL) code, which describes circuit wiring for logic components. On macOS, install it with [homebrew](https://brew.sh/): `brew install --cask ghdl gtkwave`. On Linux, use `sudo apt-get install ghdl gtkwave`. These also install the gtkwave system that Windows users download later in this lab.
 
 ### Background: VHDL
 
-A basic circuit can be expressed using the VHDL language as follows:
+A basic circuit looks like this. It has two input pins and a single output pin, and its behavior is the formula `a and b` with an optional 2 ns delay that simulates propagation delay.
 
 <!-- run: id=cs274-lab-aludesign-1 viz=wave -->
 ```vhdl
@@ -142,9 +148,7 @@ end;
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS274/viz/#cs274-lab-aludesign-1) <!-- code-viz link -->
 
-This `and` gate features two input pins and a single output pin.  Its behavior is defined using the logic formula `a and b` with an optional 2 ns delay (to simulate propagation delay).
-
-To test a circuit, you can create a `testbench` that actuates the circuit with values you can specify:
+To test a circuit, write a `testbench` that applies values you choose. It has no pins of its own. It creates signals for the pins of the circuit it tests (`input` and `output`), imports the `and2` circuit, and starts a process that tests each set of values and asserts the output.
 
 <!-- run: id=cs274-lab-aludesign-2 viz=wave setup=cs274-lab-aludesign-1 -->
 ```vhdl
@@ -184,13 +188,9 @@ end;
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS274/viz/#cs274-lab-aludesign-2) <!-- code-viz link -->
 
-This testbench has no pins of its own, but rather creates signals for the pins of the circuit it is testing (`input` and `output`).  It imports the `and2` circuit, and starts a process to test each set of values and assert their output.
-
 #### Structural Circuit Definitions
 
-An important feature of VHDL is that it allows you to import other components and wire them directly, rather than having to define everything behaviorally through potentially complex boolean logic formulas.
-
-For example, suppose you've created the `and` gate above and a similar `xor` gate.  You could combine them by simulating the wiring using a structural definition to create a half adder:
+VHDL lets you import other components and wire them directly, instead of writing everything as one boolean formula. If you have the `and` gate above and a similar `xor` gate, you can wire them as a **structural** definition of a half adder:
 
 ```vhdl
 library IEEE;
@@ -225,7 +225,7 @@ end structural;
 
 ### Using ghdl
 
-You can compile and run your vhdl program by compiling each vhdl file, and simulating the testbench:
+Compile each vhdl file, and simulate the testbench:
 
 ```
 ghdl -a and2.vhd
@@ -233,9 +233,8 @@ ghdl -a and2_tb.vhd
 ghdl -e and2_tb
 ghdl -r and2_tb --vcd=waveform.vcd # on some systems, the command may be: ./and2_tb --vcd=waveform.vcd
 ```
-This will output the report statements within the testbench and output a waveform timeline that you can view in `gtkwave`.
 
-You can view the waveform by downloading a tool called [gtkwave](https://sourceforge.net/projects/gtkwave/), and running:
+This prints the `report` statements in the testbench and writes a waveform timeline. View it with [gtkwave](https://sourceforge.net/projects/gtkwave/):
 
 ```
 gtkwave waveform.vcd
@@ -243,22 +242,36 @@ gtkwave waveform.vcd
 
 You may need to zoom in and out of the gtk window to see the whole waveform.
 
-### What to Do
+### The Steps
 
-1. Create and test a 2-bit and gate
-2. Create and test a 2-bit or gate
-3. Create and test a full adder that accepts `a`, `b`, and `carryIn`, and outputs `sum` and `carryOut`, either behaviorally or structurally.
-4. Create and test a 3-bit and gate
+Test each component with a testbench before you go on.
+
+1. Create and test a 2-bit and gate.
+2. Create and test a 2-bit or gate.
+3. Create and test a full adder that accepts `a`, `b` and `carryIn`, and outputs `sum` and `carryOut`, either behaviorally or structurally.
+4. Create and test a 3-bit and gate.
 5. Create and test a 4-to-1 multiplexor according to this design:
 <img src="https://www.tutorialspoint.com/digital_circuits/images/4_1_multiplexer.jpg" alt="4-1 multiplexor">
 <br>
 <img src="https://www.tutorialspoint.com/digital_circuits/images/4_1_multiplexer_circuit_diagram.jpg" alt="Circuit design for the 4-1 multiplexor">
-6. Create a structural ALU component that wires together a 2-bit and gate, a 2-bit or gate, and a full adder, and then multiplexes them together according to a select input, as shown in this design:
+6. Create a structural ALU component that wires together a 2-bit and gate, a 2-bit or gate and a full adder, and then multiplexes them together according to a select input, as shown in this design:
 <img src="https://max.cs.kzoo.edu/cs230/Resources/ALU/SimpleALU.png" alt="1 bit ALU">
 
 ## What to Turn In
 
-- **Files:** a `.vhd` file and a testbench file for each component and for the ALU, and a readme that shows how to compile, run, and view the waveform and answers the lab's questions.
-- **Where and format:** Upload one zip file to Canvas. The readme can be text, PDF, or Markdown.
-- **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
-- **Leave out:** ghdl work libraries (`work-obj93.cf`), compiled executables, `.vcd` waveform dumps, editor or OS files, and old copies of your VHDL. Never include secrets, passwords, or personal data.
+Upload one zip file to Canvas with:
+
+- a `.vhd` file and a testbench file for each component and for the ALU
+- a readme (text, PDF or Markdown) that shows how to compile, run and view the waveform, and answers the lab's questions
+
+Name the files clearly and use one convention throughout. Leave out ghdl work libraries (`work-obj93.cf`), compiled executables, `.vcd` waveform dumps, editor or operating system files, old copies, and anything secret or personal.
+
+## How It Is Graded
+
+The rubric at the bottom of this page has one row for each component, the structural and behavioral approaches and the compile and waveform steps, plus rows for turning the work in on time, documenting it, including every file, leaving out extras, organizing it and naming it well. If your work matches every Proficient entry, you have full credit.
+
+## Self-Check
+
+- Every testbench ends with "Testbench finished" and no failed assertions.
+- The ALU's select input picks the AND, OR or add result, and you tested all three.
+- You can rebuild everything from your readme in a fresh folder.
