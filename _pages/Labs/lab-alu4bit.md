@@ -247,19 +247,37 @@ Create and use a 4-bit `or` gate, and a `not` gate, to bitwise `or` together all
 
 The [1-Bit ALU lab](../Labs/ALU1Bit) explains why each flag works, with a truth table for overflow. Here are the same four formulas in the `results` and `carry(4 downto 0)` naming from this page. Where the lab asks you to build a flag from gates, as with the extra-credit zero flag, the formula tells you which gates to wire.
 
+**Zero:** OR all the bits and invert.
+
 ```vhdl
-zero     <= not (results(3) or results(2) or results(1) or results(0));
-overflow <= carry(3) xor carry(4);   -- carry into the MSB slice xor carry out of it
-negative <= results(3);              -- the sign bit
-CarryOut <= carry(4);                -- the top of the ripple chain
+zero <= not (results(3) or results(2) or results(1) or results(0));
 ```
 
-Check each against a worked case:
+Check: `0101 - 0101` is `0101 + 1010 + 1`, so `results = "0000"` and `zero = 1`.
 
-* **Zero:** `0101 - 0101` is `0101 + 1010 + 1`, so `results = "0000"` and `zero = 1`.
-* **Overflow:** `0111 + 0001` gives `carry(3) = 1` and `carry(4) = 0`, so overflow is 1 (the result `1000` is -8, not 8).
-* **Negative:** `0011 - 0101` gives `results = "1110"` (-2), so `results(3) = 1`. In this lab's `less` modification you xor this bit with `ovf`, so the answer stays correct when the subtraction itself overflows.
-* **Carry-out:** `1111 + 0001` gives `results = "0000"` and `carry(4) = 1`, but overflow is 0 (`1 xor 1`), because signed -1 + 1 = 0 is correct.
+**Overflow:** the carry into the MSB slice xor the carry out of it.
+
+```vhdl
+overflow <= carry(3) xor carry(4);
+```
+
+Check: `0111 + 0001` gives `carry(3) = 1` and `carry(4) = 0`, so overflow is 1 (the result `1000` is -8, not 8).
+
+**Negative (less):** the sign bit.
+
+```vhdl
+negative <= results(3);
+```
+
+Check: `0011 - 0101` gives `results = "1110"` (-2), so `results(3) = 1`. In this lab's `less` modification you xor this bit with `ovf`, so the answer stays correct when the subtraction itself overflows.
+
+**Carry-out:** the top of the ripple chain.
+
+```vhdl
+CarryOut <= carry(4);
+```
+
+Check: `1111 + 0001` gives `results = "0000"` and `carry(4) = 1`, but overflow is 0 (`1 xor 1`), because signed -1 + 1 = 0 is correct.
 
 ### Testing the 4-Bit ALU
 

@@ -123,7 +123,7 @@ tags:
 
 This lab has since been split into the [Adder Design](../Labs/AdderDesign) and [1 Bit ALU](../Labs/ALU1Bit) labs. It stays here as practice: do it after those two, and before the [4 Bit ALU](../Labs/ALU4Bit).
 
-This lab uses `ghdl` and `gtkwave`. Install and check them with [Installing the Tools](../Labs/AdderDesign#installing-the-tools) in the Adder Design lab. On macOS, `brew install --cask ghdl gtkwave` installs both. On Linux, run `sudo apt-get install ghdl gtkwave`.
+This lab uses [`ghdl`](http://ghdl.free.fr/download.html) and `gtkwave`. Install and check them with [Installing the Tools](../Labs/AdderDesign#installing-the-tools) in the Adder Design lab. On macOS, `brew install --cask ghdl gtkwave` installs both. On Linux, run `sudo apt-get install ghdl gtkwave`.
 
 ### Background: VHDL
 

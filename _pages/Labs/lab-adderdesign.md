@@ -119,7 +119,7 @@ tags:
 
 ## What to Do
 
-Plan on one to two hours, mostly for installing and learning the workflow. You use `ghdl` to compile and simulate VHDL, which describes circuit wiring in text, and `gtkwave` to show the waveform file the simulation produces. If you have trouble installing them, use the [online editor](#online-vhdl-editor) at the bottom of this page, or run this in your browser:
+Plan on one to two hours, mostly for installing and learning the workflow. You use [`ghdl`](http://ghdl.free.fr/download.html) to compile and simulate VHDL, which describes circuit wiring in text, and `gtkwave` to show the waveform file the simulation produces. If you have trouble installing them, use the [online editor](#online-vhdl-editor) at the bottom of this page, or run this in your browser:
 
 <iframe height="500px" width="100%" src="{{ site.baseurl }}/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-CS274%2Fgh-pages%2Ffiles%2Freplit%2FVHDLExample.zip&title=VHDL%20Example" scrolling="yes" frameborder="no" allowfullscreen="true" sandbox="allow-scripts allow-same-origin"></iframe>
 
