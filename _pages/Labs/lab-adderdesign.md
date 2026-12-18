@@ -5,6 +5,10 @@ title: "CS274: Computer Architecture - Adder Design"
 
 
 info:
+  purpose: "An adder is the first circuit that does arithmetic, and VHDL lets you describe it as text and watch it work. In this lab you learn the whole VHDL workflow on small gates: write a component, write a testbench, simulate it and read the waveform. Then you wire gates together into a half adder and a full adder, the way hardware reuses parts."
+  tilt:
+    task: "Install ghdl and gtkwave, then write and test a 2-bit AND, XOR and OR gate and a full adder built from two half adders. Show your commands and a waveform in your readme."
+    criteria: "I look for working gates and adders with testbenches, a full adder wired from two half adders, a readme with your ghdl commands and a waveform, and answers to the bolded questions. The rubric below lists every item."
   coursenum: CS274
   points: 100
   goals:
@@ -55,11 +59,11 @@ info:
       progressing: "The steps are shown but the waveform is missing or unexplained"
       proficient: "The readme shows the ghdl -a, -e, and -r steps you ran, and a waveform screenshot or description from gtkwave that matches the expected timing"
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
-      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
-      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
-      proficient: "Submitted on or before the due date and time, with no late penalty"
+      description: "On time"
+      preemerging: "Not submitted before it locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before it locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "You did not submit where the assignment says (for example, you emailed it or shared a link nobody can open), or the submission cannot be opened"
@@ -67,7 +71,7 @@ info:
       progressing: "You submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a duplicate submission, or a missing team member name"
       proficient: "Submitted once in Canvas, with the .vhd files and a readme (text, PDF, or Markdown); every link and attachment opens without asking for permission"
     - weight: 6
-      description: "Documentation"
+      description: "Documented"
       preemerging: "There is no readme, report, or comments, or they do not relate to the work you submitted"
       beginning: "The documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run your work"
       progressing: "The documentation covers most of what the assignment asks (the comments and the readme), but it leaves out one expected item or one step needed to build and run your work"
@@ -85,13 +89,13 @@ info:
       progressing: "You included one or two stray items (for example, one build artifact, an editor file, or an old copy)"
       proficient: "The submission contains only what was asked for: no ghdl work libraries (work-obj93.cf), compiled executables, .vcd waveform dumps, editor or OS files, or old copies of the VHDL, and no secrets, passwords, or personal data"
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "Nothing is organized: everything is in one place or one block, so the grader cannot tell what is what"
       beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
       progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
       proficient: "Each component and its testbench are in separate files, built in order from the gates up to the full adder, and the readme follows the same order"
     - weight: 3
-      description: "Naming"
+      description: "Properly named"
       preemerging: "Names ignore the assignment and follow no consistent convention, so files cannot be told apart by name"
       beginning: "Several names ignore the assignment, the convention changes from file to file, or names are vague (x, temp, file1, final2)"
       progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
@@ -113,53 +117,44 @@ tags:
 
 ---
 
-In this lab, you will use a tool called [ghdl](http://ghdl.free.fr/download.html) to compile Virtual Hardware Description Language (VHDL) code that describes circuit wirings for various logic components.  On Mac OS systems, you can install ghdl using [homebrew](https://brew.sh/) via this command: `brew install --cask ghdl gtkwave`, and on Linux, you can install using this command: `sudo apt-get install ghdl gtkwave` (these will also install the gtkwave system that Windows users will download later in this lab).  Alternatively, if you have any difficulty running these tools locally, you can run many ghdl commands through the VHDL example shown below:
+## What to Do
+
+Plan on one to two hours, mostly for installing and learning the workflow. You use `ghdl` to compile and simulate VHDL, which describes circuit wiring in text, and `gtkwave` to show the waveform file the simulation produces. If you have trouble installing them, use the [online editor](#online-vhdl-editor) at the bottom of this page, or run this in your browser:
 
 <iframe height="500px" width="100%" src="{{ site.baseurl }}/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-CS274%2Fgh-pages%2Ffiles%2Freplit%2FVHDLExample.zip&title=VHDL%20Example" scrolling="yes" frameborder="no" allowfullscreen="true" sandbox="allow-scripts allow-same-origin"></iframe>
 
-
-Using these tools, you will implement an adder circuit using the VHDL language.
-
 ### Installing the Tools
-
-We'll use two programs in this lab: `ghdl` (which compiles and simulates your VHDL code) and `gtkwave` (which displays the waveform files that the simulation produces, so you can see your signals change over time).  Here's how to install them on each platform:
 
 **Windows**
 
-1. Download the latest GHDL release for Windows from the [GHDL releases page](https://github.com/ghdl/ghdl/releases) (look for a `.zip` or installer ending in `mingw64` or `ucrt64` under "Assets").
-2. Extract or install it, and add the `bin` folder (the one containing `ghdl.exe`) to your system `PATH` so you can run `ghdl` from any command prompt.  You can do this by searching for "Edit the system environment variables" in the Start menu, clicking "Environment Variables...", and appending the folder to the `Path` variable.
+1. Download the latest GHDL release for Windows from the [GHDL releases page](https://github.com/ghdl/ghdl/releases). Look for a `.zip` or installer ending in `mingw64` or `ucrt64` under "Assets".
+2. Extract or install it, and add the `bin` folder (the one with `ghdl.exe`) to your system `PATH`. Search the Start menu for "Edit the system environment variables", click "Environment Variables...", and append the folder to `Path`.
 3. Download and install GTKWave from the [GTKWave SourceForge page](https://sourceforge.net/projects/gtkwave/), and add its `bin` folder to your `PATH` as well.
-4. Alternatively, if you already use [MSYS2](https://www.msys2.org/), you can install both at once from an MSYS2 terminal with: `pacman -S mingw-w64-x86_64-ghdl-llvm mingw-w64-x86_64-gtkwave`
+4. Alternatively, if you use [MSYS2](https://www.msys2.org/), install both from an MSYS2 terminal with `pacman -S mingw-w64-x86_64-ghdl-llvm mingw-w64-x86_64-gtkwave`.
 
 **macOS**
 
-1. Install [homebrew](https://brew.sh/) if you don't already have it.
+1. Install [homebrew](https://brew.sh/) if you do not have it.
 2. Run `brew install ghdl` in a Terminal window.
-3. Run `brew install --cask gtkwave` to install the GTKWave application.
-4. On Apple Silicon Macs, the first time you open GTKWave, macOS Gatekeeper may warn you that the app is from an unidentified developer.  If that happens, right-click (or Control-click) the GTKWave app in your Applications folder and choose "Open" — you only need to do this once.
+3. Run `brew install --cask gtkwave`. (`brew install --cask ghdl gtkwave` also works.)
+4. On Apple Silicon Macs, the first time you open GTKWave, macOS may warn that the app is from an unidentified developer. Right-click (or Control-click) the app in your Applications folder and choose "Open". You only need to do this once.
 
 **Linux**
 
-1. Run `sudo apt-get install ghdl gtkwave` (on Debian/Ubuntu-based systems; use your distribution's package manager otherwise).
+1. Run `sudo apt-get install ghdl gtkwave` (Debian and Ubuntu; use your distribution's package manager otherwise).
 
-**Verify Your Install**
-
-Before going any further, open a fresh terminal window and run:
+**Verify.** In a fresh terminal window, run:
 
 ```
 ghdl --version
 gtkwave --version
 ```
 
-If both commands print a version number, you're ready to go.  If you get a "command not found" error, the tool isn't on your `PATH` yet — revisit the steps above (and on Windows, make sure you opened a *new* command prompt after editing the `PATH`).
-
-**If All Else Fails**
-
-Don't let tool installation stop you!  The [EDA Playground](https://edaplayground.com/) (described at the bottom of this page) runs GHDL and a waveform viewer entirely in your browser with nothing to install.
+If both print a version number, you are ready. If you get "command not found", the tool is not on your `PATH` yet. Revisit the steps above, and on Windows open a *new* command prompt after you edit the `PATH`.
 
 ### Background: VHDL
 
-A basic circuit can be expressed using the VHDL language as follows:
+A basic circuit looks like this:
 
 <!-- run: id=cs274-lab-adderdesign-1 viz=wave -->
 ```vhdl
@@ -181,9 +176,9 @@ end;
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS274/viz/#cs274-lab-adderdesign-1) <!-- code-viz link -->
 
-This `and` gate features two input pins and a single output pin.  Its behavior is defined using the logic formula `a and b` with an optional 2 ns delay (to simulate propagation delay).
+This `and` gate has two input pins and one output pin. Its behavior is the formula `a and b` with an optional 2 ns delay to simulate propagation delay.
 
-To test a circuit, you can create a `testbench` that actuates the circuit with values you can specify:
+To test a circuit, write a `testbench` that applies values you choose:
 
 <!-- run: id=cs274-lab-adderdesign-2 viz=wave setup=cs274-lab-adderdesign-1 -->
 ```vhdl
@@ -223,11 +218,11 @@ end;
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS274/viz/#cs274-lab-adderdesign-2) <!-- code-viz link -->
 
-This testbench has no pins of its own, but rather creates signals for the pins of the circuit it is testing (`input` and `output`).  It imports the `and2` circuit, and starts a process to test each set of values and assert their output.
+The testbench has no pins of its own. It creates signals for the pins of the circuit under test (`input` and `output`), imports the `and2` circuit, and starts a process that tests each set of values and asserts the output.
 
 ### Using ghdl
 
-You can compile and run your vhdl program by compiling each vhdl file, and simulating the testbench:
+Compile each vhdl file, then simulate the testbench:
 
 ```
 ghdl -a and2.vhd
@@ -236,65 +231,57 @@ ghdl -e and2_tb
 ghdl -r and2_tb --vcd=waveform.vcd # on some systems, this command may be: ./and2_tb --vcd=waveform.vcd
 ```
 
-This will output the report statements within the testbench and output a waveform timeline that you can view in `gtkwave`.
+You will run this same workflow in every VHDL lab. Here is what each command does:
 
-Let's walk through what each of those commands actually does, because you'll be running this same workflow in every VHDL lab this semester:
+1. `ghdl -a and2.vhd` **analyzes** the file: it checks the syntax and adds the compiled entity to a *work library* (a file such as `work-obj93.cf` appears in your folder). **Order matters.** Analyze a component before any file that uses it: gates first, then the parts built from them, then the testbench last.
+2. `ghdl -a and2_tb.vhd` analyzes the testbench the same way. Since `and2` is in the work library, the testbench's `component and2` declaration can be matched to it.
+3. `ghdl -e and2_tb` **elaborates** the design: it takes the top-level entity (the testbench) and links everything it needs into a runnable simulation. Pass the **entity name**, with no `.vhd` extension. It must match the `entity and2_tb is` line.
+4. `ghdl -r and2_tb --vcd=waveform.vcd` **runs** the simulation. GHDL prints any `report` or failed `assert` messages, and the `--vcd` flag records every signal change, with its time, in `waveform.vcd` (a "Value Change Dump").
 
-1. `ghdl -a and2.vhd` — **analyze** the file.  This is GHDL's word for "syntax-check and compile."  It parses `and2.vhd`, checks it for errors, and adds the compiled `and2` entity to a *work library* (you'll notice a `work-obj93.cf` or similar file appear in your directory — that's the library).  **Order matters here**: you must analyze a component *before* you analyze any file that uses it, because the second file looks the first one up in the work library.  Analyze your gates first, then the components built from them, then the testbench last — dependencies first, just like you'd define a function before calling it.
-2. `ghdl -a and2_tb.vhd` — analyze the testbench the same way.  Since `and2` is already in the work library, the testbench's `component and2` declaration can be matched up with it.
-3. `ghdl -e and2_tb` — **elaborate** the design.  This takes the *top-level entity* (your testbench, `and2_tb`) and links together everything it depends on into a runnable simulation.  Note that you pass the **entity name** here, *not* a filename — no `.vhd` extension!  The name must exactly match the `entity and2_tb is` line in your code.
-4. `ghdl -r and2_tb --vcd=waveform.vcd` — **run** the simulation.  GHDL executes your testbench process, prints any `report` messages (and any failed `assert` messages) to the terminal, and — because of the `--vcd` flag — records *every signal change* with its timestamp into the file `waveform.vcd`.  VCD stands for "Value Change Dump," and it's exactly what it sounds like: a log of every wire's value over time, which is what GTKWave displays.
+Common errors:
 
-A few common errors to watch out for:
-
-* **"cannot find entity"** or **"unit ... not found"**: you analyzed your files out of order (or forgot to analyze one).  Re-run the `ghdl -a` commands starting from the lowest-level component.
-* **Entity name mismatch**: `ghdl -e and2tb` will fail if your entity is actually named `and2_tb`.  The name in the `-e` and `-r` commands must match the entity name in the code exactly.
-* **On some systems** (particularly the mcode/LLVM backends on Windows or older Linux installs), `ghdl -e` produces an actual executable file, and you run the simulation with `./and2_tb --vcd=waveform.vcd` instead of `ghdl -r and2_tb --vcd=waveform.vcd`.  If `ghdl -r` complains, try that form.
-* **Stale results**: if you edit a `.vhd` file, you must re-run *all three steps* (`-a`, `-e`, `-r`) for the change to take effect.  Running the simulation without re-analyzing runs your *old* code.
+- **"cannot find entity" or "unit ... not found":** you analyzed files out of order, or skipped one. Rerun the `ghdl -a` commands, lowest-level component first.
+- **Entity name mismatch:** `ghdl -e and2tb` fails if the entity is `and2_tb`. The names must match exactly.
+- **On some systems** (the mcode or LLVM backends on Windows, or older Linux installs), `ghdl -e` makes an executable, and you run `./and2_tb --vcd=waveform.vcd` instead of `ghdl -r`.
+- **Stale results:** after you edit a `.vhd` file, rerun all three steps (`-a`, `-e`, `-r`). Otherwise you run your old code.
 
 ### Reading the Waveform in GTKWave
-
-You can view the waveform by downloading a tool called [gtkwave](https://sourceforge.net/projects/gtkwave/) (see the install section above), and running:
 
 ```
 gtkwave waveform.vcd
 ```
 
-When GTKWave first opens, the wave display will be *empty* — this surprises everyone the first time!  You have to tell GTKWave which signals you want to see:
+The wave display starts out empty. Everyone is surprised by this once. You choose the signals to show:
 
-1. Open your file with `gtkwave waveform.vcd` (or launch GTKWave and use `File > Open New Tab`).
-2. In the upper-left panel (the "SST", or Signal Search Tree), click the triangle/plus to expand the top module — it will be named after your testbench, e.g. `and2_tb`.
-3. Click the module name so its signals (`input`, `output`, etc.) appear in the list below the SST panel.
-4. Select the signals you want to view (Ctrl-click or Shift-click to select several) and click the **Append** or **Insert** button beneath the list.  The signals now appear in the wave pane on the right.
-5. The default zoom is often way too far in or out to see anything useful.  Choose `Time > Zoom > Zoom Fit` (or press `Ctrl+Alt+F`, or click the magnifying-glass-with-brackets toolbar button) to fit the entire simulation in the window.  Then use the `+` magnifier button to zoom in around an interesting transition.
-6. Click anywhere in the wave pane to drop the **primary marker** (a vertical line).  The value of every displayed signal *at that exact timestamp* is shown in the "Signals" column, and the marker's time appears at the top of the window.  This is how you read off exact values — for example, to check what `output` is at `t = 92 ns`.
+1. Open the file with `gtkwave waveform.vcd` (or launch GTKWave and use `File > Open New Tab`).
+2. In the upper-left Signal Search Tree (SST), expand the top module. It is named after your testbench, such as `and2_tb`.
+3. Click the module name so its signals (`input`, `output`) appear in the list below.
+4. Select the signals you want (Ctrl-click or Shift-click for several) and click **Append** or **Insert**. They now appear on the right.
+5. Choose `Time > Zoom > Zoom Fit` (or press `Ctrl+Alt+F`) to fit the whole simulation in the window. Then zoom in around an interesting change.
+6. Click in the wave pane to drop the **primary marker**. The value of every signal at that exact time shows in the Signals column, and the marker's time shows at the top of the window.
 
 ### What You Should See
 
-Here's what the waveform for the `and2` testbench above should look like.  The testbench changes the inputs every 30 ns, so:
+The `and2` testbench changes the inputs every 30 ns:
 
 | Time range | `a`, `b` (i.e. `input`) | `z` (i.e. `output`) |
 |:---|:---:|:---:|
-| 0 – 30 ns | `0 0` | `0` |
-| 30 – 60 ns | `0 1` (input = "01") | `0` |
-| 60 – 90 ns | `1 0` (input = "10") | `0` |
-| 90 – 120 ns | `1 1` (input = "11") | `1` (rises at ~92 ns) |
+| 0 - 30 ns | `0 0` | `0` |
+| 30 - 60 ns | `0 1` (input = "01") | `0` |
+| 60 - 90 ns | `1 0` (input = "10") | `0` |
+| 90 - 120 ns | `1 1` (input = "11") | `1` (rises at about 92 ns) |
 
-For the first 90 ns the output is a flat `0` line (an AND gate only outputs 1 when *both* inputs are 1).  The interesting moment is at `t = 90 ns`, when both inputs become `1`.  Notice that `z` does **not** rise at exactly 90 ns — it rises at 92 ns, because we wrote `z <= a and b after 2 ns;` to simulate the gate's propagation delay.  **Zoom in tightly around t = 90 ns and place the marker on the transition — actually seeing that 2 ns gap between the input change and the output change is the payoff of this whole exercise.**  Real gates take time, and your waveform proves it.
+An AND gate outputs 1 only when both inputs are 1, so `z` is a flat 0 until 90 ns. It does not rise at exactly 90 ns, but at 92 ns, because we wrote `z <= a and b after 2 ns;`. **Zoom in around 90 ns and put the marker on the change. Seeing that 2 ns gap between the input change and the output change is the payoff of this exercise.** At the very start you may also see `U` ("uninitialized"), shown in red. That is normal.
 
-(At the very start of the simulation, before the first assignment takes effect, you may also see signals shown in red or as `U` for "uninitialized" — that's normal.)
+Common pitfalls:
 
-> **Common Pitfalls**
->
-> * **No waveform file?**  You probably forgot the `--vcd=waveform.vcd` flag on the run command.  Without it, the simulation runs and prints reports, but dumps nothing for GTKWave to display.
-> * **Waveform looks the same after you changed your code?**  GTKWave shows the file as it was when the simulation ran.  Re-run all of `ghdl -a`, `ghdl -e`, and `ghdl -r ... --vcd=...`, then choose `File > Reload Waveform` in GTKWave (`Shift+Ctrl+R`).
-> * **Everything looks like one solid block, or you see nothing at all?**  That's a zoom problem, not a bug.  Use `Time > Zoom > Zoom Fit` (`Ctrl+Alt+F`) first, then zoom in.  And remember: signals don't appear in the wave pane until you Append them from the SST panel.
+- **No waveform file?** You probably left out `--vcd=waveform.vcd`.
+- **Waveform unchanged after you edited the code?** GTKWave shows the file as it was when the simulation ran. Rerun `ghdl -a`, `-e` and `-r`, then choose `File > Reload Waveform` (`Shift+Ctrl+R`).
+- **One solid block, or nothing?** That is a zoom problem. Use `Time > Zoom > Zoom Fit` first. Signals also do not appear until you Append them from the SST panel.
 
-#### Creating Complex Circuits Using Structural Circuit Definitions: a Half Adder
+### A Half Adder, Wired from Gates
 
-An important feature of VHDL is that it allows you to import other components and wire them directly, rather than having to define everything behavrioally through potentially complex boolean logic formulas.
-
-For example, suppose you've created the `and` gate above and a similar `xor` gate.  You could combine them by simulating the wiring using a structural definition to create a half adder:
+VHDL lets you import components and wire them directly, instead of writing complex boolean formulas. If you have the `and` gate above and a similar `xor` gate, you can combine them with a **structural** definition to make a half adder:
 
 ```vhdl
 library IEEE;
@@ -327,7 +314,7 @@ begin
 end structural;
 ```
 
-Here is a testbench for the half adder:
+Here is a testbench for it:
 
 ```vhdl
 library ieee;
@@ -369,53 +356,47 @@ begin
 end;
 ```
 
-#### Wiring Two Components Together: a Full Adder
+### Wiring Components Together: a Full Adder
 
-You can create a signal (like you did in your testbench files) to represent internal variables in your component.  You can port map the output of one half adder to that signal, and then port map the signal to the input of the next half adder!  You can do this for all your internal wires.
-
-For example, suppose you wanted to connect the output of one xor gate to the input of another.  You could add a signal to represent this internal connection between the two gates:
+A signal, like the ones in your testbench, can be an internal wire in a component. Port map the output of one component to a signal, then port map that signal to the input of the next. For example, to connect the output of one xor gate to the input of another, add a signal:
 
 ```vhdl
 signal x : std_logic;
 ```
 
-You can then port map the xor gates:
+and use it in the port maps:
 
 ```vhdl
 X1 : xor2 port map(a => a1, b => b1, c => x);
 X2 : xor2 port map(a => x, b => b2, c => z);
 ```
 
-Notice the use of x as an output of `X1` and as an input of `X2`, thus connecting the two gates!
+`x` is the output of `X1` and an input of `X2`, which connects the two gates.
 
-#### Testing the Full Adder
-
-When you test your full adder, you can re-use much of the and2 test bench from earlier.  However, you'll have three inputs now (a, b, and carry in), instead of two, so your input signal will become a 3-bit gate, as follows:
+To test the full adder, reuse the `and2` testbench. You now have three inputs (a, b and carry in), so the input signal becomes 3 bits:
 
 ```vhdl
 signal input  : std_logic_vector(2 downto 0);
 ```
 
-You'll set this to `"000"` instead of just `"00"`, and so on.  You'll also have two output signals, for the sum and carry out (instead of just one).
+Set it to `"000"` instead of `"00"`, and so on. You also have two outputs, the sum and the carry out.
 
-### What to Do
+### The Steps
 
 1. Create and test a 2-bit and gate.
 2. Create and test a 2-bit xor gate.
 3. Create and test a 2-bit or gate.
-4. Create and test a full adder that accepts `a`, `b`, and `carryIn`, and outputs `sum` and `carryOut`, using the half adder above.  By using two half adder components in your full adder implementation, you will have far fewer total components in your synthesized circuit than if you constructed the whole full adder out of and/or/xor gates.  This is a bit like re-using a function in software!  Feel free to create additional gates (for example, an or gate), if you need them.
+4. Create and test a full adder that accepts `a`, `b` and `carryIn`, and outputs `sum` and `carryOut`, using the half adder above. Two half adders in your full adder mean far fewer components in the synthesized circuit than building it from and, or and xor gates. It is like reusing a function in software. Add other gates, such as an or gate, if you need them.
 
-#### Schematic
-
-Here is the schematic you will implement with these steps above:
+Here is the schematic you are building:
 
 ![Full Adder Schematic from Two Half Adders](https://media.geeksforgeeks.org/wp-content/uploads/20240228175355/Untitled-Diagram---2024-02-28T175346210.webp)
 
 ### Online VHDL Editor
 
-If you have trouble using the tools, the [EDA Playground](https://edaplayground.com/) is an online VHDL editor and compiler that you can try!  On the left menu, you can select VHDL as the `Testbench and Design`, and specify the name of your testbench component in the `Top entity` text box.  Under `Tools & Simulators`, choose `GHDL`, and hit `Run` at the top.  Optionally, you can select the `EPWave` tool to enable the output waveform similar to gtkwave.
+The [EDA Playground](https://edaplayground.com/) is an online VHDL editor and compiler. On its left menu, choose VHDL as the `Testbench and Design`, and type the name of your testbench in the `Top entity` box. Under `Tools & Simulators`, choose `GHDL`, and press `Run`. You can also select the `EPWave` tool for a waveform like gtkwave's.
 
-Here is an example, using a 3-input and gate that structurally wires together two 2-input and gates:
+Here is an example: a 3-input and gate that wires two 2-input and gates together.
 
 <!-- run: id=cs274-lab-adderdesign-3 viz=wave -->
 ```vhdl
@@ -463,7 +444,7 @@ end;
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS274/viz/#cs274-lab-adderdesign-3) <!-- code-viz link -->
 
-Here is the testbench for that entity:
+And its testbench:
 
 <!-- run: id=cs274-lab-adderdesign-4 viz=wave setup=cs274-lab-adderdesign-3 -->
 ```vhdl
@@ -511,7 +492,20 @@ end;
 
 ## What to Turn In
 
-- **Files:** a `.vhd` file and a testbench file for each gate, the half adder, and the full adder, and a readme that shows your `ghdl` commands and a waveform and answers the bolded questions in the lab.
-- **Where and format:** Upload one zip file to Canvas. The readme can be text, PDF, or Markdown.
-- **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
-- **Leave out:** ghdl work libraries (`work-obj93.cf`), compiled executables, `.vcd` waveform dumps, editor or OS files, and old copies of your VHDL. Never include secrets, passwords, or personal data.
+Upload one zip file to Canvas with:
+
+- a `.vhd` file and a testbench file for each gate, the half adder and the full adder
+- a readme (text, PDF or Markdown) with your `ghdl` commands, a waveform, and answers to the bolded questions in the lab
+
+Name the files clearly and use one convention throughout. Leave out ghdl work libraries (`work-obj93.cf`), compiled executables, `.vcd` waveform dumps, editor or operating system files, old copies, and anything secret or personal.
+
+## How It Is Graded
+
+The rubric at the bottom of this page has one row for each requirement above, plus rows for turning the work in on time, documenting it, including every file, leaving out extras, organizing it and naming it well. If your work matches every Proficient entry, you have full credit.
+
+## Self-Check
+
+- Each testbench prints "Testbench finished" and no failed assertions.
+- The full adder passes all eight input combinations.
+- Your full adder instantiates the half adder twice.
+- Your readme shows the commands in order and a waveform with the 2 ns delay visible.
