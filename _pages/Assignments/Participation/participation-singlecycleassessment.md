@@ -5,6 +5,10 @@ title: "CS274: Computer Architecture - In-Class Assessment: The Single Cycle Dat
 
 
 info:
+  purpose: "This short in-class check asks whether you can trace an instruction through the single cycle datapath and say what each control signal does. It is low stakes, and it counts toward the Participation and Quizzes part of your grade."
+  tilt:
+    task: "On paper, in about 15 minutes, highlight the path of one or two MIPS instructions through the datapath, fill in the control signal table, and work out a branch target."
+    criteria: "I look for a legible trace, a complete control table with a short reason for each value, and branch arithmetic with every step shown. Showing your work earns partial credit. The rubric below lists every item."
   coursenum: CS274
   points: 10
   goals:
@@ -69,29 +73,32 @@ tags:
 
 ---
 
-This is a short, low-stakes in-class assessment, completed individually on paper during class and graded on the basis of demonstrated reasoning (showing your work earns credit even when an arithmetic slip occurs).  It counts toward the Participation and Quizzes portion of your grade.
+## What to Do
 
-## What to Expect
+You work alone, on paper, during class. You get a copy of the single cycle datapath diagram and one or two MIPS instructions, such as an R-type instruction like `add` and a memory or branch instruction like `lw` or `beq`.
 
-You will be given a copy of the single cycle datapath diagram and one or two MIPS instructions (for example, an R-type instruction like `add`, and a memory or branch instruction like `lw` or `beq`).  In roughly 15 minutes, you will:
+1. Highlight the path each instruction takes. Show which components it uses and which it ignores.
+2. Fill in a table of the control signals (`RegDst`, `RegWrite`, `ALUSrc`, `ALUOp`, `MemRead`, `MemWrite`, `MemtoReg`, `Branch`) for each instruction, with a short reason for each value.
+3. For a branch, compute the target address from the PC and the encoded offset, and show each step.
 
-1. Highlight the path each instruction takes through the datapath (which components are used, and which are ignored).
-2. Fill in a table of the control signal values (`RegDst`, `RegWrite`, `ALUSrc`, `ALUOp`, `MemRead`, `MemWrite`, `MemtoReg`, `Branch`) for each instruction.
-3. For a branch instruction, compute the branch target address from the PC and the encoded offset, showing each step of the arithmetic.
+Showing your work earns credit even when an arithmetic slip happens.
 
-## How to Prepare
+### How to Prepare
 
-* Re-work the traces from the single cycle activity and lab without looking at your notes, then check yourself against them.
-* For each control signal, be able to say in one sentence what question it answers (for example, `ALUSrc` answers: "does the ALU's second input come from a register, or from the sign-extended immediate?").
-* Practice the branch offset arithmetic: offset = (target − (PC + 4)) / 4, and target = PC + 4 + (offset × 4).
+- Redo the traces from the single cycle activity and lab without your notes, then check against them.
+- For each control signal, say in one sentence what question it answers. For example, `ALUSrc` asks: does the ALU's second input come from a register, or from the sign-extended immediate?
+- Practice the branch arithmetic: offset = (target - (PC + 4)) / 4, and target = PC + 4 + (offset x 4).
 
 ## What to Turn In
 
-- **What you hand in:** your completed paper sheet(s) from the assessment: the datapath diagram with each instruction's path highlighted, the control signal table, and the branch target arithmetic with every step shown.
-- **Where and format:** hand in the paper before you leave class. There is nothing to upload to Canvas and no files to name.
-- **Naming:** Write your name at the top of every sheet.
-- **Leave out:** loose scratch paper and notes. Show your work on the sheet itself so it can earn partial credit.
+Hand in your paper sheet(s) before you leave class: the highlighted datapath diagram, the control signal table and the branch arithmetic. There is nothing to upload. Write your name at the top of every sheet, and show your work on the sheet itself.
 
-## Grading
+## How It Is Graded
 
-Full credit requires a legible trace, a complete control signal table with a brief justification for each value, and branch arithmetic with the steps shown.  Partial credit is given for partially correct tables and traces that demonstrate understanding of the datapath's structure.
+The rubric at the bottom of this page has a row for the traced paths, the control table, the justifications and the branch arithmetic, plus rows for finishing in class, showing legible and organized work, including every part and labeling your sheet. If your work matches every Proficient entry, you have full credit.
+
+## Self-Check
+
+- Each instruction has its own highlighted path.
+- Every control signal has a value for every instruction, and a reason.
+- The branch arithmetic shows PC + 4, the offset times 4, and the target.
