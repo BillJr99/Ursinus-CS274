@@ -5,6 +5,10 @@ title: "CS274: Computer Architecture - In-Class Assessment: Pipelining"
 
 
 info:
+  purpose: "This short in-class check shows you, and me, whether you can follow instructions through the pipeline and spot where they collide. It is low stakes, and it counts toward the Participation and Quizzes part of your grade."
+  tilt:
+    task: "On paper, in about 15 minutes, draw the pipeline diagram for a short MIPS sequence, find the data dependences, say how each hazard is resolved, and count the cycles with and without forwarding."
+    criteria: "I look for a correct table, every dependence found, the right stall or forwarding decision with a line of justification, and correct cycle counts. Showing your work earns partial credit. The rubric below lists every item."
   coursenum: CS274
   points: 10
   goals:
@@ -71,30 +75,33 @@ tags:
 
 ---
 
-This is a short, low-stakes in-class assessment, completed individually on paper during class and graded on the basis of demonstrated reasoning (showing your work earns credit even when a slip occurs in one cycle of the table).  It counts toward the Participation and Quizzes portion of your grade.
+## What to Do
 
-## What to Expect
+You work alone, on paper, during class. You get a sequence of 3 to 5 MIPS instructions.
 
-You will be given a short MIPS code sequence (3-5 instructions).  In roughly 15 minutes, you will:
+1. Fill in a pipeline diagram: instructions down the rows, clock cycles across the columns, and the stages `IF`, `ID`, `EX`, `MEM` and `WB` in the cells.
+2. Circle each data dependence between instructions, and say whether it causes a hazard.
+3. Show how each hazard is resolved: fixed by forwarding, a stall (bubble), or avoided by reordering the instructions.
+4. Count the total cycles for the sequence with forwarding and without it.
 
-1. Fill in a pipeline diagram table (instructions down the rows, clock cycles across the columns, stages `IF`/`ID`/`EX`/`MEM`/`WB` in the cells) for the sequence.
-2. Circle each data dependence between instructions, and state whether it causes a hazard.
-3. Show how the hazards are resolved: which can be fixed by forwarding, which require a stall (bubble), and whether reordering the instructions could avoid the stall entirely.
-4. Compute the total number of cycles for the sequence with and without forwarding.
+Showing your work earns credit even when one cycle of the table is misplaced.
 
-## How to Prepare
+### How to Prepare
 
-* Practice drawing the stage/cycle table quickly: instruction *i* is in stage `IF` in cycle *i*, and moves one stage per cycle unless stalled.
-* Remember the two classic cases: an ALU result needed by the next instruction can be forwarded with no stall, but a `lw` result needed by the very next instruction always costs one bubble (the load-use hazard).
-* Be able to explain, in one sentence each, what forwarding hardware does and why a branch creates a control hazard.
+- Practice drawing the table quickly. Instruction *i* is in `IF` in cycle *i* and moves one stage per cycle unless it stalls.
+- Remember the two classic cases. An ALU result needed by the next instruction can be forwarded with no stall. A `lw` result needed by the very next instruction always costs one bubble (the load-use hazard).
+- Be ready to say in one sentence what forwarding hardware does, and why a branch creates a control hazard.
 
 ## What to Turn In
 
-- **What you hand in:** your completed paper sheet(s) from the assessment: the pipeline diagram table, the circled data dependences with a note on which are hazards, how each hazard is resolved (forwarding, stall, or reordering), and the cycle counts with and without forwarding.
-- **Where and format:** hand in the paper before you leave class. There is nothing to upload to Canvas and no files to name.
-- **Naming:** Write your name at the top of every sheet.
-- **Leave out:** loose scratch paper and notes. Show your work on the sheet itself so it can earn partial credit.
+Hand in your paper sheet(s) before you leave class: the diagram, the circled dependences with a note on which are hazards, how each is resolved, and both cycle counts. There is nothing to upload. Write your name at the top of every sheet, and show your work on the sheet itself.
 
-## Grading
+## How It Is Graded
 
-Full credit requires a correct pipeline table, all dependences identified, correct stall/forwarding decisions with one-line justifications, and correct cycle counts.  Partial credit is given for tables and hazard analyses that demonstrate understanding of the pipeline's operation even if a cycle is misplaced.
+The rubric at the bottom of this page has a row for the table, the dependences, the hazard decisions and the cycle counts, plus rows for finishing in class, showing legible and organized work, including every part and labeling your sheet. If your work matches every Proficient entry, you have full credit.
+
+## Self-Check
+
+- Every instruction has all five stages, and the stalls are marked.
+- Every dependence has a note: forwarded, stalled or no hazard.
+- Both cycle counts are written, and the one with forwarding is not larger.
