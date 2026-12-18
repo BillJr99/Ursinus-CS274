@@ -7,3 +7,5 @@
 
 - [ ] Write unit tests for the labs and the VHDL assignments, so submissions can be checked automatically. (added 2026-12-11)
 - [ ] Decide the pre-assessment grade row (for Bill). The rubric in `_pages/Assignments/Participation/participation-preassessment.md` has a row "Grade out of 10 with a justification" (weight 20, proficient: "States a grade out of 10 and ties it to the areas you described"), but the page text says "No self-assigned grade or assessment is required at the pre-assessment step." (the restyled page says "You do not need to give yourself a grade at this stage."). Either drop or reweight the row, or ask students for a grade. Both wordings are left unchanged until decided. (added 2026-12-17)
+
+- [ ] MIPS Recursion deck (`_pages/Activities/liascript-mipsrecursion.md`): the call stack in the solution does not match the program above it. The program stops at `factorial(0)`, so `factorial(3)` has four frames at its deepest, and each frame saves `$ra` and the caller's `$s0`. The picture shows three frames, stops at `factorial(1)`, and saves `n`. Decide whether to redraw the picture or change the program. (added 2026-12-17)
