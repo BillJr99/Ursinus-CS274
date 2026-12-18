@@ -5,6 +5,10 @@ title: "CS274: Computer Architecture - Final Project"
 
 
 info:
+  purpose: "This project pulls the course together: digital logic, datapaths, memory and control. You design a circuit or hardware simulation of your own, then teach it to the class as a tutorial they could reproduce. You also practice real systems teamwork: proposing a design, dividing the work and coordinating through version control."
+  tilt:
+    task: "In a team of two or three, get a project approved, design a circuit with a breadboard, a microcontroller or VHDL, write it up as a tutorial, and present it live with a speaking role for everyone."
+    criteria: "I look for an approved proposal, a design that works in general and not just on one example, a tutorial a classmate could reproduce, everyone's contributions in version control, and a presentation in which every student speaks. The rubric below lists every item."
   coursenum: CS274
   points: 100
   goals:
@@ -95,11 +99,11 @@ info:
       progressing: "The presentation is complete but one student has a minimal role"
       proficient: "The team presents live, every student has a speaking role, and the talk covers the design, demo, and what was learned"
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
-      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
-      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
-      proficient: "Submitted on or before the due date and time, with no late penalty"
+      description: "On time"
+      preemerging: "Not submitted before it locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before it locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "You did not submit where the assignment says (for example, you emailed it or shared a link nobody can open), or the submission cannot be opened"
@@ -107,7 +111,7 @@ info:
       progressing: "You submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a duplicate submission, or a missing team member name"
       proficient: "Submitted as one team submission in Canvas (or as the page directs) with a link to the repository or an archive, and every team member named; every link and attachment opens without asking for permission; all team members are listed"
     - weight: 6
-      description: "Documentation"
+      description: "Documented"
       preemerging: "There is no readme, report, or comments, or they do not relate to the work you submitted"
       beginning: "Documentation is thin: the tutorial, comments, and readme mostly restate the code or the task, and a reader would have to guess how to build and run the work"
       progressing: "Documentation covers most of what the assignment asks (the tutorial, comments, and readme), but one expected item is missing or a step needed to build and run the work is left out"
@@ -125,19 +129,19 @@ info:
       progressing: "You included one or two stray items (for example, one build artifact, an editor file, or an old copy)"
       proficient: "The submission contains only what was asked for: no compiled output, simulator work libraries, IDE or OS files, large videos or data not needed, old copies of the design, or credentials, and no secrets, passwords, or personal data"
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "Nothing is organized: everything is in one place or one block, so the grader cannot tell what is what"
       beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
       progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
       proficient: "The repository or archive has clear folders (design, docs, slides), the tutorial runs in build order, and the slides follow the same story"
     - weight: 3
-      description: "Naming"
+      description: "Properly named"
       preemerging: "Names ignore the assignment and follow no consistent convention, so files cannot be told apart by name"
       beginning: "Several names ignore the assignment, the convention changes from file to file, or names are vague (x, temp, file1, final2)"
       progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
       proficient: "Files follow the names the assignment specifies; where it specifies none, names follow a reasonable convention of your choosing, applied consistently"
     - weight: 10
-      description: "Use of first-draft feedback"
+      description: "Revision from the first draft"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
       beginning: "The feedback is mentioned, but the revision changes little."
       progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
@@ -147,39 +151,47 @@ tags:
   
 ---
 
-### Purpose
+## What to Do
 
-This project is your opportunity to unify the concepts of the course -- digital logic, datapaths, memory, and control -- in a hardware or hardware-simulation artifact of your own design.  Along the way you will practice the collaborative skills of real systems work: proposing a design, dividing responsibilities, coordinating through version control, and presenting your work as a reproducible tutorial.
+The topic is up to you, if I approve it. Multidisciplinary projects with a broader impact are welcome. You may talk to someone outside the department for ideas and context. That person gives context only and does not write any code.
 
-### Task
+1. **Form a team** of two or three. Write one text document with the names of everyone in the group, a summary of the project, and what each student is responsible for. **Each student** emails this identical document to me. I reply to the **entire** group to approve the project and name the members. If I add or remove anyone, I tell the whole group. That reply is everyone's agreement to their responsibilities. Do this within 3 days of the hand-out date. If you do not, I will assign you to a group and email you.
+2. **Pick a design.** Use a breadboard, a microcontroller such as an Arduino, or the VHDL simulation language to design a circuit for one task. Examples:
+   - a breadboard CPU
+   - an Arduino-based memory or register unit for a small CPU
+   - an adder circuit on a breadboard
+   - a CPU simulated in VHDL
+3. **Use version control.** Use git or another system. **Each student checks in meaningful contributions.** If you do not use version control, comment each code section with the initials or agreed pseudonym of its author.
+4. **Build it,** and test it on general cases, not on one example.
+5. **Write it up as a tutorial** that a classmate could reproduce: the components, how information flows between them, and a diagram or schematic.
+6. **Present it live.** Prepare the presentation as a team. **Every student has a speaking role.**
 
-In this project, you will propose a topic of your choosing and a group of at least 2 and up to 3 total members.  The project must be approved by the instructor before it may commence, but the topic is entirely up to you.  Multidisciplinary projects with a broader impact are encouraged, and you are welcome to collaborate with a stakeholder outside the department for inspiration on potential projects (this person is not to contribute code, only disciplinary context).
+For the first draft, turn in your problem and scope, a plan with dates and who does what, and the work you can show so far.
 
-You may use git or another version control system to coordinate between your team.  **Each student shall contribute by checking in meaningful contributions to the project on the version control system.  If a version control system is not used, code sections should be commented with the initials or recognized pseudonym of the student.**
+### If a Teammate Is Not Contributing
 
-Using a breadboard, microcontroller (for example, Arduino), or the VHDL hardware simulation language, you will design a circuit to accomplish a particular task, and then write up and present your project to the class in the form of a tutorial that they could reproduce.
-
-Example projects include:
-
-* A breadboard CPU
-* An Arduino-based memory or register unit to support a small CPU
-* An adder circuit on a breadboard 
-* A CPU simulated in the VHDL language
-
-Finally, prepare as a team a project presentation that you will present live to the class for final presentations.  **Each student must have a speaking role** at the presentation.
-
-## Group Formation
-
-To form a group, students should draft a text document including the names of all students in the group, a summary of the proposed project, and a breakdown of each student's responsibilities on the team.  **Each student** should send this identical document to me for approval via e-mail.  I will respond via e-mail to the **entire** group notifying them that the project has been approved, and which members are on the team.  If I add or remove members from the team, I will notify the entire group via e-mail.  This shall constitute agreement of the project responsibilities by all members of the team.
-
-Students who do not submit the proposal document described above (even if they are named in another group's proposal) within 3 days of the project hand-out date will be assigned to a group and notified via e-mail.
-
-Should a member of the team fail to participate to the standards set in the proposal document described above, one or more members of the group shall notify that student via e-mail of specific tasks from the proposal document that have been agreed to, along with a deadline to communicate with the group (copy me on the e-mail message).  If the student does not respond within 2 days of that message, the group should notify me via e-mail, and I will investigate and, if appropriate, I may re-organize the team by moving one or more members to other groups (whom I will notify via e-mail), or by removing the student from the group (whom I will notify via e-mail).  
+Start by emailing the student, copying me, with the specific tasks from the proposal that they agreed to and a deadline to reply. If they do not respond within 2 days, tell me by email. I will look into it, and I may move one or more members to other groups or remove the student from the group. I will email everyone involved.
 
 ## What to Turn In
 
-- **Files:** your proposal document (the group names, a summary of the project, and each member's responsibilities), your design files (schematic, VHDL, or microcontroller code), your tutorial writeup with its diagram, a readme that names the team and the roles, and your presentation slides. Each student must also have a speaking role in the live presentation.
-- **Where and format:** Make one team submission in Canvas with a link to your repository (or a zip archive). One team member submits, and the submission lists every team member. Per the Group Formation section, each student also e-mails the proposal document to the instructor for approval. Use clear folders such as `design`, `docs`, and `slides`.
-- **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names; put the project name and team on the repository, documents, and slides.
-- **Leave out:** compiled output, simulator work libraries, IDE or OS files, large videos or data you do not need, old copies of the design, and credentials. If you submit a repository, add a `.gitignore` so these files are never committed. Never include secrets, passwords, or personal data.
-- The first draft is turned in the same way, with whatever you have working by its due date.
+Make one team submission in Canvas with a link to your repository (or a zip). One team member submits, and the submission lists every member. Each student also emails the proposal document for approval, as in step 1. Include:
+
+- the proposal document
+- your design files (schematic, VHDL or microcontroller code), in folders such as `design`, `docs` and `slides`
+- your tutorial with its diagram
+- a readme naming the team and the roles
+- your presentation slides
+
+Put the project name and team on the repository, documents and slides, and name files clearly with one convention. Leave out compiled output, simulator work libraries, IDE or operating system files, large videos or data you do not need, old copies and credentials. If you submit a repository, add a `.gitignore`. The first draft goes in the same way, with whatever you have by its due date.
+
+## How It Is Graded
+
+The rubric at the bottom of this page has one row for each requirement above, plus rows for turning the work in on time, documenting it, including every file, leaving out extras, organizing it and naming it well. If your work matches every Proficient entry, you have full credit. The first draft is scored 1 to 3 in each of its rows, and the final rubric asks how you used that feedback.
+
+## Self-Check
+
+- Everyone has a commit, or initials on their code sections.
+- Your design works on at least two inputs you did not use while building it.
+- A classmate could follow your tutorial without asking you anything. Ask one to try.
+- Each student has a part in the presentation.
+- The Canvas submission lists every member.
