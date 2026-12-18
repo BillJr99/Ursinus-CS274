@@ -111,8 +111,6 @@ Review the [MIPS Conditionals activity](../Activities/MIPSConditionals) first. P
 6. Comment the prompt, the chain of comparisons, each month block and the exit.
 7. Test with `1` (January), `12` (December), `0` and `13`, and at least one value in the middle. Write the inputs and the outputs in your readme.
 
-If the chain of twelve tests feels long, that is the lesson. Later we will see a shorter way to do it with a table of addresses, but you do not need it here.
-
 ## What to Turn In
 
 Upload to Canvas one zip file, or the two files below in one submission:
