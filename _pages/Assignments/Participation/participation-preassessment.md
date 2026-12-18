@@ -12,67 +12,61 @@ info:
   coursenum: CS274
   points: 10
   rubric:
-    - weight: 20
+    - weight: 25
       description: "Ways you are most comfortable contributing"
       preemerging: "You did not address it"
       beginning: "Names one way, or only says you participate"
       progressing: "Names the ways with little detail or no example"
       proficient: "Names specific ways you contribute best (for example, asking questions, explaining to peers, taking notes) with an example from this class"
-    - weight: 20
+    - weight: 25
       description: "Skills you want to develop with peers"
       preemerging: "You did not address it"
       beginning: "Names one skill, vaguely"
       progressing: "Names skills but no steps"
       proficient: "Names specific collaboration skills to build and a concrete step for each"
-    - weight: 14
+    - weight: 15
       description: "Concrete examples and honest reflection"
       preemerging: "No reflection"
       beginning: "Reflection is general with no examples"
       progressing: "Gives some examples"
       proficient: "Gives examples of what happened so far and reflects honestly on strengths and gaps"
-    - weight: 20
-      description: "Grade out of 10 with a justification"
-      preemerging: "No grade is stated"
-      beginning: "A grade is stated with no justification"
-      progressing: "A grade is stated with a thin justification"
-      proficient: "States a grade out of 10 and ties it to the areas you described"
-    - weight: 4
+    - weight: 5
       description: "On time"
       preemerging: "Not submitted before it locks (10 days after the due date)."
       beginning: "Submitted two or more days late, before it locks."
       progressing: "Submitted up to one day late."
       proficient: "Submitted on or before the due date and time."
-    - weight: 3
+    - weight: 5
       description: "Submission logistics"
       preemerging: "Not submitted in Canvas, or cannot be opened"
       beginning: "Several details are off"
       progressing: "One detail is off (for example, a wrong format)"
       proficient: "Submitted as one entry in Canvas as the page asks, and it opens"
-    - weight: 6
+    - weight: 5
       description: "Documentation and clarity"
       preemerging: "Unreadable or off topic"
       beginning: "Hard to follow"
       progressing: "Mostly clear, with some gaps"
       proficient: "The reflection is clear, in complete sentences, and about one page"
-    - weight: 4
+    - weight: 5
       description: "All required files included"
       preemerging: "Only one part is present"
       beginning: "Two parts are missing"
       progressing: "One part is missing"
-      proficient: "The comfort areas, development goals, and grade are all present"
-    - weight: 3
+      proficient: "The comfort areas and development goals are all present"
+    - weight: 5
       description: "Nothing extraneous"
       preemerging: "Mostly unrelated content"
       beginning: "Several stray items"
       progressing: "A stray item is attached"
       proficient: "Only the reflection is submitted"
-    - weight: 3
+    - weight: 5
       description: "Well organized"
       preemerging: "No structure"
       beginning: "Order is hard to follow"
       progressing: "Order is mostly clear"
-      proficient: "The comfort areas, development goals, and grade appear in a logical order"
-    - weight: 3
+      proficient: "The comfort areas and development goals appear in a logical order"
+    - weight: 5
       description: "Properly named"
       preemerging: "Not identifiable"
       beginning: "Both the title and your name are missing"

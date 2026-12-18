@@ -102,32 +102,37 @@ Walk the base case and the recursive case separately. Ask where the program stop
 
 <details><summary>Solution</summary>
 
-The call stack for `factorial(3)` at its deepest moment (the stack grows downward; each frame saved `$ra` and its n):
+The call stack for `factorial(3)` at its deepest moment, which is the call `factorial(0)`. The stack grows downward. Each call makes a frame of 8 bytes that saves `$ra` at offset 0 and the caller's `$s0` at offset 4. The program stops recursing at `factorial(0)`, so there are four frames:
 
 ```
 higher addresses
-+---------------------------+
-| main's frame              |
-+---------------------------+
-| factorial(3): $ra to main |
-|               saved n = 3 |
-+---------------------------+
-| factorial(2): $ra to fact |
-|               saved n = 2 |
-+---------------------------+
-| factorial(1): $ra to fact |
-|               saved n = 1 |   <- $sp (base case: returns v0 = 1)
-+---------------------------+
++------------------------------------+
+| main's frame                       |
++------------------------------------+
+| factorial(3): $ra = back in main   |
+|               saved $s0 = main's   |
++------------------------------------+
+| factorial(2): $ra = else in fact   |
+|               saved $s0 = 3        |
++------------------------------------+
+| factorial(1): $ra = else in fact   |
+|               saved $s0 = 2        |
++------------------------------------+
+| factorial(0): $ra = else in fact   |
+|               saved $s0 = 1        |   <- $sp (base case: returns v0 = 1)
++------------------------------------+
 lower addresses
 
-unwinding: factorial(1) returns 1 -> factorial(2) computes 2*1 = 2 -> factorial(3) computes 3*2 = 6
+unwinding: factorial(0) returns 1 -> factorial(1) computes 1*1 = 1 -> factorial(2) computes 2*1 = 2 -> factorial(3) computes 3*2 = 6
 ```
+
+Each frame holds its own `n` in `$s0` while it waits for the call below it. That is why the next call saves `$s0` first: the value in `$s0` belongs to the caller, so it is stored in the new frame and restored on the way out.
 
 </details>
 
 <details><summary>Speaker notes</summary>
 
-Have teams draw before anyone opens the reveal. Count frames as you go, then watch the answer come back out as they unwind. The gist saves different registers than the picture, so ask teams which one they will use as their reference.
+Have teams draw before anyone opens the reveal. Count frames as you go, then watch the answer come back out as they unwind. Check that every team has four frames and has noticed that `factorial(0)` gets a frame too.
 
 </details>
 
@@ -160,18 +165,18 @@ Two base cases and two recursive calls make this harder than factorial, and the 
 | Rule | Micro-example (factorial) |
 |---|---|
 | A recursive procedure calls `jal`, and `jal` overwrites `$ra`, so `$ra` MUST be saved to the stack in the prologue and restored in the epilogue. | Without it, `factorial` returns to itself forever (or crashes) |
-| Save any argument you will still need *after* the recursive call, because `$a0` gets overwritten too. | Save n; after `jal factorial` returns (n-1)!, compute n × (n-1)! |
-| Every recursion needs a base case that returns without another call. | if n <= 1, set `$v0` = 1 and return |
-| Each call gets its OWN stack frame; depth n recursion uses n frames of stack space. | `factorial(3)` stacks 3 frames of (saved `$ra`, saved n): 8 bytes each = 24 bytes |
-| Results flow back through `$v0` as the frames unwind, last call first. | 1 → 2 × 1 = 2 → 3 × 2 = 6 |
+| Save any argument you will still need *after* the recursive call, because `$a0` gets overwritten too. | Copy n into `$s0` before the call, and save the caller's `$s0` first; after `jal factorial` returns (n-1)!, compute n × (n-1)! |
+| Every recursion needs a base case that returns without another call. | if n == 0, set `$v0` = 1 and return |
+| Each call gets its OWN stack frame; depth n recursion uses n frames of stack space. | `factorial(3)` stacks 4 frames (down to `factorial(0)`) of (saved `$ra`, saved caller's `$s0`): 8 bytes each = 32 bytes |
+| Results flow back through `$v0` as the frames unwind, last call first. | 1 → 1 × 1 = 1 → 2 × 1 = 2 → 3 × 2 = 6 |
 
 The recursive skeleton, step by step:
 
-1. Prologue: `addi $sp, $sp, -8`; `sw $ra, 4($sp)`; `sw $a0, 0($sp)`.
-2. Base case test: `slti $t0, $a0, 2`; if `$t0` = 1, set `$v0` = 1 and skip to the epilogue.
-3. Recurse: `addi $a0, $a0, -1`; `jal factorial`.
-4. Combine: reload n with `lw $a0, 0($sp)`, then multiply it by `$v0` into `$v0`.
-5. Epilogue: `lw $ra, 4($sp)`; `addi $sp, $sp, 8`; `jr $ra`.
+1. Prologue: `addi $sp, $sp, -8`; `sw $s0, 4($sp)`; `sw $ra, 0($sp)`.
+2. Base case test: `bne $a0, 0, else`; if `$a0` is 0, set `$v0` = 1 and skip to the epilogue.
+3. Recurse: `move $s0, $a0` (keep n); `addi $a0, $a0, -1`; `jal factorial`.
+4. Combine: multiply `$s0` by `$v0` with `multu`, and move the result into `$v0` with `mflo`.
+5. Epilogue: `lw $s0, 4($sp)`; `lw $ra, 0($sp)`; `addi $sp, $sp, 8`; `jr $ra`.
 
 **Do:** Compare your `fib` with the skeleton, and mark where it needs a second save.
 
@@ -188,7 +193,7 @@ This is a recap, so use it to check your own work after you try. If your program
 | Recursion | A procedure that calls itself on a smaller version of the problem. |
 | Base case | The input for which the procedure answers directly, ending the chain of calls. |
 | Call stack | The stack of frames for every call currently in progress, deepest call on top (lowest address). |
-| Stack frame | One call's saved registers (at minimum `$ra` and needed arguments) on the stack. |
+| Stack frame | One call's saved registers (at minimum `$ra`, plus any register the call changes, such as `$s0`) on the stack. |
 | Unwinding | The return phase: frames pop off and partial results combine into the final answer. |
 | Stack overflow | Running out of stack memory, e.g. when a missing base case recurses forever. |
 | Call stack trace (diagram) | A drawing of the frames on the stack at some instant, like the one in the reveal above. |

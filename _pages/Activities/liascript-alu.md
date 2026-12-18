@@ -147,7 +147,7 @@ Read the table by columns, one case at a time. Mark the two Yes columns and comp
 
 ## Status Bits: Zero and Less
 
-![ALU with less and overflow detection bits](https://people.stfx.ca/igondra/csci365/labs/lab7/lab7_arquivos/image004.gif)
+![Status bits of the ALU. The most significant bit's carry in and carry out feed an XOR that gives overflow. The sign bit of the result and overflow feed a second XOR that gives less, which goes to bit 0. A 32-input NOR of all result bits gives zero.](https://raw.githubusercontent.com/BillJr99/Ursinus-CS274/gh-pages/images/diagrams/alu-status-bits.svg)
 
 **Discuss:**
 
