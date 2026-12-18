@@ -45,7 +45,7 @@ info:
       progressing: "One total is correct"
       proficient: "Both totals are computed correctly with the arithmetic shown"
     - weight: 6
-      description: "Completed during the class period"
+      description: "On time: completed during the class period"
       preemerging: "Not completed in class"
       beginning: "Only part was done"
       progressing: "Finished slightly after the period"

@@ -43,7 +43,7 @@ info:
       progressing: "The target is right but a step is missing"
       proficient: "The branch target is computed from PC + 4 and the offset with each step shown"
     - weight: 6
-      description: "Completed during the class period"
+      description: "On time: completed during the class period"
       preemerging: "Not completed in class"
       beginning: "Only part was done"
       progressing: "Finished slightly after the period"
