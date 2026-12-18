@@ -204,7 +204,8 @@ schedule:
   - week: "0"
     date: "2"
     title: "From Circuits to Systems: the 555 Timer"
-    link: "./Activities/Circuits"
+    link: "Activities/liascript-circuits.md"
+    liapage: true
     deliverables:
       - dtitle: "Participation: Pre-Assessment Handed Out"
         dlink: "./Assignments/Participation/PreAssessment"
@@ -219,7 +220,8 @@ schedule:
   - week: "0"
     date: "3"
     title: "Number Systems"
-    link: "./Activities/NumberSystems"
+    link: "Activities/liascript-numbersystems.md"
+    liapage: true
     readings:
       - rtitle: "COD Chapter 2.4, 2.9"
         rlink: false
@@ -245,7 +247,8 @@ schedule:
   - week: "1"
     date: "2"
     title: "The MIPS Assembly Language and Instructions"
-    link: "./Activities/MIPSInstructions"
+    link: "Activities/liascript-mipsinstructions.md"
+    liapage: true
     deliverables:
       - dtitle: "Participation: Pre-Assessment Due"
         dlink: "./Assignments/Participation/PreAssessment"
@@ -270,7 +273,8 @@ schedule:
   - week: "3"
     date: "0"
     title: "From MIPS to Machine Language"
-    link: "./Activities/MachineLanguage"
+    link: "Activities/liascript-machinelanguage.md"
+    liapage: true
     deliverables:
       - dtitle: "Lab: Number Systems Due"
         dlink: "./Labs/NumberSystems"
@@ -301,7 +305,8 @@ schedule:
   - week: "3"
     date: "2"
     title: "MIPS Conditionals"
-    link: "./Activities/MIPSConditionals"
+    link: "Activities/liascript-mipsconditionals.md"
+    liapage: true
     readings:
       - rtitle: "COD Chapter 2.7"
         rlink: false
@@ -326,7 +331,8 @@ schedule:
   - week: "4"
     date: "1"
     title: "MIPS Iteration"
-    link: "./Activities/MIPSIteration"
+    link: "Activities/liascript-mipsiteration.md"
+    liapage: true
     deliverables:
       - dtitle: "Programming Assignment: Number Conversions Due"
         dlink: "./Assignments/Programming/NumberSystemConversion"
@@ -335,7 +341,8 @@ schedule:
   - week: "4"
     date: "2"
     title: "MIPS Procedures"
-    link: "./Activities/MIPSProcedures"
+    link: "Activities/liascript-mipsprocedures.md"
+    liapage: true
     readings:
       - rtitle: "COD Chapter 2.8, 2.10"
         rlink: false
@@ -344,7 +351,8 @@ schedule:
   - week: "4"
     date: "3"
     title: "MIPS Procedures"
-    link: "./Activities/MIPSProcedures"
+    link: "Activities/liascript-mipsprocedures.md"
+    liapage: true
     deliverables:
       - dtitle: "Programming Assignment: MIPS Programming Handed Out"
         dlink: "./Assignments/MIPSProgramming"
@@ -365,7 +373,8 @@ schedule:
   - week: "5"
     date: "1"
     title: "From MIPS to Machine Language: Branches and Jumps"
-    link: "./Activities/MachineLanguage"
+    link: "Activities/liascript-machinelanguage.md"
+    liapage: true
     deliverables:
       - dtitle: "Written Assignment: Branch and Jump Practice Handed Out"
         dlink: "./Activities/MachineLanguage"
@@ -374,7 +383,8 @@ schedule:
   - week: "5"
     date: "2"
     title: "The Stack"
-    link: "./Activities/Stack"
+    link: "Activities/liascript-stack.md"
+    liapage: true
     deliverables:
       - dtitle: "Participation: Self-Assessment Handed Out"
         dlink: "./Assignments/Participation/SelfAssessment"
@@ -389,7 +399,8 @@ schedule:
   - week: "5"
     date: "3"
     title: "Data Structures"
-    link: "./Activities/DataStructures"
+    link: "Activities/liascript-datastructures.md"
+    liapage: true
     deliverables:
       - dtitle: "Lab: MIPS if Statements Due"
         dlink: "./Labs/MIPSConditionals"
@@ -425,14 +436,16 @@ schedule:
   - week: "6"
     date: "2"
     title: "Computer Arithmetic: Addition and Subtraction"
-    link: "./Activities/ComputerArithmeticAddSubtract"
+    link: "Activities/liascript-computerarithmeticaddsubtract.md"
+    liapage: true
     readings:
       - rtitle: "COD Chapter 3.1-3.2"
         rlink: false
   - week: "6"
     date: "3"
     title: "Recursion in MIPS"
-    link: "./Activities/MIPSRecursion"
+    link: "Activities/liascript-mipsrecursion.md"
+    liapage: true
     deliverables:
       - dtitle: "Midterm: Midterm Exam Due"
         dlink: false
@@ -447,14 +460,16 @@ schedule:
   - week: "8"
     date: "1"
     title: "Arithmetic: Add and Subtract Logic Gates"
-    link: "./Activities/ComputerArithmeticAddSubtractLogicGates"
+    link: "Activities/liascript-computerarithmeticaddsubtractlogicgates.md"
+    liapage: true
     readings:
       - rtitle: "How Computers Add Numbers by Ben Eater"
         rlink: "https://www.youtube.com/watch?v=wvJc9CZcvBc"
   - week: "8"
     date: "2"
     title: "Computer Arithmetic: Multiplication and Division"
-    link: "./Activities/ComputerArithmeticMultiplyDivide"
+    link: "Activities/liascript-computerarithmeticmultiplydivide.md"
+    liapage: true
     deliverables:
       - dtitle: "Lab: Implementing loops in MIPS Assembly Due"
         dlink: "./Labs/MIPSIteration"
@@ -466,7 +481,8 @@ schedule:
   - week: "8"
     date: "3"
     title: "Arithmetic: Multiply, Divide, Floating Point"
-    link: "./Activities/ComputerArithmeticFloatingPoint"
+    link: "Activities/liascript-computerarithmeticfloatingpoint.md"
+    liapage: true
     deliverables:
       - dtitle: "Participation: Self-Assessment Due"
         dlink: "./Assignments/Participation/SelfAssessment"
@@ -491,7 +507,8 @@ schedule:
   - week: "10"
     date: "1"
     title: "Computer Arithmetic: Floating Point"
-    link: "./Activities/ComputerArithmeticFloatingPoint"
+    link: "Activities/liascript-computerarithmeticfloatingpoint.md"
+    liapage: true
     readings:
       - rtitle: "COD Chapter 3.5"
         rlink: false
@@ -506,7 +523,8 @@ schedule:
   - week: "10"
     date: "3"
     title: "MIPS Processor Design: The ALU"
-    link: "./Activities/ALU"
+    link: "Activities/liascript-alu.md"
+    liapage: true
     deliverables:
       - dtitle: "Lab: Procedures and Recursion in MIPS Due"
         dlink: "./Labs/MIPSProceduresRecursion"
@@ -537,7 +555,8 @@ schedule:
   - week: "11"
     date: "3"
     title: "The MIPS Single Cycle Design"
-    link: "./Activities/MIPSSingleCycle"
+    link: "Activities/liascript-mipssinglecycle.md"
+    liapage: true
     deliverables:
       - dtitle: "Lab: Computer Arithmetic Due"
         dlink: "./Labs/ComputerArithmetic"
@@ -588,7 +607,8 @@ schedule:
   - week: "13"
     date: "0"
     title: "The MIPS Multicycle Datapath"
-    link: "./Activities/MIPSMultiCycle"
+    link: "Activities/liascript-mipsmulticycle.md"
+    liapage: true
     deliverables:
       - dtitle: "In-Class Assessment: The Single Cycle Datapath"
         dlink: "./Assignments/Participation/SingleCycleAssessment"
@@ -617,7 +637,8 @@ schedule:
   - week: "13"
     date: "3"
     title: "Pipelining the MIPS Datapath"
-    link: "./Activities/MIPSPipeline"
+    link: "Activities/liascript-mipspipeline.md"
+    liapage: true
     readings:
       - rtitle: "COD Chapter 4.6-4.8"
         rlink: false
@@ -638,7 +659,8 @@ schedule:
   - week: "14"
     date: "0"
     title: "The Memory Hierarchy: Cache Design"
-    link: "./Activities/Cache"
+    link: "Activities/liascript-cache.md"
+    liapage: true
   - week: "14"
     date: "1"
     title: "The Memory Hierarchy: Cache Design"
@@ -662,14 +684,16 @@ schedule:
   - week: "14"
     date: "3"
     title: "MIPS Pipeline Hazards"
-    link: "./Activities/MIPSPipelineHazards"
+    link: "Activities/liascript-mipspipelinehazards.md"
+    liapage: true
     readings:
       - rtitle: "COD Chapter 4.9"
         rlink: false
   - week: "15"
     date: "0"
     title: "The Memory Hierarchy: Virtual Memory"
-    link: "./Activities/VirtualMemory"
+    link: "Activities/liascript-virtualmemory.md"
+    liapage: true
     readings:
       - rtitle: "COD Chapter 5.7"
         rlink: false
