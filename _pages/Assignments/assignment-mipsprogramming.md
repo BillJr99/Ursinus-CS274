@@ -5,6 +5,10 @@ title: "CS274: Computer Architecture - MIPS Programming"
 
 
 info:
+  purpose: "This is your first complete MIPS program. You manage registers by hand, build a loop out of branches, and talk to the user through syscalls. Later we build the datapath that runs instructions like these, so it helps to write them yourself first."
+  tilt:
+    task: "Write a MIPS program that reads x and y, computes x to the power y with a loop, and prints the result. Add a memory layout sketch, three textbook questions and two address conversions to your readme."
+    criteria: "I look for a program that matches the algorithm and gives correct answers (including y = 0), a correct memory sketch, and complete written answers. The rubric below lists every item."
   coursenum: CS274
   points: 100
   goals:
@@ -102,11 +106,11 @@ info:
       progressing: "Tests are listed but without expected values"
       proficient: "The readme lists several small (x, y) pairs (including y = 0) with the program's output and the expected result"
     - weight: 4
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days late, or not submitted at all (the deliverable closes 10 days after its due date, and nothing is accepted in finals week)"
-      beginning: "Submitted 3 to 5 days late (a 30% to 50% late penalty)"
-      progressing: "Submitted 1 or 2 days late (a 10% to 20% late penalty at 10% per day)"
-      proficient: "Submitted on or before the due date and time, with no late penalty"
+      description: "On time"
+      preemerging: "Not submitted before it locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before it locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "You did not submit where the assignment says (for example, you emailed it or shared a link nobody can open), or the submission cannot be opened"
@@ -114,7 +118,7 @@ info:
       progressing: "You submitted in the right place, but one detail is off: a wrong file type, a link that needs access, a duplicate submission, or a missing team member name"
       proficient: "Submitted once in Canvas, with an .asm file and a readme; every link and attachment opens without asking for permission"
     - weight: 6
-      description: "Documentation"
+      description: "Documented"
       preemerging: "There is no readme, report, or comments, or they do not relate to the work you submitted"
       beginning: "The documentation is thin: the comments and the readme mostly restate the code or the task, and a reader would have to guess how to build and run your work"
       progressing: "The documentation covers most of what the assignment asks (the comments and the readme), but it leaves out one expected item or one step needed to build and run your work"
@@ -132,19 +136,19 @@ info:
       progressing: "You included one or two stray items (for example, one build artifact, an editor file, or an old copy)"
       proficient: "The submission contains only what was asked for: no simulator output files, IDE or OS files, or old copies of the program, and no secrets, passwords, or personal data"
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "Nothing is organized: everything is in one place or one block, so the grader cannot tell what is what"
       beginning: "The layout is hard to follow: related items are scattered, items are out of order, or formatting varies throughout"
       progressing: "The layout is mostly clear, but one part is hard to find or the formatting is inconsistent in a few places"
       proficient: "The program runs in order prompt, read, loop, print, exit, and the readme sections follow the order of the page"
     - weight: 3
-      description: "Naming"
+      description: "Properly named"
       preemerging: "Names ignore the assignment and follow no consistent convention, so files cannot be told apart by name"
       beginning: "Several names ignore the assignment, the convention changes from file to file, or names are vague (x, temp, file1, final2)"
       progressing: "Names follow the assignment and a consistent convention, with a few exceptions (for example, one file or a few variables with throwaway names)"
       proficient: "Files follow the names the assignment specifies; where it specifies none, names follow a reasonable convention of your choosing, applied consistently"
     - weight: 10
-      description: "Use of first-draft feedback"
+      description: "Revision from the first draft"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
       beginning: "The feedback is mentioned, but the revision changes little."
       progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
@@ -171,34 +175,35 @@ tags:
 
 ---
 
-### Purpose
+## What to Do
 
-This assignment gives you your first end-to-end experience writing, assembling, and running a MIPS assembly program: managing registers by hand, structuring a loop with branches, and interacting with the user through syscalls.  These skills underpin everything that follows in the course, because we will later build the very datapath and control hardware that executes instructions like these.
+Plan on a first draft by its due date, then the finished program and readme by the final due date.
 
-### Task
+1. Write the algorithm in C on paper first. This is the loop we will translate:
 
-In this assignment, you will write a MIPS program that raises a value `x` to the power of `y`, according to the iterative algorithm given below.
+   ```c
+   int power(int x, int y)
+   {
+       int result = 1;
+       for (int i = 1; i <= y; i++) {
+           result = result * x;
+       }
+       return result;
+   }
+   ```
 
-```c
-int power(int x, int y)
-{
-    int result = 1;
-    for (int i = 1; i <= y; i++) {
-        result = result * x;
-    }
-    return result;
-}
-```
-
-Prompt the user for values of `x` and `y`, and print the result to the console using system calls.
-
-You can use the pseudoinstruction `mul` as an R-type instruction to multiply two values together.  Multiplication can quickly overflow a 32-bit register, and although we will learn later how to deal with this, you can simply use small input values for `x` and `y` for now.
+2. Choose a register for `x`, `y`, `result` and `i`, and write the choices in a comment at the top of your `.asm` file.
+3. Prompt for `x` and `y` and read them with syscalls. Print a label and the result with syscalls too.
+4. Write the loop with a branch that exits when `i > y` and a jump back to the top. Use the pseudoinstruction `mul` to multiply. Products overflow a 32-bit register quickly, so test with small values.
+5. Run it on pairs whose answers you can check by hand, such as `2 ^ 3 = 8`. Include `y = 0`, which should give `1`.
+6. In your readme, describe your solution and add the memory layout sketch (below).
+7. Answer the three textbook questions (2.1, 2.2, 2.3) and the two address conversions (below) in your readme.
 
 ### Memory Layout Sketch
 
-In your readme, include a sketch of your program's memory layout in the MIPS memory map.  Show where the text segment (your code), the data segment (your string literals and prompts declared with `.data`/`.asciiz`), the heap, and the stack live.  Label the approximate starting addresses: the text segment starts at `0x00400000`, static data starts at `0x10010000`, and the stack grows downward from `0x7FFFFFFC`.  Mark where your own labels (your `main` code and each of your `.asciiz` prompts) live within those segments.  An ASCII sketch in the readme is perfectly fine; a photographed hand drawing is fine too.
+Sketch where your program lives in the MIPS memory map: the text segment (your code) starts at `0x00400000`, static data (your `.asciiz` prompts) at `0x10010000`, and the stack grows down from `0x7FFFFFFC`. Show the heap too, and mark where `main` and each of your prompt labels sit. An ASCII drawing or a photo of a hand drawing is fine. The simulator's text and data windows show the real addresses.
 
-Here is a fully worked example for a small hello-world-style program with one prompt string `hello: .asciiz "Hello!"` and its code at `main:`:
+Here is a worked example for a program with one string, `hello: .asciiz "Hello!"`, and its code at `main:`:
 
 ```
 High addresses
@@ -227,37 +232,43 @@ High addresses
 Low addresses
 ```
 
-Your sketch should do the same for *your* program: same segments and addresses, but with your own labels marked where they actually live (you can confirm the addresses in the simulator's data and text segment windows).  This sketch is assessed as part of the Writeup, Textbook Questions, and Submission rubric criterion.
+### Written Questions
+
+Each question is worth 3 points, except the readme and sketch, which together are worth 5. A complete answer shows:
+
+| Item | A complete answer shows |
+| ---- | ----------------------- |
+| Readme and sketch (5) | Your solution described, and the sketch with all four segments, the three anchor addresses and your own labels |
+| Question 2.1 (3) | The C statement translated to MIPS, each line commented, with your register choices stated |
+| Question 2.2 (3) | The MIPS sequence translated back to one C statement, with the role of each register |
+| Question 2.3 (3) | A working MIPS translation of the C code, each line commented, with constants and immediates handled correctly |
+| Address Conversion A (3) | The branch offset worked step by step (PC + 4, byte offset, word offset, 16-bit two's complement), then the target recomputed as a check |
+| Address Conversion B (3) | The jump field (target / 4), the assembled 32-bit word, and the target rebuilt from it |
+
+Hints:
+
+- **2.1:** Translate directly, using the registers the problem gives. Use one operation per instruction and a temporary register for the middle of an expression.
+- **2.2:** Work backward. Write what each instruction does to its registers, then collapse the sequence into one C assignment.
+- **2.3:** Map each C variable to its register before you write any code. `addi` sign-extends its constant. Comment each line with the C operation it does.
+- **Address Conversion A:** The stored immediate is `(target - (PC + 4)) / 4`. The target is behind the branch, so expect a negative number: write it in 16-bit two's complement (invert, add one). Check by sign-extending, multiplying by 4 and adding to PC + 4. The [Machine Language activity](../Activities/MachineLanguage) works the same steps.
+- **Address Conversion B:** The jump field is the target divided by 4 (the two low bits are always zero), kept to 26 bits. The word is the opcode in bits 31-26 followed by the field. The processor rebuilds the target by shifting the field left 2 and adding bits 31-28 of PC + 4.
 
 ## What to Turn In
 
-- **Files:** your `.asm` source file and a readme with a description of your solution, the memory layout sketch, your textbook answers, and your two address conversion answers.
-- **Where and format:** Upload one zip file to Canvas. You may instead upload the `.asm` file and the readme as two separate files in the same submission. The sketch can be a photo or an ASCII drawing placed in the readme.
-- **Naming:** Name your files clearly and use the same convention throughout. The page does not specify file names.
-- **Leave out:** simulator output files, IDE or OS files, and old copies of your program. Never include secrets, passwords, or personal data.
-- The first draft is turned in the same way, with whatever you have working by its due date.
+Upload to Canvas one zip file, or the two files below in the same submission:
 
-### Written Questions: Points and Hints
+- your `.asm` file
+- a readme with your solution description, the memory layout sketch, your textbook answers and your two address conversions
 
-The Writeup, Textbook Questions, and Submission criterion is worth 20 points, allocated as follows:
+Name the files clearly and use one convention throughout. Leave out simulator output, IDE or operating system files, old copies, and anything secret or personal. The first draft goes in the same way, with whatever works by its due date.
 
-| Item | Points | A complete answer shows... |
-| ---- | ------ | -------------------------- |
-| Readme writeup and memory layout sketch | 5 | A description of your solution, plus the memory layout sketch with all four segments, the three anchor addresses, and your own labels marked |
-| Textbook Question 2.1 | 3 | The C statement translated to MIPS, each line commented, with register choices stated |
-| Textbook Question 2.2 | 3 | The MIPS sequence translated back to a C statement, with the role of each register identified |
-| Textbook Question 2.3 | 3 | A working MIPS translation of the C code, each line commented, with correct handling of any constants/immediates |
-| Address Conversion Question A | 3 | The branch offset arithmetic shown step by step (PC + 4, byte offset, word offset, 16-bit two's complement), with the target recomputed as a check |
-| Address Conversion Question B | 3 | The jump field derivation shown (target / 4), the assembled 32-bit word, and the pseudo-direct reconstruction of the target |
+## How It Is Graded
 
-**Hints**
+The rubric at the bottom of this page has one row for each requirement above, plus rows for turning the work in on time, documenting it, including every file, leaving out extras, organizing it and naming it well. If your work matches every Proficient entry, you have full credit. The first draft is scored 1 to 3 in each of its rows, and the final rubric asks how you used that feedback.
 
-* **2.1:** Translate the C statement directly, respecting the register mappings given in the problem.  Break compound expressions into one operation per instruction, and use a temporary register for the intermediate value.
-* **2.2:** Work backward: annotate what each instruction does to its registers, then collapse the sequence into a single C assignment.  Keep track of which register corresponds to which C variable per the problem's stated conventions.
-* **2.3:** As in 2.1, map each C variable to its assigned register before writing any code.  Watch the signed immediates (`addi` sign-extends its constant), and comment each line with the C-level operation it performs.
-* **Address Conversion A:** The stored immediate is `(target - (PC + 4)) / 4`, in words.  Since the target is *behind* the branch, expect a negative offset -- convert it to 16-bit two's complement (invert and add one), then check yourself by sign-extending, multiplying by 4, and adding back to PC + 4.  The worked examples in the [Machine Language activity](../Activities/MachineLanguage) follow exactly these steps.
-* **Address Conversion B:** The jump field is the target address divided by 4 (dropping the two always-zero low bits), kept to 26 bits.  The machine word is the opcode in bits 31-26 followed by the field; the processor rebuilds the target by shifting the field left 2 and prepending bits 31-28 of PC + 4.
+## Self-Check
 
-### Testing Your Work
-
-Before you submit, test your program the way the rubric will: run it in the simulator on several small `(x, y)` pairs whose answers you can verify by hand, and be sure to include the edge case `y = 0` (the result should be 1).  If you find yourself re-running the same cases repeatedly, consider scripting your checks or driving the simulator from a Makefile target -- see the Makefile and unit testing readings above, which we will lean on heavily in the upcoming C assignments.
+- `2 3` prints `8`, `5 1` prints `5` and `7 0` prints `1`.
+- Your register choices are in a comment at the top, and every line of the loop has a comment.
+- The sketch names `main` and each prompt label with an address.
+- You showed the arithmetic for both address conversions, not just the answers.
