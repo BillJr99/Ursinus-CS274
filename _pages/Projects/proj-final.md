@@ -93,7 +93,7 @@ info:
       progressing: "One member's contribution is thin or unclear"
       proficient: "The version control history (or initialed or pseudonymed code sections) shows meaningful check-ins by every member"
     - weight: 4
-      description: "Presentation with a role for every student"
+      description: "Presentation with a role for every student. If you present virtually, your overall project grade cannot exceed a B. If you do not present, it cannot exceed a C."
       preemerging: "No presentation, or most students do not speak"
       beginning: "The presentation covers only part of the project, or one student does not speak"
       progressing: "The presentation is complete but one student has a minimal role"
