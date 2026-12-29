@@ -119,7 +119,7 @@ Draw a circuit diagram schematic for a 4-bit ALU using boolean logic gates and t
 
 Recall the schematic of a 1-bit ALU, which you will chain together:
 
-<img src="https://max.cs.kzoo.edu/cs230/Resources/ALU/SimpleALU.png" alt="1 bit ALU">
+<img src="../images/diagrams/alu-1bit.svg" alt="1 bit ALU">
 
 #### Synthesis of a 4-bit ALU in VHDL
 
