@@ -254,7 +254,7 @@ Test each component with a testbench before you go on.
 <br>
 <img src="https://www.tutorialspoint.com/digital_circuits/images/4_1_multiplexer_circuit_diagram.jpg" alt="Circuit design for the 4-1 multiplexor">
 6. Create a structural ALU component that wires together a 2-bit and gate, a 2-bit or gate and a full adder, and then multiplexes them together according to a select input, as shown in this design:
-<img src="https://max.cs.kzoo.edu/cs230/Resources/ALU/SimpleALU.png" alt="1 bit ALU">
+<img src="{{ '/images/diagrams/alu-1bit.svg' | relative_url }}" alt="1 bit ALU">
 
 ## What to Turn In
 
