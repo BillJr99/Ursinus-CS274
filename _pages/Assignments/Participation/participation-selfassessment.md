@@ -5,6 +5,9 @@ title: "CS274: Computer Architecture - Participation Self Assessment"
 
 
 info:
+  goals:
+    - Support your assessment with specific examples from class.
+    - Identify a change you could make in a future discussion.
   purpose: "A self-assessment is a chance to look at your own work in the course the way someone else would. You write one several times this term, and each builds on the areas you named in your Pre-Assessment."
   tilt:
     task: "Write about one page that works through the considerations below, refers back to your Pre-Assessment, and ends with a grade for yourself out of 10."

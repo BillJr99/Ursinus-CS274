@@ -5,6 +5,9 @@ title: "CS274: Computer Architecture - Participation Pre Assessment"
 
 
 info:
+  goals:
+    - Identify a way you already contribute to discussions.
+    - Choose one participation skill to practice this semester.
   purpose: "A short reflection now helps me teach you better. Several times this term you will write a self-assessment of how you take part in the course. This first one has no grade. It asks how you like to contribute and where you want to grow, so that later assessments have something to measure against."
   tilt:
     task: "Write about one page on how you are comfortable contributing to class, which two areas you will emphasize, and one area you want to develop with me."

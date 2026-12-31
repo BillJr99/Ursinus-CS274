@@ -288,8 +288,8 @@ In two's complement, the most-significant bit *is* the sign bit: `1` means negat
 
 `carryout` is just the carry output of your (most significant) full adder, passed straight through to a pin.  Don't confuse it with overflow - they answer different questions.  **Carry-out** signals that the result doesn't fit as an *unsigned* number; **overflow** signals that it doesn't fit as a *signed* (two's complement) number.  They can disagree in both directions:
 
-* `1111 + 0001 = (1)0000` - carryout = 1 (unsigned 15 + 1 = 16 doesn't fit), but overflow = 0 (signed: −1 + 1 = 0, which is exactly right - carry into MSB and carry out of MSB are both 1).
-* `0111 + 0001 = 1000` - carryout = 0, but overflow = 1 (signed 7 + 1 ≠ −8, as we saw above).
+- `1111 + 0001 = (1)0000` - carryout = 1 (unsigned 15 + 1 = 16 doesn't fit), but overflow = 0 (signed: −1 + 1 = 0, which is exactly right - carry into MSB and carry out of MSB are both 1).
+- `0111 + 0001 = 1000` - carryout = 0, but overflow = 1 (signed 7 + 1 ≠ −8, as we saw above).
 
 #### Asserting the Flags in Your Testbench
 
