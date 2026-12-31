@@ -490,6 +490,20 @@ end;
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS274/viz/#cs274-lab-adderdesign-4) <!-- code-viz link -->
 
+### Quick checks with GHDL
+
+Save [and2_smoke.vhd]({{ site.baseurl }}/files/vhdl/and2_smoke.vhd) beside `and2.vhd`. Each quick check tries two cases. You still need your own testbench for the remaining inputs.
+
+If you have Docker, open a terminal in that folder and run this command in Bash or PowerShell. Docker mounts your files read-only. GHDL writes its work library inside the container.
+
+```sh
+docker run --rm -v "${PWD}:/src:ro" -w /tmp ghdl/ghdl:6.1.0-mcode-ubuntu-24.04 sh -c 'ghdl -a --std=08 /src/and2.vhd /src/and2_smoke.vhd && ghdl -e --std=08 and2_smoke && ghdl -r --std=08 and2_smoke --assert-level=error'
+```
+
+Look for `and2 smoke test passed`. If an assertion fails, compare the reported inputs and expected output with your waveform at that time.
+
+For the [full adder check]({{ site.baseurl }}/files/vhdl/adder_smoke.vhd), replace `/src/and2.vhd` with your design files in order (gates, half adder, full adder), each starting with `/src/`. Replace all three occurrences of `and2_smoke` with `adder_smoke`. The check assumes you named your entity `full_adder`. If you chose another name, change `work.full_adder` in the check to match.
+
 ## What to Turn In
 
 Upload one zip file to Canvas with:

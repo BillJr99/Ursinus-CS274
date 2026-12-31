@@ -312,6 +312,8 @@ wait for 30 ns;
 assert toverflow = '1' report "overflow flag not set for 1+1";
 ```
 
+Try [alu1_smoke.vhd]({{ site.baseurl }}/files/vhdl/alu1_smoke.vhd) with the [GHDL quick check instructions](../Labs/AdderDesign#quick-checks-with-ghdl). List your components first and your ALU last, then use `alu1_smoke` as the testbench. The check uses the ports above and selects OR with `"10"` and ADD with `"00"`. Adjust the port names and codes to match your design.
+
 ## What to Turn In
 
 - **Files:** a `.vhd` file and a testbench file for each gate, the 4-to-1 mux, the 2-to-1 mux, and the 1-bit ALU, and a readme that explains how to compile and run the testbench and answers the bolded questions.

@@ -256,6 +256,8 @@ Test each component with a testbench before you go on.
 6. Create a structural ALU component that wires together a 2-bit and gate, a 2-bit or gate and a full adder, and then multiplexes them together according to a select input, as shown in this design:
 <img src="../images/diagrams/alu-1bit.svg" alt="1 bit ALU">
 
+You can run the [GHDL quick checks](../Labs/AdderDesign#quick-checks-with-ghdl) on your AND gate and full adder before wiring them into your ALU.
+
 ## What to Turn In
 
 Upload one zip file to Canvas with:
