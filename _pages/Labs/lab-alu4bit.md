@@ -306,6 +306,8 @@ assert tzero = '1'      report "SUB 5-5 should set the zero flag";
 
 (Adjust the `ALUOp` codes and signal names to match your own design - for instance, if your mux passes the adder on `"10"` as shown here, or on a different code, use yours.  As always, allow the full `wait for 30 ns` so the carry has time to ripple through all four slices' gate delays before you assert.)
 
+Try [alu4_smoke.vhd]({{ site.baseurl }}/files/vhdl/alu4_smoke.vhd) with the [GHDL quick check instructions](../Labs/AdderDesign#quick-checks-with-ghdl). List the components, the 1-bit ALU and then `ALU4`. Use `alu4_smoke` as the testbench. It assumes you added `bInvert` and `less`. If you kept the 1-bit example's ADD code, change `ALUOp => "10"` to `ALUOp => "00"` in the check.
+
 ## What to Turn In
 
 - **Files:** your labeled circuit diagram, the `.vhd` files for the 1-bit ALU and the 4-bit ALU, a testbench, and a readme that explains your design and answers the lab's questions. If you do the extra credit zero flag, include it in the 4-bit ALU and say so in the readme; it is optional.
