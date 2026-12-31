@@ -466,6 +466,8 @@ schedule:
     readings:
       - rtitle: "How Computers Add Numbers by Ben Eater"
         rlink: "https://www.youtube.com/watch?v=wvJc9CZcvBc"
+      - rtitle: "Optional Digital Works: One Gate with Two Inputs"
+        rlink: "./Activities/DigitalWorksLogicGate"
   - week: "8"
     date: "2"
     title: "Computer Arithmetic: Multiplication and Division"
