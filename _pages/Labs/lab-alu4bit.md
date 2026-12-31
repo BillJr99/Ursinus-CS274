@@ -189,10 +189,10 @@ slice1: alu1bit port map (
 );
 ```
 
-* In `a => a(0)`, the left side is the 1-bit ALU's port and the right side is bit 0 of the 4-bit input. VHDL keeps them apart because the left of `=>` is always the component's port.
-* `carry(1)` is an output of slice 0 and an input of slice 1. That shared signal is the wire between the slices.
-* `bInvert` and `op` are not per-bit, so the same wire fans out to all four slices.
-* Map unused per-slice outputs (`zero`, `less`, `overflow` on the middle slices) to `open`, which leaves the pin disconnected, or to throwaway signals.
+- In `a => a(0)`, the left side is the 1-bit ALU's port and the right side is bit 0 of the 4-bit input. VHDL keeps them apart because the left of `=>` is always the component's port.
+- `carry(1)` is an output of slice 0 and an input of slice 1. That shared signal is the wire between the slices.
+- `bInvert` and `op` are not per-bit, so the same wire fans out to all four slices.
+- Map unused per-slice outputs (`zero`, `less`, `overflow` on the middle slices) to `open`, which leaves the pin disconnected, or to throwaway signals.
 
 Connect the chain's ends to the outside: `carry(0)` from your ALU-level carry-in (after the subtraction modification below, from `bInvert`), then `CarryOut <= carry(4);` and `result <= results;`.
 

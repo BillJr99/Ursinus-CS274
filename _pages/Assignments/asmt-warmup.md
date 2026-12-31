@@ -5,6 +5,9 @@ title: "CS274: Computer Architecture - Warmup"
 
 
 info:
+  goals:
+    - Find the resources you need for the first week.
+    - Use the syllabus to explain when work is due and how late work affects your grade.
   purpose: "This assignment gets us started: we get to know each other, and you find out how we communicate, where course materials live and what the syllabus expects. A few minutes now saves confusion all semester."
   tilt:
     task: "Answer the personal survey, post an introduction, answer ten syllabus questions and take the Syllabus Quiz in Canvas. There is no documentation to write."

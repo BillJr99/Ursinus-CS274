@@ -1,5 +1,6 @@
 ---
 layout: syllabus
+tags: [syllabus]
 permalink: /
 title: "CS274: Computer Architecture"
 
@@ -9,7 +10,7 @@ info:
   - section: "A"
   course_title: "Computer Architecture"
   credit_hours: "4 Semester Hours"
-  course_homepage: "https://www.billmongan.com/Ursinus-CS274-Spring2025/"
+  course_homepage: "https://www.billmongan.com/Ursinus-CS274/"
   class_notebook: https://ursinuscollege365-my.sharepoint.com/personal/wmongan_ursinus_edu/Documents/Class%20Notebooks/CS274%20Spring%202025
   teamshelproom: https://teams.microsoft.com/l/channel/19%3AYMywmkt9yNYVBXxiMLa35Nh2hrBWQvCmek66CBdNlJA1%40thread.tacv2/?groupId=43517804-3739-4e1a-8c36-2a4e60bad2a9&tenantId=921f1c03-8689-4e60-a722-f5ea581e00fe
   ical: files/CS274.ics
@@ -725,7 +726,7 @@ university:
   academicyear: "2024-25"
   fall:
   - kname: "Add Deadline"
-    kdate: "2024/09/6"
+    kdate: "2024/09/06"
     kdisplay: true
   - kname: "Mid Semester Grades Posted"
     kdate: "2024/10/11"
@@ -744,10 +745,10 @@ university:
     kdisplay: false
   spring:
   - kname: "Add Deadline"
-    kdate: "2025/02/4"
+    kdate: "2025/02/04"
     kdisplay: true
   - kname: "Mid Semester Grades Posted"
-    kdate: "2025/03/7"
+    kdate: "2025/03/07"
     kdisplay: false
   - kname: "Drop with a W Deadline"
     kdate: "2025/04/18"
@@ -756,7 +757,7 @@ university:
     kdate: "2025/04/23"
     kdisplay: true   
   - kname: "Reading Day"
-    kdate: "2025/05/8"
+    kdate: "2025/05/08"
     kdisplay: false
   - kname: "Finals Week Begins"
     kdate: "2025/05/09"
@@ -803,17 +804,17 @@ In addition to ordinary participation that follows the natural rhythm of a lectu
 
 Other ways to help your fellow classmates in class are as follows:
 
-* Helping to teach a student a topic during office hours.
-* Certain calls for participation in class
-* Particularly helpful or insightful messages on Microsoft Teams
-* Finding mistakes in the book or on the assigned homework and labs
+- Helping to teach a student a topic during office hours.
+- Certain calls for participation in class
+- Particularly helpful or insightful messages on Microsoft Teams
+- Finding mistakes in the book or on the assigned homework and labs
 
 ### Class Participation and Classroom Etiquette \[[^1]\]
 For classroom attendance, the following rules apply:
 
-* Please be attentive during class. There will be class exercises that involve coding, but class time should be used for learning computer science. It is imperative that technology be used for this purpose during our class time together. **Alternatively, please try to think of this as a safe space away from social media.** We could all use a break, and we are fortunate to have a good excuse to make that space.
-* Please follow common courtesy. For instance, you can bring food and drink as long as it's not distracting, but please clean up after yourself if you do. Our janitorial staff deserves the utmost respect and help with their job.
-* In-class exercises and "low stakes" activities will take place individually and in groups to assess our progress together.  These exercises will be given both synchronously (for example, in-class activities, pair programming exercises) and asynchronously (for example, pre-lab exercises, peer code reviews, book surveys) and will be graded on a participation basis.  These are given equal weight and form the basis of the class participation score.
-* If a class session is remote, please feel free to make choices that make you most comfortable.  For example, I will record these sessions for students who cannot make the session or for those who would benefit from a review of the material.  I'd encourage you to enable your video feed if it is available, but if you need leave your video off, you feel free to do so; however, if you find that this becomes necessary on a prolonged basis, please see me to discuss.  Please keep your microphone on mute to avoid background noises while others are speaking; however, please do not feel "mic fright" about unmuting to speak up and participate anytime.  If, however, you would prefer to communicate via the chat interface (either exclusively or in combination with your audio/video), you should feel free to do that.  Whether in-person or remote, all I ask is that you engage as best you can; the material is challenging but fun, and we're all here to learn new things together.
+- Please be attentive during class. There will be class exercises that involve coding, but class time should be used for learning computer science. It is imperative that technology be used for this purpose during our class time together. **Alternatively, please try to think of this as a safe space away from social media.** We could all use a break, and we are fortunate to have a good excuse to make that space.
+- Please follow common courtesy. For instance, you can bring food and drink as long as it's not distracting, but please clean up after yourself if you do. Our janitorial staff deserves the utmost respect and help with their job.
+- In-class exercises and "low stakes" activities will take place individually and in groups to assess our progress together.  These exercises will be given both synchronously (for example, in-class activities, pair programming exercises) and asynchronously (for example, pre-lab exercises, peer code reviews, book surveys) and will be graded on a participation basis.  These are given equal weight and form the basis of the class participation score.
+- If a class session is remote, please feel free to make choices that make you most comfortable.  For example, I will record these sessions for students who cannot make the session or for those who would benefit from a review of the material.  I'd encourage you to enable your video feed if it is available, but if you need leave your video off, you feel free to do so; however, if you find that this becomes necessary on a prolonged basis, please see me to discuss.  Please keep your microphone on mute to avoid background noises while others are speaking; however, please do not feel "mic fright" about unmuting to speak up and participate anytime.  If, however, you would prefer to communicate via the chat interface (either exclusively or in combination with your audio/video), you should feel free to do that.  Whether in-person or remote, all I ask is that you engage as best you can; the material is challenging but fun, and we're all here to learn new things together.
 
 [^1]: This introduction is adapted from Dr. Tralie's CS173 [Course Syllabus](http://www.ctralie.com/Teaching/CS173_S2020/index.html).

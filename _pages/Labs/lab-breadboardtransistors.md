@@ -122,8 +122,8 @@ tags:
 
 In this assignment, you will design and breadboard the following circuits using NPN transistors, a push button, an LED, and the necessary resistors. 
 
-* A NOT gate (inverter) 
-* An AND gate 
+- A NOT gate (inverter)
+- An AND gate
 
 You will learn how an NPN transistor can be used as a switching device to invert a digital signal, and you will gain valuable hands-on experience with breadboarding techniques.  Follow the guides and tutorials provided at the top of this page to assemble each circuit.  You can use one breadboard for the NOT gate, and a second one for the AND gate.
 
