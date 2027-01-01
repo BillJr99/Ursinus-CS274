@@ -82,7 +82,7 @@ int* push(int val, int* vector) {
 void printList(int* vector) {
     int i = 0;
 
-    for(i = 0; i < capacity - 1; i++) {
+    for(i = 0; i < capacity; i++) {
         printf("%d ", vector[i]);
     }
 

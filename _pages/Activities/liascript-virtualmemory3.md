@@ -32,7 +32,7 @@ This C program adds two numbers. Below it is the MIPS version we will map:
 ```c
 #include <stdio.h>
 
-void main() {
+int main(void) {
     int sum = 5 + 2;
     printf("Five plus two is: %d", sum);
 }
