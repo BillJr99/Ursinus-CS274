@@ -209,6 +209,16 @@ Hints:
 - **3.23:** After converting, compare the nearest representable values. The gap between them is the accuracy you lose.
 - **0.1:** The binary fraction repeats forever. Carry it a few bits past the 23-bit mantissa so you can round correctly, then convert the stored pattern back to decimal.
 
+## Quick Check
+
+A checker script runs `make run` in your folder and feeds it the sign, exponent and mantissa in binary, then compares the last line your program prints with the values in the self-check. Save [floatingpoint_check.py]({{ site.baseurl }}/files/tests/floatingpoint_check.py) in your folder and run:
+
+```
+python3 floatingpoint_check.py .
+```
+
+It prints `ok` for each value it passes and `FAIL` with the expected and actual values for each one it does not. It reads the last line, so print the decimal value there, with the digits after the point (`1.0`, not `1`). It never changes your files.
+
 ## What to Turn In
 
 Upload one zip file to Canvas with:
