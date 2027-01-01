@@ -253,6 +253,16 @@ Hints:
 - **Address Conversion A:** The stored immediate is `(target - (PC + 4)) / 4`. The target is behind the branch, so expect a negative number: write it in 16-bit two's complement (invert, add one). Check by sign-extending, multiplying by 4 and adding to PC + 4. The [Machine Language activity](../Activities/MachineLanguage) works the same steps.
 - **Address Conversion B:** The jump field is the target divided by 4 (the two low bits are always zero), kept to 26 bits. The word is the opcode in bits 31-26 followed by the field. The processor rebuilds the target by shifting the field left 2 and adding bits 31-28 of PC + 4.
 
+## Quick Check
+
+A checker script runs your program with the command-line SPIM simulator and checks the pairs from the self-check: `2 3` gives `8`, `5 1` gives `5`, and `7 0` gives `1`. Save [mipsprogramming_check.py]({{ site.baseurl }}/files/tests/mipsprogramming_check.py) beside your `.asm` file, install SPIM, then run:
+
+```
+python3 mipsprogramming_check.py your_program.asm
+```
+
+It prints `ok` for each pair it passes and `FAIL` with the expected and actual values for each pair it does not. It reads the last number your program prints, so print the result with syscall 1. It never changes your file. If you use MARS or another simulator from the readings, run the same pairs by hand and compare the answers.
+
 ## What to Turn In
 
 Upload to Canvas one zip file, or the two files below in the same submission:
