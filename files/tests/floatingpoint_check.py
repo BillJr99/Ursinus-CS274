@@ -26,9 +26,31 @@ CASES = [
 ]
 
 
-def last_line(output):
+# --- Adapter: edit these two functions if your program differs --------------
+
+def start(folder, stdin):
+    """How to start your program. Return the keyword arguments for
+    subprocess.run, with the sign, exponent and mantissa on standard input. The
+    default runs `make run` in `folder`; change it if your Makefile has a
+    different target or your program reads the input differently."""
+    return {
+        "args": ["make", "run"],
+        "cwd": folder,
+        "input": stdin,
+        "capture_output": True,
+        "text": True,
+        "timeout": 30,
+    }
+
+
+def read(output):
+    """How to read the answer from your program's output. Return the last line.
+    Change it if your program prints the value differently."""
     lines = [line.strip() for line in output.splitlines() if line.strip()]
     return lines[-1] if lines else None
+
+
+# ---------------------------------------------------------------------------
 
 
 def main():
@@ -45,19 +67,12 @@ def main():
     failures = 0
     for sign, exponent, mantissa, expected in CASES:
         try:
-            run = subprocess.run(
-                ["make", "run"],
-                input=f"{sign}\n{exponent}\n{mantissa}\n",
-                capture_output=True,
-                text=True,
-                cwd=folder,
-                timeout=30,
-            )
+            run = subprocess.run(**start(folder, f"{sign}\n{exponent}\n{mantissa}\n"))
         except subprocess.TimeoutExpired:
             print(f"FAIL  sign {sign} exponent {exponent}: make run did not finish within 30 seconds")
             failures += 1
             continue
-        got = last_line(run.stdout)
+        got = read(run.stdout)
         if run.returncode != 0:
             print(f"FAIL  sign {sign} exponent {exponent}: make run exited {run.returncode}")
             failures += 1

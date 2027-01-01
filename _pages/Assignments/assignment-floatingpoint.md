@@ -211,13 +211,13 @@ Hints:
 
 ## Quick Check
 
-A checker script runs `make run` in your folder and feeds it the sign, exponent and mantissa in binary, then compares the last line your program prints with the values in the self-check. Save [floatingpoint_check.py]({{ site.baseurl }}/files/tests/floatingpoint_check.py) in your folder and run:
+Optional. A checker script runs `make run` in your folder and feeds it the sign, exponent and mantissa in binary, then compares the last line your program prints with the values in the self-check. Save [floatingpoint_check.py]({{ site.baseurl }}/files/tests/floatingpoint_check.py) in your folder and run:
 
 ```
 python3 floatingpoint_check.py .
 ```
 
-It prints `ok` for each value it passes and `FAIL` with the expected and actual values for each one it does not. It reads the last line, so print the decimal value there, with the digits after the point (`1.0`, not `1`). It never changes your files.
+It prints `ok` for each value it passes and `FAIL` with the expected and actual values for each one it does not. It reads the last line, so print the decimal value there, with the digits after the point (`1.0`, not `1`). If your program reads its input or prints its answer differently, edit the two adapter functions at the top of the checker (`start` and `read`); the defaults are the convention used here. It never changes your files.
 
 ## What to Turn In
 
