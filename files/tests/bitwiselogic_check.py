@@ -10,7 +10,8 @@ Usage:
 The program reads two integers `a b` on the first line (for tasks 1 to 3), then an
 address and a netmask on the second line as `o1.o2.o3.o4 n`, as the lab describes.
 A C compiler (`cc` or `gcc`) must be on your PATH. The check never changes your
-file.
+file, and it never crashes on your output: if it cannot read an answer, it
+prints FAIL with what it expected.
 """
 import os
 import shutil

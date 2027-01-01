@@ -10,7 +10,8 @@ Usage:
 
 SPIM must be on your PATH (for example `sudo apt install spim`). The check
 assumes your program reads one integer with syscall 5 and prints with syscall 4,
-as the lab asks. It never changes your file.
+as the lab asks. It never changes your file. The check never crashes on your
+output: if it cannot read an answer, it prints FAIL with what it expected.
 """
 import shutil
 import subprocess

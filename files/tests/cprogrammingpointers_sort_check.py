@@ -9,7 +9,9 @@ Usage:
 
 The page lets you write six functions or six programs, so if your file has its own
 `main`, the check renames it to `student_main` while it compiles. A C compiler
-(`cc` or `gcc`) must be on your PATH. The check never changes your file.
+(`cc` or `gcc`) must be on your PATH. The check never changes your file, and it
+never crashes on your program: if it does not finish, it prints FAIL with what
+it expected.
 """
 import os
 import shutil
@@ -64,7 +66,11 @@ def main():
             print("the check could not link your sort function:")
             print(link.stderr.strip())
             return 1
-        run = subprocess.run([binary], capture_output=True, text=True, timeout=10)
+        try:
+            run = subprocess.run([binary], capture_output=True, text=True, timeout=10)
+        except subprocess.TimeoutExpired:
+            print("FAIL  sort: the program did not finish within 10 seconds")
+            return 1
         got = run.stdout.strip()
         if got == EXPECTED:
             print(f"ok    sort printed {got}")

@@ -10,9 +10,11 @@ Usage:
 
 `make run` must build and run your program, as the assignment asks. The check
 never changes your files. Print the value as a decimal, with the digits after
-the point (so 1.0 prints 1.0).
+the point (so 1.0 prints 1.0). The check never crashes on your output: if it
+cannot read an answer, it prints FAIL with what it expected.
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -44,10 +46,14 @@ def start(folder, stdin):
 
 
 def read(output):
-    """How to read the answer from your program's output. Return the last line.
-    Change it if your program prints the value differently."""
+    """How to read the answer from your program's output. Return the last signed
+    decimal number it printed. Change it if your program prints the value
+    differently."""
     lines = [line.strip() for line in output.splitlines() if line.strip()]
-    return lines[-1] if lines else None
+    if not lines:
+        return None
+    numbers = re.findall(r"-?\d+(?:\.\d+)?", lines[-1])
+    return float(numbers[-1]) if numbers else None
 
 
 # ---------------------------------------------------------------------------
@@ -76,7 +82,7 @@ def main():
         if run.returncode != 0:
             print(f"FAIL  sign {sign} exponent {exponent}: make run exited {run.returncode}")
             failures += 1
-        elif got is not None and expected in got:
+        elif got is not None and abs(got - float(expected)) < 1e-6:
             print(f"ok    sign {sign} exponent {exponent}: printed {got}")
         else:
             print(f"FAIL  sign {sign} exponent {exponent}: expected {expected}, got {got!r}")

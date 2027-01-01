@@ -12,7 +12,9 @@ Usage:
 `make run` must take the configuration as SIZE, ASSOC and BLOCK (for example
 `make run SIZE=16 ASSOC=1 BLOCK=1`) and read the trace from standard input, as
 the assignment's Makefile asks. It must print one line per access with the
-address and `hit` or `miss`. The check never changes your files.
+address and `hit` or `miss`. The check never changes your files, and it never
+crashes on your output: if it cannot read an answer, it prints FAIL with what
+it expected.
 """
 import os
 import shutil

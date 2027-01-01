@@ -10,7 +10,8 @@ Usage:
 
 `make run` must build and run your program, as the assignment asks. The check
 never changes your files. Expected answers are in lowercase, so print lower or
-upper case as you like.
+upper case as you like. The check never crashes on your output: if it cannot
+read an answer, it prints FAIL with what it expected.
 """
 import os
 import shutil
@@ -53,7 +54,8 @@ def read(output):
     lines = [line.strip() for line in output.splitlines() if line.strip()]
     if not lines:
         return None
-    return lines[-1].split()[-1].lower()
+    parts = lines[-1].split()
+    return parts[-1].lower() if parts else None
 
 
 # ---------------------------------------------------------------------------

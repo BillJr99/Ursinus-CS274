@@ -9,7 +9,8 @@ Usage:
 
 SPIM must be on your PATH (for example `sudo apt install spim`). The check
 assumes your program reads one integer with syscall 5 and prints with syscall 4,
-as the lab asks. It never changes your file.
+as the lab asks. It never changes your file. The check never crashes on your
+output: if it cannot read an answer, it prints FAIL with what it expected.
 """
 import shutil
 import subprocess
@@ -21,7 +22,7 @@ BANNER = ("SPIM Version", "Copyright", "All Rights Reserved", "See the file", "L
 
 def text_of(output):
     lines = [line for line in output.splitlines() if line.strip() and not line.strip().startswith(BANNER)]
-    return "\n".join(lines).lower()
+    return lines[-1].lower() if lines else ""
 
 
 def main():

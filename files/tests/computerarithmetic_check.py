@@ -10,7 +10,9 @@ Usage:
 The multiplier reads two integers and prints the product as its last number. The
 divider reads two integers and prints the quotient and the remainder as its last
 two numbers, quotient first, separated by a space. SPIM must be on your PATH (for
-example `sudo apt install spim`). The check never changes your files.
+example `sudo apt install spim`). The check never changes your files. The check
+never crashes on your output: if it cannot read an answer, it prints FAIL with
+what it expected.
 """
 import re
 import shutil
@@ -67,14 +69,24 @@ def main():
         return 2
     failures = 0
     for a, b, expected in PRODUCTS:
-        got, rc = run(multiplier, a, b)
+        try:
+            got, rc = run(multiplier, a, b)
+        except subprocess.TimeoutExpired:
+            print(f"FAIL  {a} x {b}: the program did not finish within 20 seconds")
+            failures += 1
+            continue
         if got and got[-1] == expected:
             print(f"ok    {a} x {b}: printed {got[-1]}")
         else:
             print(f"FAIL  {a} x {b}: expected {expected}, got {got!r}")
             failures += 1
     for a, b, quotient, remainder in DIVIDES:
-        got, rc = run(divider, a, b)
+        try:
+            got, rc = run(divider, a, b)
+        except subprocess.TimeoutExpired:
+            print(f"FAIL  {a} / {b}: the program did not finish within 20 seconds")
+            failures += 1
+            continue
         if len(got) >= 2 and got[-2] == quotient and got[-1] == remainder:
             print(f"ok    {a} / {b}: printed quotient {got[-2]}, remainder {got[-1]}")
         else:

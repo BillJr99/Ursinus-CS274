@@ -9,7 +9,8 @@ Usage:
 
 SPIM must be on your PATH (for example `sudo apt install spim`). The check
 assumes your program reads x and y with syscall 5 and prints the result with
-syscall 1. It never changes your file.
+syscall 1. It never changes your file. The check never crashes on your
+output: if it cannot read an answer, it prints FAIL with what it expected.
 """
 import re
 import shutil

@@ -18,7 +18,8 @@ Print one line per step, after each instruction runs, as `name=value` pairs
 separated by spaces. Use the names `pc`, `s0`, `s1`, `s2`, `s3`, `sp` and
 `mem[0x7FFFEFFC]`. Values may be decimal or `0x` hex. The first line is the
 state before the first instruction, then one line per instruction. The check
-never changes your files.
+never changes your files, and it never crashes on your table: if a value is not
+a number, it prints FAIL with what it expected.
 """
 import sys
 
@@ -31,6 +32,8 @@ INITIAL = {
     "sp": 0x7FFFEFFC,
     "mem[0x7FFFEFFC]": 42,
 }
+
+EXPECTED_KEYS = list(INITIAL)
 
 EXAMPLES = {
     "add": {
@@ -54,7 +57,10 @@ def parse(line):
         if "=" not in token:
             continue
         key, value = token.split("=", 1)
-        values[key.strip()] = int(value.strip(), 0)
+        try:
+            values[key.strip()] = int(value.strip(), 0)
+        except ValueError:
+            return None
     return values
 
 
@@ -74,6 +80,12 @@ def main():
         print(f"could not read {sys.argv[1]}: {exc}", file=sys.stderr)
         return 2
     got = [parse(line) for line in lines]
+    if any(step is None for step in got):
+        print(
+            "FAIL  a step has a value that is not a number; expected "
+            f"{', '.join(EXPECTED_KEYS)} with decimal or 0x hex values"
+        )
+        return 1
     expected = example["steps"]
     if len(got) != len(expected):
         print(
