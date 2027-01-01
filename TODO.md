@@ -3,6 +3,6 @@
   - From the session "Access by Design: AI Strategies for Inclusive Course Design in Higher Education" by Loffert and Xie (2026 AAC&U Conference on AI and Higher Education), slide "AI-powered scaffolding": use AI to provide clear, step-by-step instructions for existing assignments or projects. Starter prompt: "[copy and paste or attach existing assignment] Rewrite this assignment into a clear, student-facing brief that supports Universal Design for Learning (UDL). Focus on clarity, accessibility, and step-by-step guidance. Use plain, direct language that anticipates confusion and avoids jargon."
   - Consider an autoresearch loop: an agent that audits each notes page, tutorial, and LiaScript deck against WCAG (checked with WAVE) and the UDL principles, applies fixes, re-evaluates, and iterates until the pages pass. (added 2026-10-29)
 
-- [ ] Write unit tests for the labs and the VHDL assignments, so submissions can be checked automatically. (added 2026-12-11)
+- [ ] Write unit tests for the labs and the VHDL assignments, so submissions can be checked automatically. (added 2026-12-11)  These labs have no ready testbench because each lab's rubric grades the student's own testbench, so a ready-made file would give away graded work.
 
 
