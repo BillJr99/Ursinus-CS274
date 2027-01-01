@@ -169,6 +169,22 @@ If you finish early, add `sub`. You should find that only the ALU operation chan
 
 Also answer Patterson and Hennessy textbook questions 4.1 and 4.2 in your readme.
 
+## Quick Check
+
+Optional. To compare your simulator with a known trace, run it on this small public example (not a graded part):
+
+```
+add $s0, $s1, $s2
+```
+
+Start with `pc=0x00400000`, `s0=0`, `s1=6`, `s2=7`, `s3=0`, `sp=0x7FFFEFFC` and the memory word at `0x7FFFEFFC` equal to `42`. Save the register and memory values after each step as a text table, one line per step, as `name=value` pairs: the first line is the state before the first instruction, then one line per instruction. Save [singlecycle_trace_check.py]({{ site.baseurl }}/files/tests/singlecycle_trace_check.py) beside the table and run:
+
+```
+python3 singlecycle_trace_check.py trace.txt
+```
+
+It prints `ok` for each step it matches and `FAIL` with the expected and actual values for each step it does not. It never changes your files. The example uses the `add` your Part 2 asks for, so it checks the datapath, the control signals and the write-back, not the whole instruction set.
+
 ## What to Turn In
 
 Upload one zip file to Canvas with:
