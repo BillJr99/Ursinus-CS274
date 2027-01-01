@@ -184,6 +184,16 @@ Plan on a first draft by its due date, then the full program by the final due da
 
 Optional: handle negative values in two's complement. This earns nothing extra, but it gets you ready for the MIPS labs.
 
+## Quick Check
+
+Optional. A checker script runs `make run` in your folder and feeds it the source base, the target base and the value, then compares the last line your program prints with the answers in the self-check below. Save [numbersystemconversion_check.py]({{ site.baseurl }}/files/tests/numbersystemconversion_check.py) in your folder and run:
+
+```
+python3 numbersystemconversion_check.py .
+```
+
+It prints `ok` for each conversion it passes and `FAIL` with the expected and actual values for each one it does not. It reads the last number on the last line, so print just the result on its own line. If your program reads its input or prints its answer differently, edit the two adapter functions at the top of the checker (`start` and `read`); the defaults are the convention used here. It never changes your files.
+
 ## What to Turn In
 
 Upload one zip file to Canvas with:

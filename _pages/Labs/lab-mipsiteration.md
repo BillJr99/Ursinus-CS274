@@ -127,6 +127,16 @@ for (int k = 2; k < n; k++) {
 7. Comment the prompt, the loop setup, the remainder test and the two outputs.
 8. Test `2`, `3`, a larger prime such as `13`, a composite such as `15`, and a square such as `9`. Write the inputs and the outputs in your readme.
 
+## Quick Check
+
+A checker script runs your program with the command-line SPIM simulator and checks the inputs from step 8: the primes `2`, `3` and `13`, and the composites `15` and `9`. Save [mipsiteration_check.py]({{ site.baseurl }}/files/tests/mipsiteration_check.py) beside your `.asm` file, install SPIM, then run:
+
+```
+python3 mipsiteration_check.py your_program.asm
+```
+
+It prints `ok` for each case it passes and `FAIL` with what it expected and found for each case it does not. It looks for the words prime and not prime, so use those words in your two messages. It never changes your file. If you use MARS or another simulator from the readings, run the same inputs by hand and compare the answers.
+
 ## What to Turn In
 
 Upload to Canvas one zip file, or the two files below in one submission:

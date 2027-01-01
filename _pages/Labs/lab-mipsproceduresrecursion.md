@@ -150,6 +150,16 @@ int gcd(int a, int b) {
 3. After the call returns, restore what you saved and move the stack pointer back to where it started.
 4. Test pairs whose answer you know: `12 18` gives `6`, `17 5` gives `1`, `0 7` gives `7`, `7 0` gives `7`, and `4 4` gives `4`.
 
+## Quick Check
+
+A checker script runs the Part 2 program with the command-line SPIM simulator and checks the five pairs from step 4: `12 18` gives `6`, `17 5` gives `1`, `0 7` gives `7`, `7 0` gives `7`, and `4 4` gives `4`. Save [mipsproceduresrecursion_check.py]({{ site.baseurl }}/files/tests/mipsproceduresrecursion_check.py) beside your `.asm` file, install SPIM, then run:
+
+```
+python3 mipsproceduresrecursion_check.py your_program.asm
+```
+
+It prints `ok` for each pair it passes and `FAIL` with the expected and actual values for each pair it does not. It reads the last number your program prints, so print the gcd with syscall 1. It never changes your file. If you use MARS or another simulator from the readings, run the same pairs by hand and compare the answers.
+
 ## What to Turn In
 
 Upload to Canvas one zip file, or the files below in one submission:

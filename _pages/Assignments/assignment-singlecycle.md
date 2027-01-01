@@ -232,6 +232,22 @@ Hints:
 - **4.5:** Re-derive the control table for the changed datapath. Write each signal as 0, 1 or X (don't care), and justify the X's.
 - **4.6:** Add up the component latencies along each path for each instruction type. `lw` usually has the longest path. The slowest instruction sets the clock period, so show that comparison.
 
+## Quick Check
+
+Optional. To compare your simulator with a known trace, run it on a small public example (not a graded part). The default example is one `add`:
+
+```
+add $s0, $s1, $s2
+```
+
+Start with `pc=0x00400000`, `s0=0`, `s1=6`, `s2=7`, `s3=0`, `sp=0x7FFFEFFC` and the memory word at `0x7FFFEFFC` equal to `42`. Save the register and memory values after each step as a text table, one line per step, as `name=value` pairs: the first line is the state before the first instruction, then one line per instruction. Save [singlecycle_trace_check.py]({{ site.baseurl }}/files/tests/singlecycle_trace_check.py) beside the table and run:
+
+```
+python3 singlecycle_trace_check.py trace.txt
+```
+
+For a second example that adds a load word, run `python3 singlecycle_trace_check.py trace.txt add-lw` and save the values for `add $s0, $s1, $s2` then `lw $s3, 0($sp)`. It prints `ok` for each step it matches and `FAIL` with the expected and actual values for each step it does not. It never changes your files. The examples use `add` and `lw`, so they check the datapath and the write-back, not the whole instruction set.
+
 ## What to Turn In
 
 Upload one zip file to Canvas with:

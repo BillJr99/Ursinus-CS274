@@ -307,6 +307,16 @@ Answer these questions in your writeup:
 > - **LED polarity:** The short leg (cathode) faces ground. A backwards LED does not light, which is easy to mistake for a logic error.
 > - **Resistor values:** Put a 330 Ohm resistor in series with every LED and a 10 kOhm resistor into each transistor base. A base resistor that is too small can damage the transistor or the Arduino pin.
 
+## Quick Check
+
+There is no script for this lab. Before you hand in, check:
+
+- [ ] The NOT and NAND truth tables are complete, with a predicted and an observed column.
+- [ ] The LED always has its current-limiting resistor, with the short leg to ground.
+- [ ] The schematic names the 330 ohm, 1 k ohm and 10 k ohm resistors at each position.
+- [ ] The Arduino serial output shows `PASS` for all four rows.
+- [ ] Your writeup answers the three questions and names the common ground wire, the `expected` variable and the advantage of an automated test.
+
 ## What to Turn In
 
 - **Files:** your circuit schematic, a labeled photo of each working circuit (the NOT gate, the NAND gate, and the logic probe), your truth table, the Arduino sketch (for example, `nand-test.ino`) with its serial output, and your written answers.

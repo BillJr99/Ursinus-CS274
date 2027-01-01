@@ -131,6 +131,16 @@ Then trace these addresses through each cache, starting from an empty cache and 
 
 For each address, record in a table: its tag, index and offset, whether it is a hit or a miss, which block (if any) is replaced, and which words move into the block. Say whether you treat the addresses as byte addresses or word addresses, and use the same choice for all three caches.
 
+## Quick Check
+
+There is no script for this lab. Before you hand in, check:
+
+- [ ] Each sketch labels the block size, the number of sets, and the tag, index and offset widths.
+- [ ] The tag, index and offset widths add up to the address width.
+- [ ] Every one of the eight addresses has a row in every table, and the first access to any block is a miss.
+- [ ] In the direct mapped cache, when two addresses share an index, the second replaces the first.
+- [ ] You say whether the addresses are byte addresses or word addresses, and use the same choice for all three caches.
+
 ## What to Turn In
 
 Upload one submission to Canvas, as an image, a PDF or a document that opens without extra software, with:

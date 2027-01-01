@@ -111,6 +111,16 @@ Review the [MIPS Conditionals activity](../Activities/MIPSConditionals) first. P
 6. Comment the prompt, the chain of comparisons, each month block and the exit.
 7. Test with `1` (January), `12` (December), `0` and `13`, and at least one value in the middle. Write the inputs and the outputs in your readme.
 
+## Quick Check
+
+A checker script runs your program with the command-line SPIM simulator and checks every month from 1 to 12, plus the out-of-range inputs 0 and 13. Save [mipsconditionals_check.py]({{ site.baseurl }}/files/tests/mipsconditionals_check.py) beside your `.asm` file, install SPIM, then run:
+
+```
+python3 mipsconditionals_check.py your_program.asm
+```
+
+It prints `ok` for each case it passes and `FAIL` with what it expected and found for each case it does not. It never changes your file. If you use MARS or another simulator from the readings, run the same inputs by hand and compare the answers.
+
 ## What to Turn In
 
 Upload to Canvas one zip file, or the two files below in one submission:
