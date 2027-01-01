@@ -259,6 +259,16 @@ The mask keeps only the top 4 bits of the third octet, so `44` (`0010 1100`) bec
 - **Precedence.** In C, `==` binds tighter than `&`, so `x & mask == 0` means `x & (mask == 0)`. Write `(x & mask) == 0`.
 - **Printing octets.** After `value >> 16`, the higher octets are still there. Mask with `0xFF`, as in `(value >> 16) & 0xFF`, or an octet can print as more than 255.
 
+## Quick Check
+
+A checker script compiles your program and runs it on the two worked examples, then checks the network and host addresses it prints. Save [bitwiselogic_check.py]({{ site.baseurl }}/files/tests/bitwiselogic_check.py) beside your `.c` file and run:
+
+```
+python3 bitwiselogic_check.py your_program.c
+```
+
+It needs a C compiler (`cc` or `gcc`). Your program reads `a b` on the first line, then `o1.o2.o3.o4 n` on the second, as the lab describes. It prints `ok` for each example it passes and `FAIL` for each one it does not, and never changes your file.
+
 ## What to Turn In
 
 Upload one zip file to Canvas with:
