@@ -18,10 +18,38 @@ import subprocess
 import sys
 import tempfile
 
+CC = "cc"  # or "gcc", or a full path
+
 CASES = [
     ("5 6\n192.168.1.12 24\n", ["192.168.1.0", "12"]),
     ("5 6\n172.16.44.9 20\n", ["172.16.32.0", "3081"]),
 ]
+
+
+class BuildError(Exception):
+    pass
+
+
+# --- Adapter: edit these two functions if your program differs --------------
+
+def start(source, binary, stdin):
+    """How to start your program. Build it with `cc` and return the keyword
+    arguments for subprocess.run, with `stdin` as standard input. Change the
+    compiler or flags here if you need to."""
+    build = subprocess.run([CC, "-O2", source, "-o", binary], capture_output=True, text=True)
+    if build.returncode != 0:
+        raise BuildError(build.stderr.strip())
+    return {"args": [binary], "input": stdin, "capture_output": True, "text": True, "timeout": 10}
+
+
+def read(output):
+    """How to read the answer from your program's output. Return the tokens it
+    printed. The default splits on whitespace; change it if your program prints
+    the addresses differently."""
+    return output.split()
+
+
+# ---------------------------------------------------------------------------
 
 
 def main():
@@ -29,26 +57,25 @@ def main():
         print("usage: python3 bitwiselogic_check.py your_program.c", file=sys.stderr)
         return 2
     source = os.path.abspath(sys.argv[1])
-    cc = shutil.which("cc") or shutil.which("gcc")
-    if not cc:
-        print("no C compiler (cc or gcc) was found on PATH.", file=sys.stderr)
+    if not shutil.which(CC):
+        print(f"no C compiler ({CC}) was found on PATH.", file=sys.stderr)
         return 2
     with tempfile.TemporaryDirectory() as work:
         binary = os.path.join(work, "program")
-        build = subprocess.run([cc, "-O2", source, "-o", binary], capture_output=True, text=True)
-        if build.returncode != 0:
-            print("your program did not compile:")
-            print(build.stderr.strip())
-            return 1
         failures = 0
         for stdin, expected in CASES:
-            run = subprocess.run([binary], input=stdin, capture_output=True, text=True, timeout=10)
-            out = run.stdout
-            missing = [value for value in expected if value not in out]
+            try:
+                run = subprocess.run(**start(source, binary, stdin))
+            except BuildError as exc:
+                print("your program did not compile:")
+                print(exc)
+                return 1
+            got = read(run.stdout)
+            missing = [value for value in expected if value not in got]
             if run.returncode != 0 or missing:
                 print(f"FAIL  {stdin.splitlines()[-1]}: expected {expected}, missing {missing}")
                 print("      output was:")
-                for line in out.strip().splitlines()[-6:]:
+                for line in run.stdout.strip().splitlines()[-6:]:
                     print(f"      | {line}")
                 failures += 1
             else:
