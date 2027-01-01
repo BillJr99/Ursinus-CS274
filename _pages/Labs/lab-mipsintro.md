@@ -253,6 +253,16 @@ Answer these in your readme next to your sketch:
 
 Also answer: step through the Hello World example in your simulator. As you step from instruction to instruction, what registers and memory values change?
 
+## Quick Check
+
+A checker script runs your program with the command-line SPIM simulator and checks three inputs, including the worked example `wps = 10`, `spw = 2` that gives `8`. Save [mipsintro_check.py]({{ site.baseurl }}/files/tests/mipsintro_check.py) beside your `.asm` file, install SPIM, then run:
+
+```
+python3 mipsintro_check.py your_program.asm
+```
+
+It prints `ok` for each case it passes and `FAIL` with the expected and actual values for each case it does not. It never changes your file. If you use MARS or another simulator from the readings, run the same three cases by hand and compare the answers.
+
 ## What to Turn In
 
 Upload one submission in Canvas with:
