@@ -29,11 +29,34 @@ CASES = [
 ]
 
 
-def last_answer(output):
+# --- Adapter: edit these two functions if your program differs --------------
+
+def start(folder, stdin):
+    """How to start your program. Return the keyword arguments for
+    subprocess.run, with the source base, target base and value on standard
+    input. The default runs `make run` in `folder`; change it if your Makefile
+    has a different target or your program reads the input differently."""
+    return {
+        "args": ["make", "run"],
+        "cwd": folder,
+        "input": stdin,
+        "capture_output": True,
+        "text": True,
+        "timeout": 30,
+    }
+
+
+def read(output):
+    """How to read the answer from your program's output. Return the last
+    number on the last line, in lowercase. Change it if your program prints the
+    result differently."""
     lines = [line.strip() for line in output.splitlines() if line.strip()]
     if not lines:
         return None
     return lines[-1].split()[-1].lower()
+
+
+# ---------------------------------------------------------------------------
 
 
 def main():
@@ -50,19 +73,12 @@ def main():
     failures = 0
     for src, dst, value, expected in CASES:
         try:
-            run = subprocess.run(
-                ["make", "run"],
-                input=f"{src}\n{dst}\n{value}\n",
-                capture_output=True,
-                text=True,
-                cwd=folder,
-                timeout=30,
-            )
+            run = subprocess.run(**start(folder, f"{src}\n{dst}\n{value}\n"))
         except subprocess.TimeoutExpired:
             print(f"FAIL  {value} base {src} to base {dst}: make run did not finish within 30 seconds")
             failures += 1
             continue
-        got = last_answer(run.stdout)
+        got = read(run.stdout)
         if run.returncode != 0:
             print(f"FAIL  {value} base {src} to base {dst}: make run exited {run.returncode}")
             failures += 1
