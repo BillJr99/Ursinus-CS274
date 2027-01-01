@@ -71,6 +71,10 @@ def main():
                 print("your program did not compile:")
                 print(exc)
                 return 1
+            except subprocess.TimeoutExpired:
+                print(f"FAIL  {stdin.splitlines()[-1]}: the program did not finish within 10 seconds")
+                failures += 1
+                continue
             got = read(run.stdout)
             missing = [value for value in expected if value not in got]
             if run.returncode != 0 or missing:
