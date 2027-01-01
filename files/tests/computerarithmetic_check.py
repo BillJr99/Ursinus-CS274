@@ -22,7 +22,25 @@ DIVIDES = [(17, 5, 3, 2), (5, 17, 0, 5), (0, 9, 0, 0), (1, 1, 1, 0)]
 BANNER = ("SPIM Version", "Copyright", "All Rights Reserved", "See the file", "Loaded:")
 
 
-def numbers(output):
+# --- Adapter: edit these two functions if your program differs --------------
+
+def start(program, a, b):
+    """How to start your program. Return the keyword arguments for
+    subprocess.run, with the two input integers on standard input. The default
+    runs SPIM on `program`; change it if you use MARS or another simulator."""
+    return {
+        "args": ["spim", "-file", program],
+        "input": f"{a}\n{b}\n",
+        "capture_output": True,
+        "text": True,
+        "timeout": 20,
+    }
+
+
+def read(output):
+    """How to read the answer from your program's output. Return the numbers it
+    printed. The default reads the last line and skips the SPIM banner; change
+    it if your program prints the answer differently."""
     lines = [line.strip() for line in output.splitlines() if line.strip()]
     lines = [line for line in lines if not line.startswith(BANNER)]
     if not lines:
@@ -30,15 +48,12 @@ def numbers(output):
     return [int(x) for x in re.findall(r"-?\d+", lines[-1])]
 
 
-def run(spim, program, a, b):
-    done = subprocess.run(
-        [spim, "-file", program],
-        input=f"{a}\n{b}\n",
-        capture_output=True,
-        text=True,
-        timeout=20,
-    )
-    return numbers(done.stdout + done.stderr), done.returncode
+# ---------------------------------------------------------------------------
+
+
+def run(program, a, b):
+    done = subprocess.run(**start(program, a, b))
+    return read(done.stdout + done.stderr), done.returncode
 
 
 def main():
@@ -52,14 +67,14 @@ def main():
         return 2
     failures = 0
     for a, b, expected in PRODUCTS:
-        got, rc = run(spim, multiplier, a, b)
+        got, rc = run(multiplier, a, b)
         if got and got[-1] == expected:
             print(f"ok    {a} x {b}: printed {got[-1]}")
         else:
             print(f"FAIL  {a} x {b}: expected {expected}, got {got!r}")
             failures += 1
     for a, b, quotient, remainder in DIVIDES:
-        got, rc = run(spim, divider, a, b)
+        got, rc = run(divider, a, b)
         if len(got) >= 2 and got[-2] == quotient and got[-1] == remainder:
             print(f"ok    {a} / {b}: printed quotient {got[-2]}, remainder {got[-1]}")
         else:
