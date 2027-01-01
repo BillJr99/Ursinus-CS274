@@ -116,6 +116,16 @@ You may assume the values are 16 bits wide, so a 32-bit register holds a product
 4. **Test.** Run each program on values you can check by hand, including `0`, `1`, equal values, a divisor larger than the dividend, and a large 16-bit value. Write the inputs and outputs in your readme.
 5. **Comment.** Label each state of the control flow in your code.
 
+## Quick Check
+
+A checker script runs your two programs with the command-line SPIM simulator and checks the values from the self-check: `6 x 7` gives `42`, `0 x 9` gives `0`, `17 / 5` gives quotient `3` and remainder `2`, and `5 / 17` gives quotient `0` and remainder `5`. Save [computerarithmetic_check.py]({{ site.baseurl }}/files/tests/computerarithmetic_check.py) beside your `.asm` files, install SPIM, then run:
+
+```
+python3 computerarithmetic_check.py multiply.asm divide.asm
+```
+
+It prints `ok` for each case it passes and `FAIL` with the expected and actual values for each case it does not. It reads the last number your multiplier prints, and the last two numbers your divider prints (quotient first, then remainder, separated by a space). It never changes your files. If you use MARS or another simulator from the readings, run the same cases by hand and compare the answers.
+
 ## What to Turn In
 
 Upload one zip file to Canvas with:
