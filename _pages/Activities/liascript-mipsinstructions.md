@@ -110,8 +110,8 @@ Have teams write a truth table for `not` and compare it with the `nor` and `or` 
 
 | Instruction | Note | Type | Example | Effect |
 |---|---|---|---|---|
-| branch if equal | Move the program counter to its current location (the next instruction to execute) plus the immediate (can be specified as a label) if the registers are equal | I | `beq $t1, $t2, 8` | t1 == t2? PC = PC + 4 + 8 : PC = PC + 4 |
-| branch if not equal | Move the program counter to its current location (the next instruction to execute) plus the immediate (can be specified as a label) if the registers are NOT equal | I | `bne $t1, $t2, 8` | t1 != t2? PC = PC + 4 + 8 : PC = PC + 4 |
+| branch if equal | Move the program counter to its current location (the next instruction to execute) plus four times the immediate (a word offset; can be specified as a label) if the registers are equal | I | `beq $t1, $t2, 8` | t1 == t2? PC = PC + 4 + 4*8 : PC = PC + 4 |
+| branch if not equal | Move the program counter to its current location (the next instruction to execute) plus four times the immediate (a word offset; can be specified as a label) if the registers are NOT equal | I | `bne $t1, $t2, 8` | t1 != t2? PC = PC + 4 + 4*8 : PC = PC + 4 |
 | set if less than | Set the result to 1 if the source register is less than the target register, 0 otherwise | R | `slt $t1, $t2, $t3` | t2 < t3 ? t1 = 1: t1 = 0 |
 | set if less than immediate | Set the result to 1 if the source register is less than the immediate, 0 otherwise | I | `slti $t1, $t2, 1` | t2 < 1 ? t1 = 1: t1 = 0 |
 | branch if less than | ??? | ??? | ??? | ??? |
