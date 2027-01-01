@@ -211,6 +211,16 @@ Hints:
 - **5.10.x:** Write each answer in terms of miss rate, miss penalty and hit time, and carry the units (cycles, ns) through each step.
 - **5.11:** Redo the stream with the given associativity. Find each address's set, apply LRU inside the set, and record hits, misses and evictions. Your simulator can confirm it.
 
+## Quick Check
+
+A checker script runs `make run` on four small traces and checks the hit and miss it reports for each access. Save [cachesimulator_check.py]({{ site.baseurl }}/files/tests/cachesimulator_check.py) in your folder and run:
+
+```
+python3 cachesimulator_check.py .
+```
+
+`make run` must take the configuration as `SIZE`, `ASSOC` and `BLOCK` (for example `make run SIZE=16 ASSOC=1 BLOCK=1`), read the trace from standard input, and print one line per access with the address and `hit` or `miss`. The traces cover the self-check: the same address read twice, two addresses that share an index, the same two with two ways, and a written block that is replaced. It prints `ok` or `FAIL` and never changes your files.
+
 ## What to Turn In
 
 Upload one zip file to Canvas with:
