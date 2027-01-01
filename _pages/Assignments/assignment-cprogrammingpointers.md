@@ -267,6 +267,16 @@ int main(void) {
 
 Write a small test for each function as you go, using `assert` from `assert.h`. For `sort()`, an already sorted array, a reversed array and a one-element array catch most pointer mistakes. Add a `make test` target to your Makefile that builds and runs the tests. Part 6's test is a negative one: your fixed `copy_from_kernel` should refuse or clamp a negative length, not copy `SIZE_MAX` bytes.
 
+## Quick Check (part 3)
+
+A checker script compiles your file with a small test main that calls `sort(int*, int)` on the array `{5, 2, 9, 1, 7, 3, 5}` and checks that it prints `1 2 3 5 5 7 9`. Save [cprogrammingpointers_sort_check.py]({{ site.baseurl }}/files/tests/cprogrammingpointers_sort_check.py) beside your `.c` file and run:
+
+```
+python3 cprogrammingpointers_sort_check.py your_file.c
+```
+
+It needs a C compiler (`cc` or `gcc`). If your file has its own `main`, the check renames it while it compiles, so the function and program forms both work. It prints `ok` or `FAIL` and never changes your file.
+
 ## What to Turn In
 
 Upload one zip file to Canvas with:
