@@ -213,13 +213,13 @@ Hints:
 
 ## Quick Check
 
-A checker script runs `make run` on four small traces and checks the hit and miss it reports for each access. Save [cachesimulator_check.py]({{ site.baseurl }}/files/tests/cachesimulator_check.py) in your folder and run:
+Optional. A checker script runs `make run` on four small traces and checks the hit and miss it reports for each access. Save [cachesimulator_check.py]({{ site.baseurl }}/files/tests/cachesimulator_check.py) in your folder and run:
 
 ```
 python3 cachesimulator_check.py .
 ```
 
-`make run` must take the configuration as `SIZE`, `ASSOC` and `BLOCK` (for example `make run SIZE=16 ASSOC=1 BLOCK=1`), read the trace from standard input, and print one line per access with the address and `hit` or `miss`. The traces cover the self-check: the same address read twice, two addresses that share an index, the same two with two ways, and a written block that is replaced. It prints `ok` or `FAIL` and never changes your files.
+`make run` must take the configuration as `SIZE`, `ASSOC` and `BLOCK` (for example `make run SIZE=16 ASSOC=1 BLOCK=1`), read the trace from standard input, and print one line per access with the address and `hit` or `miss`. The traces cover the self-check: the same address read twice, two addresses that share an index, the same two with two ways, and a written block that is replaced. It prints `ok` or `FAIL` and never changes your files. If your Makefile takes the configuration differently or your program prints the verdicts differently, edit the two adapter functions at the top of the checker (`start` and `read`); the defaults are the convention used here.
 
 ## What to Turn In
 

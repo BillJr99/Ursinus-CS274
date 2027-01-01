@@ -31,13 +31,35 @@ CASES = [
 ]
 
 
-def verdicts(output):
+# --- Adapter: edit these two functions if your program differs --------------
+
+def start(folder, stdin, size, assoc, block):
+    """How to start your program. Return the keyword arguments for
+    subprocess.run, with the trace on standard input. The default runs
+    `make run` with SIZE, ASSOC and BLOCK in `folder`; change it if your
+    Makefile takes the configuration differently."""
+    return {
+        "args": ["make", "run", f"SIZE={size}", f"ASSOC={assoc}", f"BLOCK={block}"],
+        "cwd": folder,
+        "input": stdin,
+        "capture_output": True,
+        "text": True,
+        "timeout": 30,
+    }
+
+
+def read(output):
+    """How to read the answer from your program's output. Return the hit and
+    miss verdicts in order. Change it if your program prints them differently."""
     out = []
     for line in output.splitlines():
         parts = line.split()
         if len(parts) == 2 and parts[1] in ("hit", "miss"):
             out.append(parts[1])
     return out
+
+
+# ---------------------------------------------------------------------------
 
 
 def main():
@@ -54,19 +76,12 @@ def main():
     failures = 0
     for size, assoc, block, trace, expected in CASES:
         try:
-            run = subprocess.run(
-                ["make", "run", f"SIZE={size}", f"ASSOC={assoc}", f"BLOCK={block}"],
-                input=trace,
-                capture_output=True,
-                text=True,
-                cwd=folder,
-                timeout=30,
-            )
+            run = subprocess.run(**start(folder, trace, size, assoc, block))
         except subprocess.TimeoutExpired:
             print(f"FAIL  size={size} assoc={assoc}: make run did not finish within 30 seconds")
             failures += 1
             continue
-        got = verdicts(run.stdout)
+        got = read(run.stdout)
         if run.returncode != 0:
             print(f"FAIL  size={size} assoc={assoc}: make run exited {run.returncode}")
             failures += 1
