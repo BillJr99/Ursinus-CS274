@@ -656,6 +656,10 @@ schedule:
         points: 18
         rubricpath: "_pages/Projects/proj-final.md"
         rubricsection: first_draft
+      - dtitle: "Lab: 4 Bit ALU Handed Out"
+        dlink: "./Labs/ALU4Bit"
+        points: 100
+        rubricpath: "_pages/Labs/lab-alu4bit.md"
   - week: "14"
     date: "0"
     title: "The Memory Hierarchy: Cache Design"
@@ -682,11 +686,7 @@ schedule:
       - dtitle: "Lab: 1 Bit ALU Due"
         dlink: "./Labs/ALU1Bit"
         points: 100
-        rubricpath: "_pages/Labs/lab-alu1bit.md"       
-      - dtitle: "Lab: 4 Bit ALU Handed Out"
-        dlink: "./Labs/ALU4Bit"
-        points: 100
-        rubricpath: "_pages/Labs/lab-alu4bit.md"    
+        rubricpath: "_pages/Labs/lab-alu1bit.md"
   - week: "14"
     date: "3"
     title: "MIPS Pipeline Hazards"
@@ -695,6 +695,11 @@ schedule:
     readings:
       - rtitle: "COD Chapter 4.9"
         rlink: false
+    deliverables:
+      - dtitle: "Lab: 4 Bit ALU Due"
+        dlink: "./Labs/ALU4Bit"
+        points: 100
+        rubricpath: "_pages/Labs/lab-alu4bit.md"
   - week: "15"
     date: "0"
     title: "The Memory Hierarchy: Virtual Memory"
@@ -717,10 +722,6 @@ schedule:
     date: "1"
     title: "Review"
     deliverables:
-      - dtitle: "Lab: 4 Bit ALU Due"
-        dlink: "./Labs/ALU4Bit"
-        points: 100
-        rubricpath: "_pages/Labs/lab-alu4bit.md"
       - dtitle: "Assignment: Single Cycle Datapath Due"
         dlink: "./Assignments/SingleCycle"
         points: 100
