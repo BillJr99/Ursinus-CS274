@@ -19,6 +19,7 @@ info:
   course_end_date: "2025/05/07"
   course_description: "Hierarchical structure of computer architecture, number systems, arithmetic operations, codes, switching algebra, logic gates, assembly language programming. Prerequisite: CS-174. Offered in the spring semester. Three hours of lecture and one hour of laboratory per week. Four semester hours."
   welcome_message: "Welcome to CS274!"
+  issspecifictutoring: https://web.archive.org/web/20220517164212/https://ursinus.edu/offices/institute-for-student-success/tutoring-services/computer-science-group-tutoring/
   questions: |
     Specifically, we will collectively consider questions like:
     <ul>
