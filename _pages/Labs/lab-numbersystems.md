@@ -175,9 +175,9 @@ function check() {
 
 <div align="center">
 <div align="left">
-Decimal Value: <input id="decimal" name="decimal" /><br>
-Binary Value: <input id="binary" name="binary" /><br>
-Hexadecimal Value: <input id="hexadecimal" name="hexadecimal" /><br>
+<label for="decimal">Decimal Value:</label> <input id="decimal" name="decimal" /><br>
+<label for="binary">Binary Value:</label> <input id="binary" name="binary" /><br>
+<label for="hexadecimal">Hexadecimal Value:</label> <input id="hexadecimal" name="hexadecimal" /><br>
 <br>
 <button id="bgen10" onclick="gen10()">Generate Decimal</button><br>
 <button id="bgen2" onclick="gen2()">Generate Binary</button><br>
@@ -187,7 +187,7 @@ Hexadecimal Value: <input id="hexadecimal" name="hexadecimal" /><br>
 <br>
 <br>
 <h3>Output Log</h3>
-<textarea rows="5" cols="50" id="responses"></textarea>
+<textarea rows="5" cols="50" id="responses" aria-label="Output log"></textarea>
 </div>
 </div>
 
