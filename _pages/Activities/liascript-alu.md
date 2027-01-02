@@ -44,6 +44,8 @@ This is the design you build in the ALU labs, so draw as you go and keep your dr
 
 **Do:** Draw a 1-bit adder using these logic formulas.
 
+A worked walkthrough of every circuit on this page, in Python with the code and its real output, is in [The ALU, Worked in Python](https://www.billmongan.com/Ursinus-CS274/Tutorials/ALU).
+
 <details><summary>Speaker notes</summary>
 
 You built this on the logic gates day, so this is a quick review. Compare your drawing with your neighbor's, and make sure both circuits compute the same formulas.
