@@ -55,7 +55,7 @@ info:
       preemerging: "One or none are correct"
       beginning: "Two or three are correct"
       progressing: "Four are correct"
-      proficient: "Each answer (help room, office hours, tutoring link, late reduction, flexible submission) is correct and specific"
+      proficient: "Each answer (help room, office hours, tutoring link, late reduction, when a late assignment closes) is correct and specific"
     - weight: 13
       description: "Syllabus Quiz in Canvas"
       preemerging: "The quiz is not taken or is mostly wrong"
@@ -146,7 +146,7 @@ Everything goes in one Canvas submission, except the introduction post and the q
 7. When and where are my office hours?
 8. What is the link to sign up for one-on-one tutoring with the Institute for Student Success?
 9. What is the grade reduction per day for late work?
-10. How does the flexible submission policy work?
+10. When does a late assignment close, and does an accommodation move that closing date?
 <!--11.  What happens if you show up after the lecture has already started?-->
 <!--12.  Extra credit (+2) Send me a selfie of yourself inside of the help room.-->
 
