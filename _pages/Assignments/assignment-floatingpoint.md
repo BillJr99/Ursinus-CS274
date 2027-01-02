@@ -180,7 +180,7 @@ Plan on a first draft by its due date, then the finished program and readme by t
 
 1. Review the [Floating Point activity](../Activities/ComputerArithmeticFloatingPoint) and the C program below, which pulls the bit fields out of a `float`.
 
-   <iframe height="500px" width="100%" src="{{ site.baseurl }}/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-CS274%2Fgh-pages%2Ffiles%2Freplit%2FFloatingPointStandard.zip&title=Floating%20Point%20Standard" scrolling="yes" frameborder="no" allowfullscreen="true" sandbox="allow-scripts allow-same-origin"></iframe>
+   <iframe title="Floating Point Standard" height="500px" width="100%" src="{{ site.baseurl }}/assets/code-viewer.html?zip=https%3A%2F%2Fraw.githubusercontent.com%2FBillJr99%2FUrsinus-CS274%2Fgh-pages%2Ffiles%2Freplit%2FFloatingPointStandard.zip&title=Floating%20Point%20Standard" scrolling="yes" frameborder="no" allowfullscreen="true" sandbox="allow-scripts allow-same-origin"></iframe>
 
 2. Decode one value by hand before you write code. Pick a pattern, subtract the bias from the exponent, put the implicit `1.` in front of the mantissa bits, and add up the place values.
 3. Write a program that prompts for the sign, the exponent and the mantissa of a single precision value, all in binary. Compute and print the decimal value.
