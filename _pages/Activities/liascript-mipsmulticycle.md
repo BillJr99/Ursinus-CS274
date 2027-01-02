@@ -109,7 +109,7 @@ Use a different color for each cycle as you trace. For `blez`, decide first whic
 
 **Discuss:** Suppose a program has 25% loads, 10% stores, 52% ALU instructions, 11% branches, and 2% jumps. What is the average number of cycles per instruction?
 
-**Discuss:** The average cycles per instruction for the single cycle datapath is always 1. Why is this an improvement? Hint: consider the timing length of each cycle for single cycle and for multi cycle.
+**Discuss:** The average cycles per instruction for the single cycle datapath is always 1. The multicycle design is not always faster, but its win is hardware reuse: one ALU instead of several. Why does that matter? Hint: consider the timing length of each cycle for single cycle and for multi cycle.
 
 **Do:** Write the average CPI as a sum of (frequency × cycles), and compute it.
 
@@ -128,7 +128,7 @@ Try to reproduce each row from memory before you look.
 | Each instruction is broken into steps (fetch, decode, ALU, memory, writeback), one short clock cycle per step. | The clock only needs to fit the slowest *step* (e.g. 200 ps), not the slowest instruction |
 | Different instructions take different numbers of cycles. | lw = 5, sw = 4, R type = 4, beq = 3, j = 3 |
 | Average CPI = sum over instruction types of (frequency × cycles). | 25% × 5 + 10% × 4 + 52% × 4 + 11% × 3 + 2% × 3 = 1.25 + 0.40 + 2.08 + 0.33 + 0.06 = 4.12 |
-| Execution time = instruction count × CPI × clock period. | 100 × 4.12 × 200 ps = 82,400 ps (vs. 100 × 1 × 600 ps = 60,000 ps single cycle: compare carefully!) |
+| Execution time = instruction count × CPI × clock period. | 100 × 4.12 × 200 ps = 82,400 ps (vs. 100 × 1 × 600 ps = 60,000 ps single cycle). Multicycle is slower on this mix; its win is hardware reuse, not time. |
 | Hardware is *reused* across cycles: one ALU serves PC + 4, address arithmetic, comparisons, and branch targets. | Cycle 1: ALU computes PC + 4; cycle 3: the same ALU adds base + offset for `lw` |
 | Intermediate results must be latched in new registers between cycles. | IR (instruction), A and B (register reads), ALUOut, MDR (memory data) |
 | Control becomes a finite state machine: the control outputs depend on the opcode *and* the current step. | State 0 (fetch) always reads memory; a later state asserts RegWrite only for lw/R types |

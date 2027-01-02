@@ -14,11 +14,11 @@ begin
 
     process
     begin
-        op <= "10";
+        op <= "01";
         wait for 30 ns;
         assert z = '1' report "OR 1,0 expected z=1" severity failure;
 
-        op <= "00";
+        op <= "10";
         wait for 30 ns;
         assert z = '0' and cout = '1'
             report "ADD 1+0+1 expected z=0 and carryout=1" severity failure;

@@ -120,7 +120,7 @@ Try to reproduce each rule from memory before you read the example.
 - **Overflow in subtraction:** `A - B` overflows exactly when `A + (-B)` overflows. Example (4 bits): `7 - (-2) = 7 + 2 = 9 > 7`: overflow.
 
 ```
-Carry:    0 1 1 0 0
+Carry:    1 0 0 0
 A = 5:      0 1 0 1
 B = 6:      0 1 1 0
           =========

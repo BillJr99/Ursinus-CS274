@@ -155,7 +155,7 @@ What is `0xAE1100F0`?
 **Discuss:**
 
 - Translate the 32 bit instruction `0x00571020` from hexadecimal to binary, and then to a MIPS assembly instruction. How can you tell just by looking at the hexadecimal that it's an R-type instruction?
-- Translate the instruction `addi $t1, $t2, $t3` to a MIPS 32 bit machine instruction.
+- Translate the instruction `addi $t1, $t2, 3` to a MIPS 32 bit machine instruction.
 
 **Do:** Try both on paper. If one of them gives you trouble, say exactly where it breaks.
 
