@@ -337,6 +337,6 @@ Try to reproduce each row from memory before you look.
 
 <details><summary>Speaker notes</summary>
 
-Collect the questions that are still open on the way out. Next time we remove the single cycle's biggest cost, the slowest-instruction clock, with a multicycle design.
+Collect the questions that are still open on the way out. A few meetings later we remove the single cycle's biggest cost, the slowest-instruction clock, with a multicycle design.
 
 </details>

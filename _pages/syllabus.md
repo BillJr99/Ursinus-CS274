@@ -541,9 +541,17 @@ schedule:
         rlink: false
   - week: "11"
     date: "0"
-    title: "MIPS Processor Design: The ALU"
+    title: "Lab: Adder Design"
+    deliverables:
+      - dtitle: "Lab: Adder Design Handed Out"
+        dlink: "./Labs/AdderDesign"
+        points: 100
+        rubricpath: "_pages/Labs/lab-adderdesign.md"
   - week: "11"
     date: "1"
+    title: "MIPS Processor Design: The ALU"
+  - week: "11"
+    date: "2"
     title: "MIPS Processor Design: The ALU"
     deliverables:
       - dtitle: "Programming Assignment: Float Bit Fields Handed Out"
@@ -551,13 +559,25 @@ schedule:
         points: 100
         rubricpath: "_pages/Assignments/assignment-floatingpoint.md"
   - week: "11"
-    date: "2"
+    date: "3"
     title: "MIPS Processor Design: The ALU"
     readings:
       - rtitle: "Optional Practice Lab: ALU Design"
         rlink: "./Labs/ALUDesign"
-  - week: "11"
-    date: "3"
+  - week: "12"
+    date: "0"
+    title: "Lab: 1 Bit ALU"
+    deliverables:
+      - dtitle: "Lab: Adder Design Due"
+        dlink: "./Labs/AdderDesign"
+        points: 100
+        rubricpath: "_pages/Labs/lab-adderdesign.md"
+      - dtitle: "Lab: 1 Bit ALU Handed Out"
+        dlink: "./Labs/ALU1Bit"
+        points: 100
+        rubricpath: "_pages/Labs/lab-alu1bit.md"
+  - week: "12"
+    date: "1"
     title: "The MIPS Single Cycle Design"
     link: "Activities/liascript-mipssinglecycle.md"
     liapage: true
@@ -572,15 +592,7 @@ schedule:
       - rtitle: "Computers on a Breadboard by Ben Eater"
         rlink: "https://www.youtube.com/watch?v=fCbAafKLqC8&list=PLowKtXNTBypFbtuVMUVXNR0z1mu7dp7eH&index=8"
   - week: "12"
-    date: "0"
-    title: "Lab: Adder Design"
-    deliverables:
-      - dtitle: "Lab: Adder Design Handed Out"
-        dlink: "./Labs/AdderDesign"
-        points: 100
-        rubricpath: "_pages/Labs/lab-adderdesign.md"
-  - week: "12"
-    date: "1"
+    date: "2"
     title: "The MIPS Single Cycle Design"
     deliverables:
       - dtitle: "Lab: Tracing the Single Cycle Datapath Handed Out"
@@ -593,23 +605,43 @@ schedule:
         rubricpath: "_pages/Assignments/assignment-floatingpoint.md"
         rubricsection: first_draft
   - week: "12"
-    date: "2"
+    date: "3"
     title: "The MIPS Single Cycle Design"
     deliverables:
       - dtitle: "Final Project: Project and Presentation Handed Out"
         dlink: "Projects/Final"
         points: 100
-        rubricpath: "_pages/Projects/proj-final.md"    
-  - week: "12"
-    date: "3"
+        rubricpath: "_pages/Projects/proj-final.md"
+  - week: "13"
+    date: "0"
     title: "The MIPS Single Cycle Design"
     readings:
       - rtitle: "How Assembly Language Loops Work by Ben Eater"
         rlink: "https://www.youtube.com/watch?v=ZYJIakkcLYw&list=PLowKtXNTBypFbtuVMUVXNR0z1mu7dp7eH&index=9"
       - rtitle: "COD Chapter 4.5"
         rlink: false
+    deliverables:
+      - dtitle: "Assignment: Single Cycle Datapath Handed Out"
+        dlink: "./Assignments/SingleCycle"
+        points: 100
+        rubricpath: "_pages/Assignments/assignment-singlecycle.md"
+      - dtitle: "Lab: 1 Bit ALU Due"
+        dlink: "./Labs/ALU1Bit"
+        points: 100
+        rubricpath: "_pages/Labs/lab-alu1bit.md"
   - week: "13"
-    date: "0"
+    date: "2"
+    title: "Lab: 4 Bit ALU"
+    deliverables:
+      - dtitle: "Lab: 4 Bit ALU Handed Out"
+        dlink: "./Labs/ALU4Bit"
+        points: 100
+        rubricpath: "_pages/Labs/lab-alu4bit.md"
+    readings:
+      - rtitle: "COD Chapter 5.1-5.4"
+        rlink: false
+  - week: "13"
+    date: "3"
     title: "The MIPS Multicycle Datapath"
     link: "Activities/liascript-mipsmulticycle.md"
     liapage: true
@@ -619,34 +651,6 @@ schedule:
         points: 10
         rubricpath: "_pages/Assignments/Participation/participation-singlecycleassessment.md"
         submission_types: "written"
-      - dtitle: "Assignment: Single Cycle Datapath Handed Out"
-        dlink: "./Assignments/SingleCycle"
-        points: 100
-        rubricpath: "_pages/Assignments/assignment-singlecycle.md"
-  - week: "13"
-    date: "2"
-    title: "Lab: 1 Bit ALU"
-    deliverables:
-      - dtitle: "Lab: Adder Design Due"
-        dlink: "./Labs/AdderDesign"
-        points: 100
-        rubricpath: "_pages/Labs/lab-adderdesign.md"
-      - dtitle: "Lab: 1 Bit ALU Handed Out"
-        dlink: "./Labs/ALU1Bit"
-        points: 100
-        rubricpath: "_pages/Labs/lab-alu1bit.md"    
-    readings:
-      - rtitle: "COD Chapter 5.1-5.4"
-        rlink: false
-  - week: "13"
-    date: "3"
-    title: "Pipelining the MIPS Datapath"
-    link: "Activities/liascript-mipspipeline.md"
-    liapage: true
-    readings:
-      - rtitle: "COD Chapter 4.6-4.8"
-        rlink: false
-    deliverables:
       - dtitle: "Lab: Tracing the Single Cycle Datapath Due"
         dlink: "./Labs/SingleCycle"
         points: 100
@@ -656,50 +660,46 @@ schedule:
         points: 18
         rubricpath: "_pages/Projects/proj-final.md"
         rubricsection: first_draft
-      - dtitle: "Lab: 4 Bit ALU Handed Out"
-        dlink: "./Labs/ALU4Bit"
-        points: 100
-        rubricpath: "_pages/Labs/lab-alu4bit.md"
   - week: "14"
     date: "0"
-    title: "The Memory Hierarchy: Cache Design"
-    link: "Activities/liascript-cache.md"
+    title: "Pipelining the MIPS Datapath"
+    link: "Activities/liascript-mipspipeline.md"
     liapage: true
     deliverables:
       - dtitle: "Programming Assignment: Float Bit Fields Due"
         dlink: "./Assignments/FloatingPoint"
         points: 100
         rubricpath: "_pages/Assignments/assignment-floatingpoint.md"
+    readings:
+      - rtitle: "COD Chapter 4.6-4.8"
+        rlink: false
   - week: "14"
     date: "1"
-    title: "The Memory Hierarchy: Cache Design"
+    title: "MIPS Pipeline Hazards"
+    link: "Activities/liascript-mipspipelinehazards.md"
+    liapage: true
     deliverables:
       - dtitle: "Assignment: Single Cycle Datapath First Draft Due"
         dlink: "./Assignments/SingleCycle"
         points: 18
         rubricpath: "_pages/Assignments/assignment-singlecycle.md"
         rubricsection: first_draft
-  - week: "14"
-    date: "2"
-    title: "Lab: 4 Bit ALU"
-    deliverables:
-      - dtitle: "Lab: 1 Bit ALU Due"
-        dlink: "./Labs/ALU1Bit"
-        points: 100
-        rubricpath: "_pages/Labs/lab-alu1bit.md"
-  - week: "14"
-    date: "3"
-    title: "MIPS Pipeline Hazards"
-    link: "Activities/liascript-mipspipelinehazards.md"
-    liapage: true
     readings:
       - rtitle: "COD Chapter 4.9"
         rlink: false
+  - week: "14"
+    date: "2"
+    title: "The Memory Hierarchy: Cache Design"
+    link: "Activities/liascript-cache.md"
+    liapage: true
     deliverables:
       - dtitle: "Lab: 4 Bit ALU Due"
         dlink: "./Labs/ALU4Bit"
         points: 100
         rubricpath: "_pages/Labs/lab-alu4bit.md"
+  - week: "14"
+    date: "3"
+    title: "The Memory Hierarchy: Cache Design"
   - week: "15"
     date: "0"
     title: "The Memory Hierarchy: Virtual Memory"
@@ -725,8 +725,7 @@ schedule:
       - dtitle: "Assignment: Single Cycle Datapath Due"
         dlink: "./Assignments/SingleCycle"
         points: 100
-        rubricpath: "_pages/Assignments/assignment-singlecycle.md"          
-          
+        rubricpath: "_pages/Assignments/assignment-singlecycle.md"
 university:
   semester: "Spring"
   academicyear: "2024-25"
