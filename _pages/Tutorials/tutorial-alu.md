@@ -36,13 +36,13 @@ The circuits are the same ones you draw in class: a full adder, a multiplexor, a
 python3 alu_model.py
 ```
 
-The operation encoding is the activity's: `00` is AND, `01` is OR, `10` is ADD. The labs wire the select lines in a different order, so always read the port names in the lab before you trust a number.
+The operation encoding is the activity's: `00` is AND, `01` is OR, `10` is ADD. The labs use the same codes.
 
 ---
 
 ## 1. The 1-bit full adder
 
-The adder is two gates for the sum and two gates for the carry, and the formulas are the ones on the activity's review slide.
+The sum takes two XOR gates. The carry reuses the first of them and adds two AND gates and one OR gate. The formulas are the ones on the activity's review slide.
 
 ```python
 def full_adder(a, b, carry_in):
@@ -92,7 +92,7 @@ Run the 4-to-1 with four distinct values so you can see the select line route ea
  sel=3 -> 13
 ```
 
-The ALU's operation select is this switch with the four operations wired to `I0` through `I3`. The rest of the ALU computes all of them at once and lets the mux throw away the ones you did not ask for.
+The ALU's operation select is this switch with AND, OR and ADD wired to `I0`, `I1` and `I2`. The 1-bit ALU here leaves `I3` unused. The rest of the ALU computes all of them at once and lets the mux throw away the ones you did not ask for.
 
 ---
 
@@ -132,7 +132,7 @@ Run the three operations on both input pairs. For AND and OR the carry out is `0
  ADD 1 1 -> z=0 cout=1
 ```
 
-The ADD rows are the full adder's table with `carry_in = 0`. The AND and OR rows are the gates by themselves. One circuit, four operations, one select line.
+The ADD rows are the full adder's table with `carry_in = 0`. The AND and OR rows are the gates by themselves. One circuit gives three operations, chosen by the two select bits.
 
 ---
 
@@ -199,7 +199,7 @@ The three status flags come from three small circuits:
 - **less** is the sign bit of the result: `1` when the answer is negative.
 - **overflow** is `carry_in` to the sign bit XOR `carry_out` of the sign bit: `1` when the sign bit was corrupted.
 
-The flag report above is the whole point. Read `ADD 0111 0001` and `ADD 1111 0001` side by side and say why one has `overflow=1` and the other has `carry_out=1`. Then read `SUB 0011 0101` and say which flag tells you `3 < 5`.
+Go back to the 4-bit report. Read `ADD 0111 0001` and `ADD 1111 0001` side by side and say why one has `overflow=1` and the other has `carry_out=1`. Then read `SUB 0011 0101` and say which flag tells you `3 < 5`.
 
 ---
 
@@ -235,7 +235,7 @@ Run three additions and read the generate and propagate vectors:
  10 +  6: generate=[0, 1, 0, 0] propagate=[0, 0, 1, 1] carries=[0, 1, 1, 1] sum=0 carry_out=1
 ```
 
-Take `5 + 3`. `5` is `0101` and `3` is `0011`, so bit 0 is the only position where both bits are `1`: `generate=[1,0,0,0]`. Bit 0 also propagates, so the carry walks up through bits 1 and 2 and reaches bit 3, giving `sum=8` and `carry_out=0`. Now `15 + 1`: `15` is `1111`, so bit 0 generates a carry and every bit above it propagates, giving `carries=[1,1,1,1]` and `carry_out=1`: the answer is `16`, which does not fit in four bits.
+Take `5 + 3`. `5` is `0101` and `3` is `0011`, so bit 0 is the only position where both bits are `1`: `generate=[1,0,0,0]`. Bits 1 and 2 propagate, so that carry passes through both and reaches bit 3, giving `sum=8` and `carry_out=0`. Now `15 + 1`: `15` is `1111`, so bit 0 generates a carry and every bit above it propagates, giving `carries=[1,1,1,1]` and `carry_out=1`: the answer is `16`, which does not fit in four bits.
 
 The ripple-carry ALU gives the same answers, one bit at a time:
 
@@ -246,7 +246,7 @@ the same three additions through the ripple-carry ALU
  ADD 10 + 6             result=           0  zero=1 overflow=0 less=0 carry_out=1
 ```
 
-The lookahead adder computes the carries in one pass; the ripple adder computes them one per bit. Same result, different delay. That is the whole trade the activity's last slide asks you to draw.
+The results agree. The difference is delay. The Python loop still visits one bit at a time, but in hardware each carry formula can be expanded until it uses only the `g` and `p` bits and the first carry in, so all the carries are ready at about the same time. The price is more and wider gates.
 
 ---
 
