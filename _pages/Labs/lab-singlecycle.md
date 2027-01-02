@@ -159,7 +159,7 @@ Start with `add`, the simplest: it reads two registers, the ALU adds them, and t
 In a programming language of your choice, begin the simulator you will finish in the programming assignment. You may use arrays to simulate the register file and memory.
 
 1. Create a 32-element array of registers and a small memory array.
-2. Hard-code (or read from a file) the single instruction `add $t1, $t2, $t3`.
+2. Hard-code (or read from a file) the single instruction `add $t0, $t1, $t2`.
 3. Decode the instruction into its fields: opcode, `rs`, `rt`, `rd`, `shamt` and `funct`. You may decode the assembly text or the 32-bit machine encoding. The machine encoding is closer to what the real datapath does, and is worth the extra effort.
 4. Set your control signal variables the way your paper trace says, "execute" the instruction by moving values between your arrays, and print the destination register before and after.
 

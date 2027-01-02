@@ -367,8 +367,8 @@ signal x : std_logic;
 and use it in the port maps:
 
 ```vhdl
-X1 : xor2 port map(a => a1, b => b1, c => x);
-X2 : xor2 port map(a => x, b => b2, c => z);
+X1 : xor2 port map(a => a1, b => b1, z => x);
+X2 : xor2 port map(a => x, b => b2, z => z);
 ```
 
 `x` is the output of `X1` and an input of `X2`, which connects the two gates.
@@ -479,10 +479,10 @@ begin
         input <= "001"; wait for 30 ns; assert output = '0' report "0&0&1 failed";
         input <= "010"; wait for 30 ns; assert output = '0' report "0&1&0 failed";
         input <= "011"; wait for 30 ns; assert output = '0' report "0&1&1 failed";
-        input <= "100"; wait for 30 ns; assert output = '0' report "0&0&0 failed";
-        input <= "101"; wait for 30 ns; assert output = '0' report "0&0&1 failed";
-        input <= "110"; wait for 30 ns; assert output = '0' report "0&1&0 failed";
-        input <= "111"; wait for 30 ns; assert output = '1' report "0&1&1 failed";
+        input <= "100"; wait for 30 ns; assert output = '0' report "0&0&1 failed";
+        input <= "101"; wait for 30 ns; assert output = '0' report "1&0&1 failed";
+        input <= "110"; wait for 30 ns; assert output = '0' report "0&1&1 failed";
+        input <= "111"; wait for 30 ns; assert output = '1' report "1&1&1 failed";
         report "Testbench finished";
         wait;
     end process;

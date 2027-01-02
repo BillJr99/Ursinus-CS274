@@ -117,7 +117,7 @@ tags:
 
 Using the adder circuit from the prior lab, create a 1-bit ALU by creating and wiring the following additional components:
 
-1. Create and test a 3-bit and gate, and a 4-bit or gate
+1. Create and test a 2-bit and gate, a 2-bit or gate, a 3-bit and gate, and a 4-bit or gate
 2. Create and test a 4-to-1 multiplexor according to the design below.  You will create four input pins (`I0`, `I1`, `I2`, and `I3`), one select input (`s`: a 2-bit `std_logic_vector`), and an output pin.  Create four internal signals (`sig1`, `sig2`, `sig3`, and `sig4`) to hold the intermediate values.  You can port map four and gates to signals like this:
 ```vhdl
 signal not_s0, not_s1 : std_logic;
@@ -126,7 +126,7 @@ not_s0 <= not s(0);
 not_s1 <= not s(1);
 A1: and3 port map(w => I0, x => not_s0, y => not_s1, z => sig1);
 ```
-Using these and gates, allow `I0` to pass when `s` is `10`, `I1` when `s` is `01`, and so on.  If a bit of `s` is `0`, invert it to produce a `1`.
+Using these and gates, allow `I0` to pass when `s` is `00`, `I1` when `s` is `01`, and so on.  If a bit of `s` is `0`, invert it to produce a `1`.
 Finally, You can `or` together the four internal signals, and wire that to the output pin, to complete the multiplexor.  Note that if you only need fewer than 4 inputs to your multiplexor (say, one for the adder, one for the `and` gate, and one for the `or` gate), you can simply wire `I0`, `I1`, and `I2` to those pins or signals, and then create a placeholder signal that you can wire to `I3`.  This will leave that pin essentially disconnected, or &quot;floating&quot;.  In other words, you can port map `I3` to `'0'`.
 <br>
 <img src="https://www.tutorialspoint.com/digital_circuits/images/4_1_multiplexer.jpg" alt="4-1 multiplexor">
@@ -194,8 +194,8 @@ begin
 
     tb_proc: process
     begin
-        -- Test ADD (select = "00", bInvert = '0')
-        tselect <= "00"; tbInvert <= '0';
+        -- Test ADD (select = "10", bInvert = '0')
+        tselect <= "10"; tbInvert <= '0';
         
         ta <= '0'; tb <= '0'; tcarryin <= '0'; wait for 30 ns; assert tz = '0' report "ADD 0+0+0 failed";
         ta <= '0'; tb <= '0'; tcarryin <= '1'; wait for 30 ns; assert tz = '1' report "ADD 0+0+1 failed";
@@ -206,16 +206,16 @@ begin
         ta <= '1'; tb <= '1'; tcarryin <= '0'; wait for 30 ns; assert tz = '0' report "ADD 1+1+0 failed";
         ta <= '1'; tb <= '1'; tcarryin <= '1'; wait for 30 ns; assert tz = '1' report "ADD 1+1+1 failed";
 
-        -- Test SUBTRACT (select = "00", bInvert = '1')
-        tselect <= "00"; tbInvert <= '1';
+        -- Test SUBTRACT (select = "10", bInvert = '1')
+        tselect <= "10"; tbInvert <= '1';
         
         ta <= '0'; tb <= '0'; tcarryin <= '1'; wait for 30 ns; assert tz = '0' report "SUB 0-0 failed";
         ta <= '0'; tb <= '1'; tcarryin <= '1'; wait for 30 ns; assert tz = '1' report "SUB 0-1 failed";
         ta <= '1'; tb <= '0'; tcarryin <= '1'; wait for 30 ns; assert tz = '1' report "SUB 1-0 failed";
         ta <= '1'; tb <= '1'; tcarryin <= '1'; wait for 30 ns; assert tz = '0' report "SUB 1-1 failed";
 
-        -- Test AND (select = "01", bInvert irrelevant)
-        tselect <= "01"; tbInvert <= '0';
+        -- Test AND (select = "00", bInvert irrelevant)
+        tselect <= "00"; tbInvert <= '0';
         tcarryin <= '0'; -- carryin not used for AND
         
         ta <= '0'; tb <= '0'; wait for 30 ns; assert tz = '0' report "AND 0&0 failed";
@@ -223,8 +223,8 @@ begin
         ta <= '1'; tb <= '0'; wait for 30 ns; assert tz = '0' report "AND 1&0 failed";
         ta <= '1'; tb <= '1'; wait for 30 ns; assert tz = '1' report "AND 1&1 failed";
 
-        -- Test OR (select = "10", bInvert irrelevant)
-        tselect <= "10"; tbInvert <= '0';
+        -- Test OR (select = "01", bInvert irrelevant)
+        tselect <= "01"; tbInvert <= '0';
         tcarryin <= '0'; -- carryin not used for OR
         
         ta <= '0'; tb <= '0'; wait for 30 ns; assert tz = '0' report "OR 0|0 failed";
@@ -297,22 +297,22 @@ When you extend the testbench, don't just check `tz` - explicitly `assert` the f
 
 ```vhdl
 -- After SUB 1-1 (result should be 0): the zero flag should be set
-ta <= '1'; tb <= '1'; tcarryin <= '1'; tbInvert <= '1'; tselect <= "00";
+ta <= '1'; tb <= '1'; tcarryin <= '1'; tbInvert <= '1'; tselect <= "10";
 wait for 30 ns;
 assert tzero = '1' report "zero flag not set for 1-1";
 
 -- After SUB 0-1 (result is negative): the less flag should be set
-ta <= '0'; tb <= '1'; tcarryin <= '1'; tbInvert <= '1'; tselect <= "00";
+ta <= '0'; tb <= '1'; tcarryin <= '1'; tbInvert <= '1'; tselect <= "10";
 wait for 30 ns;
 assert tless = '1' report "less flag not set for 0-1";
 
 -- ADD 1+1: carry in (0) differs from carry out (1), so overflow should be set
-ta <= '1'; tb <= '1'; tcarryin <= '0'; tbInvert <= '0'; tselect <= "00";
+ta <= '1'; tb <= '1'; tcarryin <= '0'; tbInvert <= '0'; tselect <= "10";
 wait for 30 ns;
 assert toverflow = '1' report "overflow flag not set for 1+1";
 ```
 
-Try [alu1_smoke.vhd]({{ site.baseurl }}/files/vhdl/alu1_smoke.vhd) with the [GHDL quick check instructions](../Labs/AdderDesign#quick-checks-with-ghdl). List your components first and your ALU last, then use `alu1_smoke` as the testbench. The check uses the ports above and selects OR with `"10"` and ADD with `"00"`. Adjust the port names and codes to match your design.
+Try [alu1_smoke.vhd]({{ site.baseurl }}/files/vhdl/alu1_smoke.vhd) with the [GHDL quick check instructions](../Labs/AdderDesign#quick-checks-with-ghdl). List your components first and your ALU last, then use `alu1_smoke` as the testbench. The check uses the ports above and selects OR with `"01"` and ADD with `"10"`. Adjust the port names and codes to match your design.
 
 ## What to Turn In
 

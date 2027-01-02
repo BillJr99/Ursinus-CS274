@@ -106,7 +106,7 @@ main:
     # let s0 be our sum
     li $s0, 0
     
-# for each word in the array (strings end with a 0 null terminator!)    
+# for each word in the array (stop when i reaches size)    
 loop:
     # are we at the end of the array? if i (t2) == size (t1), we are
     beq $t2, $t1, finished 
@@ -181,7 +181,7 @@ main:
     sw $s1, 12($t1)    
 
     # repeat for the third node
-    li $s0, 1               # value = 2
+    li $s0, 1               # value = 1
     addi $s1, $t1, 8        # next = the base address of the heap (&heap) + 8, the location of the beginning of the second node
     # store on the heap, data first, then the next pointer
     sw $s0, 16($t1)          
