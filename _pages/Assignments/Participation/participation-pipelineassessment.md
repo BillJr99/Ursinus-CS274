@@ -20,37 +20,37 @@ info:
     - rlink: ../../Activities/MIPSPipelineHazards
       rtitle: MIPS Pipeline Hazards Activity
   rubric:
-    - weight: 24
+    - weight: 23
       description: "Pipeline diagram table"
       preemerging: "The table is missing"
       beginning: "The table has several errors"
       progressing: "The table is right except for one stage or cycle"
       proficient: "The table shows each instruction across the cycles with IF, ID, EX, MEM, and WB, with stalls placed correctly"
-    - weight: 16
+    - weight: 15
       description: "Data dependences identified"
       preemerging: "None are identified"
       beginning: "Fewer than half are identified"
       progressing: "Most are identified, but at least one is missed"
       proficient: "Every data dependence is circled and labeled as hazard or not"
-    - weight: 18
+    - weight: 17
       description: "Resolution of each hazard"
       preemerging: "None are resolved"
       beginning: "Some are resolved without reasons"
       progressing: "Most are resolved with reasons"
       proficient: "Each hazard is resolved with forwarding, a stall, or reordering, with a one-line reason (a load-use hazard costs one bubble)"
-    - weight: 16
+    - weight: 15
       description: "Cycle counts with and without forwarding"
       preemerging: "No totals are given"
       beginning: "Totals are given with errors"
       progressing: "One total is correct"
       proficient: "Both totals are computed correctly with the arithmetic shown"
     - weight: 6
-      description: "On time: completed during the class period"
+      description: "Completed during the class period"
       preemerging: "Not completed in class"
       beginning: "Only part was done"
       progressing: "Finished slightly after the period"
       proficient: "Finished within the class period"
-    - weight: 12
+    - weight: 11
       description: "Work shown, legible, and organized"
       preemerging: "Much of the work is illegible or out of order"
       beginning: "Some steps are hard to follow"
@@ -68,6 +68,12 @@ info:
       beginning: "Your name and the instruction labels are both missing from part of the work"
       progressing: "One is missing"
       proficient: "Your name and each instruction are labeled on the page"
+    - weight: 5
+      description: Submitted on time
+      preemerging: Not submitted before it closes, 10 days after the due date.
+      beginning: Submitted two or more days late, before it closes. The 10% per day late penalty also applies.
+      progressing: Submitted up to one day late. The 10% late penalty also applies.
+      proficient: Submitted on or before the due date and time.
 
 tags:
   - participation

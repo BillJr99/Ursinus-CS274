@@ -27,7 +27,7 @@ info:
       beginning: "The multiply program produces correct results only for small or special inputs"
       progressing: "The multiply loop is correct for most inputs but one step (for example, the shift direction) is wrong"
       proficient: "The multiply program follows the flowchart: test the low multiplier bit, add the multiplicand to the product if set, shift the multiplicand left and the multiplier right, and repeat for each bit"
-    - weight: 18
+    - weight: 17
       description: "Division algorithm as a state machine"
       preemerging: "There is no working division"
       beginning: "The division gives a correct quotient but a wrong remainder, or the reverse"
@@ -51,11 +51,11 @@ info:
       beginning: "Tests are listed without their outputs"
       progressing: "Tests cover typical values but not the edge cases"
       proficient: "The readme shows tested inputs for each program, including zero, one, and a large 16-bit value, and the outputs are correct"
-    - weight: 4
-      description: "On time"
-      preemerging: "Not submitted before it locks (10 days after the due date)."
-      beginning: "Submitted two or more days late, before it locks."
-      progressing: "Submitted up to one day late."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
       proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"

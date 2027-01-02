@@ -27,7 +27,7 @@ info:
       beginning: "The mux works only for some inputs, or has no internal signals"
       progressing: "The mux is correct for three of four select values"
       proficient: "The mux has I0 to I3, a 2-bit select s, four internal signals, and an output, and passes the right input for each select value, with tests"
-    - weight: 14
+    - weight: 13
       description: "Structural 1-bit ALU"
       preemerging: "There is no ALU"
       beginning: "The ALU compiles but the mux wiring gives wrong results for most operations"
@@ -57,11 +57,11 @@ info:
       beginning: "Answers are present but mostly restate the lab"
       progressing: "Answers are correct but brief for one flag"
       proficient: "The readme answers the bolded questions, including why overflow is carryIn xor carryOut and how zero and less work"
-    - weight: 4
-      description: "On time"
-      preemerging: "Not submitted before it locks (10 days after the due date)."
-      beginning: "Submitted two or more days late, before it locks."
-      progressing: "Submitted up to one day late."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
       proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"

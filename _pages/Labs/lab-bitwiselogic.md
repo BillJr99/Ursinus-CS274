@@ -46,7 +46,7 @@ info:
       beginning: "The mask is correct only for multiples of 8"
       progressing: "The mask is right for most masks but wrong for one value of n"
       proficient: "The octets are combined with shifts and ORs into a 32-bit unsigned value, and the mask is built from the netmask (0xFFFFFFFF << (32 - n) or a shift-in loop)"
-    - weight: 10
+    - weight: 9
       description: "Network and host addresses"
       preemerging: "The network or host address is not computed"
       beginning: "The program works octet by octet and fails when the mask splits an octet"
@@ -64,11 +64,11 @@ info:
       beginning: "Signed types cause wrong results for addresses over 127.x.x.x"
       progressing: "Types and precedence are correct except for one expression"
       proficient: "unsigned int is used for the address and mask, and comparisons such as (x & mask) == 0 are parenthesized, so addresses with a first octet of 128 or more work"
-    - weight: 4
-      description: "On time"
-      preemerging: "Not submitted before it locks (10 days after the due date)."
-      beginning: "Submitted two or more days late, before it locks."
-      progressing: "Submitted up to one day late."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
       proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"

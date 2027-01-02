@@ -21,7 +21,7 @@ info:
       beginning: "The number is read but never used in the tests"
       progressing: "The number is read but the prompt is unclear or missing"
       proficient: "The program prompts with syscall 4 and reads the integer with syscall 5, saving it in its own register"
-    - weight: 30
+    - weight: 29
       description: "Conditional lookup of all twelve months"
       preemerging: "Five or fewer months are correct, or there are no conditionals"
       beginning: "Six to nine months are correct, or the cases run into each other"
@@ -45,11 +45,11 @@ info:
       beginning: "Several cases fall through"
       progressing: "One case falls through and prints a second month"
       proficient: "Each case jumps to a common exit after printing, so only one month prints, and syscall 10 ends the program"
-    - weight: 4
-      description: "On time"
-      preemerging: "Not submitted before it locks (10 days after the due date)."
-      beginning: "Submitted two or more days late, before it locks."
-      progressing: "Submitted up to one day late."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
       proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"

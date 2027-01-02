@@ -20,7 +20,7 @@ info:
   submission: "Submit this assignment in Canvas: your survey answers, your answers to the syllabus questions, and the Syllabus Quiz. There is no need to write up any documentation. You may also message me on Microsoft Teams if you have a question or want to say hello, but that is optional."
   points: 10
   rubric:
-    - weight: 16
+    - weight: 15
       description: "Personal survey questions 1 to 9"
       preemerging: "Three or fewer are answered"
       beginning: "Four to six questions are answered"
@@ -62,11 +62,11 @@ info:
       beginning: "The quiz is taken with three or four wrong"
       progressing: "The quiz is taken with one or two questions wrong"
       proficient: "The quiz is taken by its deadline, and every question is answered correctly, including those on late work, closing dates, and finals week"
-    - weight: 4
-      description: "On time"
-      preemerging: "Not submitted before it locks (10 days after the due date)."
-      beginning: "Submitted two or more days late, before it locks."
-      progressing: "Submitted up to one day late."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
       proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"

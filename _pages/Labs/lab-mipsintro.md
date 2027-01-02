@@ -28,7 +28,7 @@ info:
       beginning: "Only one value is read correctly, or the syscall numbers are used in the wrong order"
       progressing: "Both values are read, but one is overwritten because the same register is reused, or one prompt is missing"
       proficient: "Syscall 4 prints each prompt (with $v0 set by li and $a0 by la) and syscall 5 reads each integer, and each value is copied into its own register before $v0 is reused"
-    - weight: 12
+    - weight: 11
       description: "Flesch-Kincaid formula computed with add, sub, and mul"
       preemerging: "The formula is missing, or uses instructions the lab does not allow"
       beginning: "The formula uses the right instructions but gives wrong results because of a missing constant or sign error"
@@ -64,11 +64,11 @@ info:
       beginning: "The address is off by the length of the terminator, or is stated without any arithmetic"
       progressing: "The address is right but the \\0 byte is not accounted for in the explanation"
       proficient: "The answer gives the second string's address and shows it equals the first address plus the first string's length including the invisible \\0 terminator"
-    - weight: 4
-      description: "On time"
-      preemerging: "Not submitted before it locks (10 days after the due date)."
-      beginning: "Submitted two or more days late, before it locks."
-      progressing: "Submitted up to one day late."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
       proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"

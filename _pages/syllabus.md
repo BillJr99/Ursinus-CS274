@@ -300,7 +300,7 @@ schedule:
         rubricpath: "_pages/Labs/lab-mipsintro.md"
       - dtitle: "Programming Assignment: Number Conversions First Draft Due"
         dlink: "./Assignments/Programming/NumberSystemConversion"
-        points: 9
+        points: 21
         rubricpath: "_pages/Assignments/assignment-numbersystemconversion.md"
         rubricsection: first_draft
   - week: "3"
@@ -394,7 +394,7 @@ schedule:
         submission_types: "written"
       - dtitle: "Programming Assignment: MIPS Programming First Draft Due"
         dlink: "./Assignments/MIPSProgramming"
-        points: 9
+        points: 18
         rubricpath: "_pages/Assignments/assignment-mipsprogramming.md"
         rubricsection: first_draft
   - week: "5"
@@ -588,7 +588,7 @@ schedule:
         rubricpath: "_pages/Labs/lab-singlecycle.md"
       - dtitle: "Programming Assignment: Float Bit Fields First Draft Due"
         dlink: "./Assignments/FloatingPoint"
-        points: 9
+        points: 18
         rubricpath: "_pages/Assignments/assignment-floatingpoint.md"
         rubricsection: first_draft
   - week: "12"
@@ -656,7 +656,7 @@ schedule:
         rubricpath: "_pages/Assignments/assignment-singlecycle.md"          
       - dtitle: "Final Project: Project and Presentation First Draft Due"
         dlink: "Projects/Final"
-        points: 9
+        points: 18
         rubricpath: "_pages/Projects/proj-final.md"
         rubricsection: first_draft
   - week: "14"
@@ -681,7 +681,7 @@ schedule:
         rubricpath: "_pages/Labs/lab-alu4bit.md"    
       - dtitle: "Assignment: Single Cycle Datapath First Draft Due"
         dlink: "./Assignments/SingleCycle"
-        points: 9
+        points: 18
         rubricpath: "_pages/Assignments/assignment-singlecycle.md"
         rubricsection: first_draft
   - week: "14"
