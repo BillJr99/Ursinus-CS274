@@ -393,11 +393,6 @@ schedule:
         points: 10
         rubricpath: "_pages/Assignments/Participation/participation-selfassessment.md"
         submission_types: "written"
-      - dtitle: "Programming Assignment: MIPS Programming First Draft Due"
-        dlink: "./Assignments/MIPSProgramming"
-        points: 18
-        rubricpath: "_pages/Assignments/assignment-mipsprogramming.md"
-        rubricsection: first_draft
   - week: "5"
     date: "3"
     title: "Data Structures"
@@ -412,6 +407,11 @@ schedule:
         dlink: false
         points: 100
         submission_types: "written"
+      - dtitle: "Programming Assignment: MIPS Programming First Draft Due"
+        dlink: "./Assignments/MIPSProgramming"
+        points: 18
+        rubricpath: "_pages/Assignments/assignment-mipsprogramming.md"
+        rubricsection: first_draft
     readings:
       - rtitle: "Controlling an LCD Screen by Ben Eater"
         rlink: "https://www.youtube.com/watch?v=FY3zTUaykVo&list=PLowKtXNTBypFbtuVMUVXNR0z1mu7dp7eH&index=4"
@@ -427,10 +427,6 @@ schedule:
     date: "1"
     title: "Data Structures"
     deliverables:
-      - dtitle: "Programming Assignment: MIPS Programming Due"
-        dlink: "./Assignments/MIPSProgramming"
-        points: 100
-        rubricpath: "_pages/Assignments/assignment-mipsprogramming.md"
       - dtitle: "Written Assignment: Branch and Jump Practice Due"
         dlink: "./Activities/MachineLanguage"
         points: 10
@@ -453,6 +449,10 @@ schedule:
         dlink: false
         points: 100
         submission_types: "written"
+      - dtitle: "Programming Assignment: MIPS Programming Due"
+        dlink: "./Assignments/MIPSProgramming"
+        points: 100
+        rubricpath: "_pages/Assignments/assignment-mipsprogramming.md"
   - week: "8"
     date: "0"
     title: "Computer Arithmetic: Addition and Subtraction"
@@ -619,6 +619,10 @@ schedule:
         points: 10
         rubricpath: "_pages/Assignments/Participation/participation-singlecycleassessment.md"
         submission_types: "written"
+      - dtitle: "Assignment: Single Cycle Datapath Handed Out"
+        dlink: "./Assignments/SingleCycle"
+        points: 100
+        rubricpath: "_pages/Assignments/assignment-singlecycle.md"
   - week: "13"
     date: "2"
     title: "Lab: 1 Bit ALU"
@@ -631,10 +635,6 @@ schedule:
         dlink: "./Labs/ALU1Bit"
         points: 100
         rubricpath: "_pages/Labs/lab-alu1bit.md"    
-      - dtitle: "Programming Assignment: Float Bit Fields Due"
-        dlink: "./Assignments/FloatingPoint"
-        points: 100
-        rubricpath: "_pages/Assignments/assignment-floatingpoint.md"  
     readings:
       - rtitle: "COD Chapter 5.1-5.4"
         rlink: false
@@ -651,10 +651,6 @@ schedule:
         dlink: "./Labs/SingleCycle"
         points: 100
         rubricpath: "_pages/Labs/lab-singlecycle.md"
-      - dtitle: "Assignment: Single Cycle Datapath Handed Out"
-        dlink: "./Assignments/SingleCycle"
-        points: 100
-        rubricpath: "_pages/Assignments/assignment-singlecycle.md"          
       - dtitle: "Final Project: Project and Presentation First Draft Due"
         dlink: "Projects/Final"
         points: 18
@@ -665,9 +661,20 @@ schedule:
     title: "The Memory Hierarchy: Cache Design"
     link: "Activities/liascript-cache.md"
     liapage: true
+    deliverables:
+      - dtitle: "Programming Assignment: Float Bit Fields Due"
+        dlink: "./Assignments/FloatingPoint"
+        points: 100
+        rubricpath: "_pages/Assignments/assignment-floatingpoint.md"
   - week: "14"
     date: "1"
     title: "The Memory Hierarchy: Cache Design"
+    deliverables:
+      - dtitle: "Assignment: Single Cycle Datapath First Draft Due"
+        dlink: "./Assignments/SingleCycle"
+        points: 18
+        rubricpath: "_pages/Assignments/assignment-singlecycle.md"
+        rubricsection: first_draft
   - week: "14"
     date: "2"
     title: "Lab: 4 Bit ALU"
@@ -680,11 +687,6 @@ schedule:
         dlink: "./Labs/ALU4Bit"
         points: 100
         rubricpath: "_pages/Labs/lab-alu4bit.md"    
-      - dtitle: "Assignment: Single Cycle Datapath First Draft Due"
-        dlink: "./Assignments/SingleCycle"
-        points: 18
-        rubricpath: "_pages/Assignments/assignment-singlecycle.md"
-        rubricsection: first_draft
   - week: "14"
     date: "3"
     title: "MIPS Pipeline Hazards"
