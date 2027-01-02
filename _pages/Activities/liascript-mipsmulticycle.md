@@ -109,7 +109,7 @@ Use a different color for each cycle as you trace. For `blez`, decide first whic
 
 **Discuss:** Suppose a program has 25% loads, 10% stores, 52% ALU instructions, 11% branches, and 2% jumps. What is the average number of cycles per instruction?
 
-**Discuss:** The average cycles per instruction for the single cycle datapath is always 1. The multicycle design is not always faster, but its win is hardware reuse: one ALU instead of several. Why does that matter? Hint: consider the timing length of each cycle for single cycle and for multi cycle.
+**Discuss:** The average cycles per instruction for the single cycle datapath is always 1. The multicycle average is higher. Why might a designer still choose multicycle? Hint: compare the length of one clock cycle in each design, and count the ALUs and adders each design needs.
 
 **Do:** Write the average CPI as a sum of (frequency × cycles), and compute it.
 
