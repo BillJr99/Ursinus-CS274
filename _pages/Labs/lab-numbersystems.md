@@ -118,8 +118,78 @@ Plan on about an hour. Review the [Number Systems activity](../Activities/Number
 4. Open your browser's developer tools console, copy the log output, and paste it into a page of your class notebook, grouped by set.
 5. In Canvas, answer: in your own words, describe the approach you took to converting between each pair of number systems. Imagine you had to do this in a program. How would you do it?
 
-@@KEEP[<script language="JavaScript">||</div>
-</div>]@@
+<script language="JavaScript">
+function gen2() {
+    var val = Math.floor(Math.random() * 2048) + 1
+    
+    document.getElementById("decimal").value = "";
+    document.getElementById("binary").value = val.toString(2);
+    document.getElementById("hexadecimal").value = "";
+}
+
+function gen10() {
+    var val = Math.floor(Math.random() * 2048) + 1
+    
+    document.getElementById("decimal").value = val.toString();
+    document.getElementById("binary").value = "";
+    document.getElementById("hexadecimal").value = "";
+}
+
+function gen16() {
+    var val = Math.floor(Math.random() * 2048) + 1
+    
+    document.getElementById("decimal").value = "";
+    document.getElementById("binary").value = "";
+    document.getElementById("hexadecimal").value = val.toString(16);
+}
+
+function check() {
+    var bin = document.getElementById("binary").value;
+    bin = parseInt(bin, 2);
+    var hex = document.getElementById("hexadecimal").value;
+    hex = parseInt(hex, 16);
+    var dec = document.getElementById("decimal").value;
+    dec = parseInt(dec, 10);
+    
+    console.log("Decimal: " + document.getElementById("decimal").value + " Binary: " + document.getElementById("binary").value + " Hexadecimal: " + document.getElementById("hexadecimal").value);
+    console.log("Decimal: " + dec.toString() + " Binary: " + bin.toString() + " Hexadecimal: " + hex.toString());
+    
+    if(hex == bin && dec == bin) {
+        alert("Correct!");
+        console.log("Correct");
+    } else {
+        alert("Not quite!");
+        console.log("Incorrect");
+    }
+  
+    document.getElementById("responses").innerHTML += "Decimal: " + document.getElementById("decimal").value + " Binary: " + document.getElementById("binary").value + " Hexadecimal: " + document.getElementById("hexadecimal").value + "\n";
+    document.getElementById("responses").innerHTML += "Decimal: " + dec.toString() + " Binary: " + bin.toString() + " Hexadecimal: " + hex.toString() + "\n";
+    
+    if(hex == bin && dec == bin) {
+        document.getElementById("responses").innerHTML += "Correct\n";
+    } else {
+        document.getElementById("responses").innerHTML += "Incorrect\n";
+    }  
+}
+</script>
+
+<div align="center">
+<div align="left">
+Decimal Value: <input id="decimal" name="decimal" /><br>
+Binary Value: <input id="binary" name="binary" /><br>
+Hexadecimal Value: <input id="hexadecimal" name="hexadecimal" /><br>
+<br>
+<button id="bgen10" onclick="gen10()">Generate Decimal</button><br>
+<button id="bgen2" onclick="gen2()">Generate Binary</button><br>
+<button id="bgen16" onclick="gen16()">Generate Hexadecimal</button><br>
+<br>
+<button id="bcheck" onclick="check()">Check</button>
+<br>
+<br>
+<h3>Output Log</h3>
+<textarea rows="5" cols="50" id="responses"></textarea>
+</div>
+</div>
 
 ## What to Turn In
 
