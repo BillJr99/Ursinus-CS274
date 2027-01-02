@@ -28,8 +28,6 @@ tags:
   - digital-logic
 ---
 
-# The ALU, Worked in Python
-
 This is the worked companion to the [MIPS Processor Design: The ALU activity]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-alu.md). The activity asks you to draw the circuits; the labs ask you to write VHDL for them. This page does neither. It builds the same circuits in Python, runs them, and reads the output, so you can watch every gate decision before you commit it to hardware.
 
 The circuits are the same ones you draw in class: a full adder, a multiplexor, a 1-bit ALU, a ripple-carry ALU, the status bits, and a carry-lookahead adder. The data is different from the labs on purpose, so nothing here is a graded answer. Every code block below is one file, [`alu_model.py`]({{ site.baseurl }}/files/examples/alu/alu_model.py), and every output block is what that file prints. Run it yourself:
