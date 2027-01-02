@@ -21,7 +21,7 @@ info:
       beginning: "n is read but the program uses a fixed value for part of its work"
       progressing: "n is read but the prompt is missing or n is overwritten later"
       proficient: "The program prints a prompt with syscall 4 and reads n with syscall 5, and saves n in its own register"
-    - weight: 18
+    - weight: 17
       description: "Loop over k from 2 to n-1"
       preemerging: "There is no loop; the checks are written out one by one"
       beginning: "The loop runs but does not always terminate, or skips values of k"
@@ -51,11 +51,11 @@ info:
       beginning: "It handles simple composites only"
       progressing: "It handles all but one of these cases correctly (for example, n = 2)"
       proficient: "The program gives the right answer for n = 2, 3, a larger prime, a composite, and a square such as 9"
-    - weight: 4
-      description: "On time"
-      preemerging: "Not submitted before it locks (10 days after the due date)."
-      beginning: "Submitted two or more days late, before it locks."
-      progressing: "Submitted up to one day late."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
       proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"

@@ -45,17 +45,17 @@ info:
       beginning: "Incorrect entries are noted but not corrected"
       progressing: "Most Incorrect entries were revisited, with one left unresolved"
       proficient: "Every entry the tool marked Incorrect has a later corrected attempt that is marked Correct, or the notebook explains the slip"
-    - weight: 14
+    - weight: 13
       description: "Written approach for each pair of number systems"
       preemerging: "The answer is missing, or describes only one pair"
       beginning: "The answer covers two or three pairs, or only restates the tool's behavior"
       progressing: "The answer covers four or five of the six pairs, or covers all six without saying how you would do it in code"
       proficient: "The answer describes your approach for all six pairs (decimal to binary, binary to decimal, decimal to hex, hex to decimal, binary to hex, hex to binary) in a way that could be turned into a program"
-    - weight: 4
-      description: "On time"
-      preemerging: "Not submitted before it locks (10 days after the due date)."
-      beginning: "Submitted two or more days late, before it locks."
-      progressing: "Submitted up to one day late."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
       proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"

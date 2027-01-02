@@ -21,7 +21,7 @@ info:
       beginning: "The schematic shows the slices but not how they connect"
       progressing: "The schematic is correct but one connection (for example, carry chain or shared Op) is missing"
       proficient: "The schematic shows four chained 1-bit ALUs, the 4-bit a and b inputs, the shared Op and bInvert, and the carry chain from each carryout to the next carryin"
-    - weight: 18
+    - weight: 17
       description: "Structural ALU4 with four slices"
       preemerging: "There is no ALU4"
       beginning: "The design compiles but the carries or a bits are mis-wired"
@@ -57,11 +57,11 @@ info:
       beginning: "The testbench has stimulus but few asserts"
       progressing: "The testbench covers most operations or asserts only the result"
       proficient: "The testbench drives 4-bit vectors for every operation and asserts the result and flags, and all asserts pass"
-    - weight: 4
-      description: "On time"
-      preemerging: "Not submitted before it locks (10 days after the due date)."
-      beginning: "Submitted two or more days late, before it locks."
-      progressing: "Submitted up to one day late."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
       proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"

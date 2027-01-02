@@ -52,7 +52,7 @@ info:
       beginning: "Fields are hard-coded and not decoded"
       progressing: "Most fields are decoded, with one wrong"
       proficient: "The instruction is decoded into opcode, rs, rt, rd, shamt, and funct (from text or machine code)"
-    - weight: 10
+    - weight: 9
       description: "Part 2: control signals and execution"
       preemerging: "The instruction does not execute"
       beginning: "The result is correct but computed without the control variables"
@@ -70,11 +70,11 @@ info:
       beginning: "One of three is answered, or answers lack reasoning"
       progressing: "Two of three are answered with reasoning"
       proficient: "Textbook questions 4.1 and 4.2 and the question on why sub changes only the ALU operation are answered with reasoning"
-    - weight: 4
-      description: "On time"
-      preemerging: "Not submitted before it locks (10 days after the due date)."
-      beginning: "Submitted two or more days late, before it locks."
-      progressing: "Submitted up to one day late."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
       proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
